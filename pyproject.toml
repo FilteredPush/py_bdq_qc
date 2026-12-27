@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-bdq-qc"
+version = "0.1.0"
+description = "Python framework for biodiversity data quality tests"
+requires-python = ">=3.10"
+dependencies = ["Jinja2>=3.1.6,<4", "rdflib>=7.6.0,<8"]
+
+[project.optional-dependencies]
+test = ["pytest>=9.2.0,<10"]
+
+[project.scripts]
+bdq-generate = "bdq_qc.generator:main"
+bdq-run = "bdq_qc.runner:main"
+
+[project.entry-points."bdq.tests"]
+date = "bdq_qc.date:registry"
+sciname = "bdq_qc.sciname:registry"
+georef = "bdq_qc.georef:registry"
+metadata = "bdq_qc.metadata:registry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
