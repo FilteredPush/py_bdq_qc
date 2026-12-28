@@ -1053,6 +1053,36 @@ compliance values.
 - `tools/build_manifests.py` now fills `python_module`, `java_reference` and
   `status` from the installed registries and `java_case_manifest.csv`.
 
+**Status (2026-12-28, branch `step-3a-vocabularies`): done.**
+
+- Ten Tests implemented in `bdq_qc.metadata`: `local.py` (dc:type ×2,
+  basisOfRecord ×2, occurrenceStatus validation; no service), `gbif.py`
+  (establishmentMeans ×2, degreeOfEstablishment ×2, occurrenceStatus
+  amendment; provider-dependent factories).
+- Layering: `matching.py` holds the shared literal ladder (exact, trimmed,
+  punctuation removed, case/space-insensitive, IRI, unique Soundex, one edit,
+  unique substring) with the commons-codec simplified Soundex and Levenshtein;
+  `authority.py` parses `bdqval:sourceAuthority`; `vocabulary.py` is the
+  resolver (`Match` EXACT/ALTERNATE/AMBIGUOUS/NONE) and the per-context
+  `VocabularySource` over the `gbif-vocabularies` provider.
+- Decisions: an alias claimed by several terms is AMBIGUOUS (Java: last wins in
+  a HashMap, nondeterministic) and a fragment fitting several terms is not an
+  amendment (Java compared references); `SampleAttribute` (no space) in both
+  basisOfRecord Tests (Java's validation list has "Sample Attribute"); an
+  authority that does not apply to the Test's term is EXTERNAL; Empty is
+  checked before the authority; the Java misspelt `EstabllishmentMeans` address
+  stays accepted; the GBIF vocabulary must load for the occurrenceStatus
+  amendment, as in Java.
+- Recorded answers: `tests/fixtures/gbif_vocabularies.json`, made by
+  `tools/record_gbif_vocabularies.py`. `bdq-run --replay NAME=FILE` binds a
+  recorded provider and `--live NAME` the live service.
+- Validation data: 77 main + 21 non-printing rows pass with the fixture; the Java
+  baseline passes the same 98 rows (no ledger entries).
+- `tests/test_metadata_vocabularies.py` (126 cases): Java-derived literal,
+  trim, IRI, Soundex and edit cases, resolver ambiguity, unavailable
+  service, authority applicability, parallel equals sequential, and
+  reconciliation with the pinned RDF.
+
 ### Step 3a — OTHER: controlled vocabularies, part 1 (shared resolver)
 
 **Tests (10; 77 + 21 rows; cumulative 17 Tests, 128 + 35 rows)**

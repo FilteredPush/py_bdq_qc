@@ -55,3 +55,8 @@ minimal Test and execution framework (sequential, threads, processes under
 
 Recorded in the plan (Section 4 and the per-step tables) as each domain step
 adds its providers.
+
+Provider `gbif-vocabularies` (GBIF vocabulary API, `…/vocabularies/{name}/concepts`):
+the establishmentMeans and degreeOfEstablishment Tests and the occurrenceStatus
+amendment. Record it with `tools/record_gbif_vocabularies.py FIXTURE NAME...`
+and replay it with `bdq-run --replay gbif-vocabularies=FIXTURE`.

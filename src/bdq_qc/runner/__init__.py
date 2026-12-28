@@ -13,8 +13,10 @@ from typing import Any
 
 from bdq_qc.ffdq import (
     DEFECT_COMMENT,
+    Context,
     DQResponse,
     Parameter,
+    Provider,
     Registry,
     ResultState,
     discover,
@@ -23,6 +25,7 @@ from bdq_qc.ffdq import (
 )
 from bdq_qc.ffdq.compare import text_of
 from bdq_qc.ffdq.registry import arguments, metadata_of
+from bdq_qc.providers import CachedProvider, HttpProvider, ReplayProvider
 
 from .data import read_rows
 
@@ -155,6 +158,21 @@ def _summary_line(counts: Mapping[str, int]) -> str:
     return ", ".join(f"{count} {name}" for name, count in sorted(counts.items()))
 
 
+def _with_providers(registry: Registry, replay: Sequence[str], live: Sequence[str]) -> Registry:
+    """Bind the registry to recorded or live providers named on the command line."""
+    if not replay and not live:
+        return registry
+    providers: dict[str, Provider] = {}
+    for item in replay:
+        name, separator, path = item.partition("=")
+        if not separator or not name or not path:
+            raise ValueError(f"--replay expects NAME=FILE, not {item!r}")
+        providers[name] = ReplayProvider.from_file(path)
+    for name in live:
+        providers[name] = CachedProvider(HttpProvider(name, "live"))
+    return registry.bind(Context(providers))
+
+
 def main(argv: Sequence[str] | None = None, registry: Registry | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs="+", help="TDWG validation-data CSV file(s)")
@@ -167,9 +185,24 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
     )
     parser.add_argument("-o", "--output", help="write the JSON Lines results here, not to stdout")
     parser.add_argument("--summary", help="write a JSON summary (cumulative, per file, per label)")
+    parser.add_argument(
+        "--replay",
+        action="append",
+        default=[],
+        metavar="NAME=FILE",
+        help="answer provider NAME from a recorded fixture; repeatable (the default for tests)",
+    )
+    parser.add_argument(
+        "--live",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="answer provider NAME from the live service over HTTP; repeatable",
+    )
     args = parser.parse_args(argv)
     try:
         registry = registry if registry is not None else discover()
+        registry = _with_providers(registry, args.replay, args.live)
         known = {test.label for test in standard_tests()} | set(registry.labels())
         unknown = sorted(set(args.label) - known)
         if unknown:
