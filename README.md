@@ -160,13 +160,14 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Thirty SingleRecord Tests of the metadata domain are implemented so far
-(`bdq_qc.metadata`): seven `NotEmpty` Tests, `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`,
+Thirty-nine SingleRecord Tests are implemented so far. The nine TIME Validations
+(`bdq_qc.date`) are the presence, day, month, year and day-of-year Tests. In the
+metadata domain (`bdq_qc.metadata`): seven `NotEmpty` Tests, `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`,
 the four counting Measures (`MEASURE_VALIDATIONTESTS_*`, `MEASURE_AMENDMENTS_PROPOSED`,
 which take a sequence of `SourcedResponse`, one per Test GUID) and the dc:type, basisOfRecord,
 occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
 sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the
-`gbif-vocabularies` provider); the example uses a Test that is not yet implemented:
+`gbif-vocabularies` provider):
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
@@ -176,7 +177,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # Tests of the standard (254) with no implementation
+registry.unimplemented()  # the 71 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the
