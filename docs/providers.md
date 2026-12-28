@@ -51,6 +51,23 @@ minimal Test and execution framework (sequential, threads, processes under
 - Optional bulk lookup (cache warming) is a provider capability, not part of
   the Test signature; none is required yet.
 
+## Standard context and preflight
+
+`standard_context(providers=None, *, extra=None, **http_options)` builds a
+`Context` of `HttpProvider` objects (each with its own single-flight cache;
+no extra wrapping) for the names in the factory registry
+(`standard_provider_names()`, initially `gbif-vocabularies`); domain steps add
+names with `register_standard_provider(name, builder)`. Nothing is fetched at
+construction, and each worker process builds its own. `replay_context` is the
+strict, development-only counterpart.
+
+Provider-dependent Tests declare their names with
+`register_factory(factory, requires=(...))`. `TestInfo.providers`,
+`Registry.required_providers(labels=None)`, `missing_providers(context=None,
+labels=None)` and `check_providers(...)` (raises `ConfigurationError`) let a
+framework check a context before running; signatures are unchanged and an
+unbound registry still raises `ConfigurationError` when a Test runs.
+
 ## Which Tests need what
 
 Recorded in the plan (Section 4 and the per-step tables) as each domain step
