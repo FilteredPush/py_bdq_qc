@@ -231,7 +231,9 @@ before domain implementations accumulate. The target contract has six parts:
   constructed with an explicit context, and the registry hands frameworks
   callables **bound** to a context whose signatures are exactly the
   RDF-generated ones. An explicit standard context uses cached live standard
-  authorities and local data for arbitrary-dataset evaluation. Development
+  authorities and local data for arbitrary-dataset evaluation; a Test with no
+  bound context resolves that live provider itself (issue #43: source authority
+  is internal to the Test, a bound context only a strict override). Development
   validation substitutes targeted recorded or local providers by building
   another bound registry; replay is not an arbitrary-dataset evaluation mode.
   Provider-dependent registrations expose required provider names in public
@@ -1260,6 +1262,62 @@ work, not part of the completed Step 1b status.
 preflight provider requirements entirely through public APIs; development
 validation can configure strict replay without network fallback.
 
+### Default source authorities run live (issue #43, PR #44)
+
+**Status: done (2026-12-28).** Maintainer requirement: the source authority is
+internal to each Test. It is driven by the Test's own `bdqval:sourceAuthority`
+parameter, or by the Test's default when the value is absent or empty; no
+caller (`bdq-run`, workbench, GUI) chooses or configures authorities, and a
+bare `bdq-run FILE` reports no `unconfigured` rows.
+
+**Design (revises the Execution context paragraph of Section 1.1 and the
+integration-hardening work above):**
+
+- *Source authority* (a parameter value, parsed inside the Test) is separate
+  from *transport* (how requests are made).
+- A Test with no bound `Context` (`Context.unbound()`, the context of
+  `discover()`) resolves its own provider through
+  `bdq_qc.providers.default_provider(name)`: a process-wide, lazily built,
+  cached live `HttpProvider` per name. No network at import or discovery.
+- A bound `Context` (recorded replay, fake transport, workbench pooling) is a
+  strict development override with no fallback to the live services.
+- `requires=` stays informational. `Registry.missing_providers()` on an unbound
+  registry reports only names the library has no client for.
+- `bdq-run` needs no provider flags; `--replay`, `--replay-dir` and `--live`
+  are strict development tooling. `unconfigured` means a genuinely missing
+  client, or a name an override context did not supply.
+
+**Audit** (`tests/test_source_authorities.py`, offline, derived from a snapshot
+of the TG2 rows that name an authority, `tests/data/authority_audit_rows.csv`,
+and from the registry; it cross-checks the snapshot against the real CSVs when
+the tdwg/bdq checkout exists):
+
+| Authority | Client, inside the Test |
+|---|---|
+| `CatalogOfLife:Latest` (default of the 11 name Tests) | ChecklistBank dataset `3LR`, `catalogue-of-life` |
+| `CatalogOfLife:317037` (pinned) | ChecklistBank dataset `317037` |
+| `marinespecies.org`, `irmng.org` | Aphia REST, `worms`, `irmng` |
+| `https://invalid/invalidservice` | `UnsupportedAuthority`, no request, `EXTERNAL_PREREQUISITES_NOT_MET` |
+| default of the vocabulary Tests (GBIF vocabularies, license, basisOfRecord...) | `gbif-vocabularies` or local lists |
+| `GBIF Vocabulary: Taxonomic Rank` | `gbif-rank-vocabulary` |
+| Getty TGN (country/state Tests) | `getty-tgn` |
+| WoRMS (terrestrial/marine Test) | `worms`; ISO 3166, EPSG and Natural Earth are local data |
+
+Every Test that has a default authority and is implemented reaches a client.
+**Gap (ledger):** `AMENDMENT_COUNTRYCODE_FROM_COORDINATES` (default: 10m-admin-1
+boundaries) is not implemented yet, so its `invalidservice` row is unsupported;
+Step 16b implements it, and the audit test's `GAPS` entry is then removed.
+A live check of a bare `bdq-run` (33 rows covering CoL Latest and its pin,
+WoRMS, IRMNG, GBIF vocabularies, the rank vocabulary, Getty and the
+WoRMS-based terrestrial/marine Test) passed with no flags; strict replay of both
+TG2 CSVs is unchanged (1312 pass, 38 unsupported).
+
+**Companion workbench:** the `py_bdq_workbench` plan's provider section
+assumes the caller builds and passes a context (and says unbound Tests raise
+`ConfigurationError`). It needs revision: the workbench should run Tests
+unbound for normal runs and bind a context only as a development override.
+That repository is not changed from here.
+
 ### Step 4 — OTHER: conditional default and response-counting Measures
 
 **Status (2026-12-28, branch `step-4-conditional-default-counting`): done.**
@@ -2171,6 +2229,10 @@ but Step 18 must supply the real registrations and workbench W5b must verify
 them before the marker is met. WB-C machinery exists, but each domain's marker
 requires a real domain-fixture run rather than fake Amendments alone. WB-D and
 WB-E are open.
+
+**Revision needed (issue #43):** the workbench plan's provider section assumes
+the caller supplies a context; Tests now resolve their own live providers when
+unbound, so the workbench needs no provider configuration for normal runs.
 
 Failures at a marker that trace to a Test depending on an undeclared field,
 or to an API gap, are `py_bdq_qc` defects. Reporting and export components

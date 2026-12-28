@@ -12,6 +12,8 @@ from bdq_qc.ffdq import ConfigurationError, Context, Request, Response, Unrecord
 from bdq_qc.metadata.vocabulary import GBIF_VOCABULARIES
 from bdq_qc.providers import (
     HttpProvider,
+    default_provider,
+    default_providers_override,
     register_standard_provider,
     replay_context,
     standard_context,
@@ -95,18 +97,28 @@ def test_missing_provider_diagnostics():
     registry = discover()
     assert registry.missing_providers(Context({}), [VOCAB_LABEL]) == (GBIF_VOCABULARIES,)
     assert registry.missing_providers(Context({}), [LOCAL_LABEL]) == ()
-    assert registry.missing_providers(Context.unbound()) == ALL_PROVIDERS
-    assert registry.missing_providers() == ALL_PROVIDERS  # unbound registry
+    # unbound: the library supplies a live client for every provider it knows
+    assert registry.missing_providers(Context.unbound()) == ()
+    assert registry.missing_providers() == ()
     assert registry.missing_providers(standard_context(transport=refuse)) == ()
     with pytest.raises(ConfigurationError, match=GBIF_VOCABULARIES):
         registry.check_providers(Context({}))
     registry.check_providers(standard_context(transport=refuse))
 
 
-def test_unbound_semantics_are_kept():
+def test_unbound_tests_use_default_providers_and_bound_ones_are_strict():
     registry = discover()
-    with pytest.raises(ConfigurationError, match="not bound"):
+    sent = []
+
+    def transport(request, timeout):
+        sent.append(request)
+        return Response(200, "{}")
+
+    with default_providers_override(transport=transport, retries=0):
+        assert default_provider(GBIF_VOCABULARIES) is default_provider(GBIF_VOCABULARIES)
+        assert sent == []
         registry.run_test(VOCAB_LABEL, {"dwc:establishmentMeans": "native"})
+        assert sent
     with pytest.raises(ConfigurationError, match="no provider"):
         registry.bind(Context({})).run_test(VOCAB_LABEL, {"dwc:establishmentMeans": "native"})
 

@@ -161,8 +161,10 @@ def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
             record,
             "unconfigured",
             "provider_unconfigured",
-            f"requires provider(s) {', '.join(absent)}; supply with --replay NAME=FILE, "
-            "--replay-dir DIR or --live NAME",
+            f"requires provider(s) {', '.join(absent)}, which the bound context lacks "
+            "(add --replay NAME=FILE or --live NAME, or drop the provider flags)"
+            if registry.context is not None and registry.context.bound
+            else f"the library has no client for provider(s) {', '.join(absent)}",
         )
         result["providers"] = list(absent)
         return result
@@ -254,6 +256,11 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         default=[],
         help="run only rows of this Test label; repeatable",
     )
+    parser.epilog = (
+        "Each Test chooses its own source authority from its bdqval:sourceAuthority "
+        "parameter (or its default) and asks the live services itself; no provider flags "
+        "are needed. --replay, --replay-dir and --live are strict development overrides."
+    )
     parser.add_argument("-o", "--output", help="write the JSON Lines results here, not to stdout")
     parser.add_argument("--summary", help="write a JSON summary (cumulative, per file, per label)")
     parser.add_argument(
@@ -261,7 +268,7 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         action="append",
         default=[],
         metavar="NAME=FILE",
-        help="answer provider NAME from a recorded fixture; repeatable (the default for tests)",
+        help="development: answer provider NAME from a recorded fixture, strictly; repeatable",
     )
     parser.add_argument(
         "--replay-dir",
@@ -275,7 +282,8 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         action="append",
         default=[],
         metavar="NAME",
-        help="answer provider NAME from the live service over HTTP; repeatable",
+        help="development: bind provider NAME to the live service (with the other flags, a "
+        "strict context); not needed for normal runs",
     )
     args = parser.parse_args(argv)
     try:
@@ -336,7 +344,8 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         print(
             "bdq-run: unconfigured rows need provider(s) "
             + ", ".join(sorted(unconfigured))
-            + "; supply them with --replay NAME=FILE, --replay-dir DIR or --live NAME",
+            + "; the replay flags are strict: add --replay NAME=FILE or --live NAME, or run "
+            "without provider flags to use the live services",
             file=sys.stderr,
         )
     return int(set(total) != {"pass"})

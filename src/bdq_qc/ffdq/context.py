@@ -6,6 +6,10 @@ a :class:`Context` that is fixed when a registry is bound
 (:meth:`bdq_qc.ffdq.Registry.bind`). A context is immutable and holds no
 mutable state itself; providers own their caches and document their thread
 safety. There is no module-level context.
+
+A Test that is not bound to a context is not unconfigured: it resolves its own
+cached live provider on first use (:func:`bdq_qc.providers.default_provider`).
+Binding a context is a strict override for development and embedding.
 """
 
 from collections.abc import Mapping
@@ -92,22 +96,27 @@ class Provider(Protocol):
 
 @dataclass(frozen=True)
 class Context:
-    """The providers available to Tests, by name."""
+    """The providers available to Tests, by name.
+
+    A bound context (the default) supplies exactly its ``providers``: a name it
+    lacks raises :class:`ConfigurationError`, with no fallback to the network.
+    The unbound context supplies each name from the library's own cached live
+    providers, built lazily and shared by the process.
+    """
 
     providers: Mapping[str, Provider] = field(default_factory=dict)
     bound: bool = True
 
     @classmethod
     def unbound(cls) -> "Context":
-        """The placeholder used to read a Test's metadata before a context is chosen."""
+        """The context of a Test nobody bound: it resolves its own live providers."""
         return cls({}, bound=False)
 
     def provider(self, name: str) -> Provider:
         if not self.bound:
-            raise ConfigurationError(
-                f"provider {name!r} is needed, but this Test is not bound to a context; "
-                "use Registry.bind(context)"
-            )
+            from bdq_qc.providers.standard import default_provider
+
+            return default_provider(name)
         try:
             return self.providers[name]
         except KeyError:

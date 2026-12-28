@@ -24,13 +24,40 @@ bound.run_test("VALIDATION_X", {"dwc:scientificName": "Puma concolor"})
 minimal Test and execution framework (sequential, threads, processes under
 `fork` and `spawn`, with and without distinct-tuple aggregation).
 
+## Source authority and transport
+
+*Source authority* is a parameter value (`bdqval:sourceAuthority`) that a Test
+interprets itself (`CatalogOfLife:Latest`, `CatalogOfLife:317037`,
+`marinespecies.org`, `irmng.org`, a GBIF vocabulary, the Getty TGN, ...); an
+absent or empty value means the Test's default. *Transport* is how requests are
+made (live HTTP, recorded replay, a fake). Callers configure only the
+transport, and only for development:
+
+- **Unbound** (`discover()`, or a bare `bdq-run`): the Test resolves its own
+  provider with `bdq_qc.providers.default_provider(name)`: one cached
+  `HttpProvider` per name, built on first use and shared by the process. No
+  network at import or discovery; requests only when a Test needs them. A name
+  with no registered client is a `ConfigurationError` (`unconfigured` in
+  `bdq-run`).
+- **Bound** (`registry.bind(context)`, `--replay`, `--replay-dir`, `--live`): a
+  strict override. The context supplies exactly its providers; a missing one is
+  a `ConfigurationError`, with no fallback to the live service.
+- `default_providers_override(transport=fake, retries=0)` is a test helper that
+  builds the default providers with a fake transport.
+
+`requires=` is informational (the providers a Test may touch).
+`missing_providers()` on an unbound registry reports only providers the library
+has no client for.
+
 ## Rules
 
 - A bound registry has exactly the signatures of the unbound one and is not
   changed afterwards; it is safe to share between threads. Build one bound
   registry per worker process; nothing is pickled.
-- No module-level or ambient context. A missing provider is a
-  `ConfigurationError` and is raised, never turned into a Response.
+- No ambient context a caller must set. A provider missing from a bound
+  context, or with no client at all, is a `ConfigurationError` and is raised,
+  never turned into a Response. Unbound Tests share the process's lazily built
+  default providers (see above).
 - A provider has `authority` and `dataset` (its source and version or dataset
   key) and `fetch(Request) -> Response`. It returns any answer the service gave,
   including "not found", and raises `ServiceUnavailable` when there is none.
@@ -66,8 +93,8 @@ Provider-dependent Tests declare their names with
 `register_factory(factory, requires=(...))`. `TestInfo.providers`,
 `Registry.required_providers(labels=None)`, `missing_providers(context=None,
 labels=None)` and `check_providers(...)` (raises `ConfigurationError`) let a
-framework check a context before running; signatures are unchanged and an
-unbound registry still raises `ConfigurationError` when a Test runs.
+framework check a context before running; signatures are unchanged. An unbound
+registry is complete: it supplies every provider the library has a client for.
 
 ## Which Tests need what
 

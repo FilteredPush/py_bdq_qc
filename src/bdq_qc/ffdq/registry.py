@@ -2,7 +2,7 @@
 
 import functools
 import logging
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from importlib.metadata import entry_points
 from inspect import Parameter as SignatureParameter
@@ -274,7 +274,7 @@ class Registry:
         name given as a string is accepted.
         """
         names = (requires,) if isinstance(requires, str) else tuple(dict.fromkeys(requires))
-        function = factory(Context.unbound())
+        function = factory(Context.unbound())  # an unbound Test resolves its own live providers
         self.register(function)
         label = metadata_of(function).label
         self._factories[label] = factory
@@ -328,13 +328,20 @@ class Registry:
     ) -> tuple[str, ...]:
         """The required provider names that ``context`` does not supply.
 
-        ``context`` defaults to the context this registry is bound to; an
-        unbound registry or a context marked unbound supplies nothing. Nothing
-        is fetched and no Test is run. An empty result means execution will not
-        hit a missing-provider :class:`ConfigurationError`.
+        ``context`` defaults to the context this registry is bound to. A bound
+        context supplies exactly its providers; an unbound registry (or context)
+        supplies every provider the library has a live client for, so only a
+        genuinely missing client is reported. Nothing is fetched and no Test is
+        run. An empty result means execution will not hit a missing-provider
+        :class:`ConfigurationError`.
         """
         context = context if context is not None else self.context
-        have = context.providers if context is not None and context.bound else {}
+        if context is None or not context.bound:
+            from bdq_qc.providers.standard import standard_provider_names
+
+            have: Container[str] = set(standard_provider_names())
+        else:
+            have = context.providers
         return tuple(n for n in self.required_providers(labels) if n not in have)
 
     def check_providers(

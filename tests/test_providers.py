@@ -224,8 +224,8 @@ def test_cached_provider_asks_the_inner_provider_once():
 
 
 def test_context_errors_are_configuration_errors():
-    with pytest.raises(ConfigurationError, match="not bound"):
-        Context.unbound().provider("authority")
+    with pytest.raises(ConfigurationError, match="no client"):
+        Context.unbound().provider("authority")  # the library has no such client
     with pytest.raises(ConfigurationError, match=r"configured: other"):
         Context({"other": Live()}).provider("authority")
     assert Context({"authority": Live()}).provider("authority").authority == "A"
