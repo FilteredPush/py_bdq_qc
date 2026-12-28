@@ -129,7 +129,8 @@ def test_java_baseline_accounts_for_every_row_and_failure() -> None:
         "TG2_test_validation_data_nonprintingchars.csv": 199,
     }
     failures = {(r["file"], r["dataID"]) for r in results if r["outcome"] == "fail"}
-    assert failures == {(r["file"], r["dataID"]) for r in ledger}
+    java_ledger = [r for r in ledger if r["java_outcome"] == "fail"]
+    assert failures == {(r["file"], r["dataID"]) for r in java_ledger}
     assert all(r["cause"] and r["decision"] for r in ledger)
 
 

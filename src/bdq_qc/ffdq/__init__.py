@@ -1,5 +1,6 @@
 """Responses, annotations, and discovery for BDQ tests."""
 
+from .aggregation import ResponseCollectionError
 from .compare import response_matches, same_result
 from .context import (
     ConfigurationError,
@@ -58,6 +59,7 @@ __all__ = [
     "MeasureValue",
     "Parameter",
     "Registry",
+    "ResponseCollectionError",
     "ResultState",
     "SourcedResponse",
     "MultiRecordMeasure",

@@ -1,11 +1,11 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after integration review. Steps 0, 1a-1d,
-2, 3a and 3b are implemented: 25 of the 110 SingleRecord Tests are registered.
-The 144 MultiRecord Measures have generated metadata but no implementations.
-Step 18 is the next implementation step, before Steps 4-17. The companion
+Status: active, revised 2026-12-28 after the Step 18 implementation. Steps 0,
+1a-1d, 2, 3a, 3b and 18 are implemented: 25 of the 110 SingleRecord Tests and
+all 144 MultiRecord Measures are registered (169 of the full 254-Test
+inventory). Step 4 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
-through it.
+through its separate W5b integration work.
 
 ## Repository write boundary (hard constraint)
 
@@ -806,12 +806,12 @@ Ordering notes:
 - After Step 1 the four domains are independent and can proceed in parallel
   (OTHER, TIME, NAME, SPACE), subject to the shared-helper regression gates.
   The step order below is a sequential default, not a dependency chain.
-- **Step 18 is the next implementation step, before Steps 4-17.** It depends
-  only on Step 1, not on any domain Test, because Measures consume `Response`
-  objects. Step 1d has prepared its metadata, so the companion workbench can
-  have complete QA/QC aggregation as soon as any Validation exists. Its number
-  is kept to avoid renumbering. WB-B stays open until those real registrations
-  pass through the workbench.
+- **Step 18 is implemented before Steps 4-17.** It depends only on Step 1,
+  not on any domain Test, because Measures consume `Response` objects. Step 1d
+  prepared its metadata, so the companion workbench can have complete QA/QC
+  aggregation as soon as any Validation exists. Its number was kept to avoid
+  renumbering. WB-B stays open until those real registrations pass through the
+  workbench's separate W5b integration.
 - Row targets are written "main + non-printing". A step's non-printing rows
   are those in the second file for that step's Tests.
 
@@ -1564,10 +1564,12 @@ completes the 31 core SingleRecord OTHER Tests and the SingleRecord inventory.
 The MultiRecord Measures are already implemented in Step 18, which precedes
 Steps 4-17.
 
-### Step 18 — MultiRecord: generic QA and QC Measures (next implementation step)
+### Step 18 — MultiRecord: generic QA and QC Measures
 
-**Tests (144; no SingleRecord validation rows; 50 registered Tests with the 25
-already implemented, and 254 after Steps 4-17)**
+**Status (2026-12-28, branch `step-18-multirecord-measures`): implemented.**
+
+**Tests (144; no SingleRecord validation rows; 169 registered Tests with the 25
+SingleRecord Tests already implemented, and 254 after Steps 4-17)**
 
 Implement and register the 72 QA and 72 QC Measures described in Section 1.
 They cover every one of the 72 SingleRecord Validations and use three generic
@@ -1606,6 +1608,37 @@ SingleRecord Test implemented so far still passes its rows in both conformance
 files, with no regression in the full existing suite. Steps 4-17 then complete
 the 110 SingleRecord Tests; Step 19 verifies the final 254-Test inventory.
 Workbench W5b must verify real Measure integration before WB-B is marked met.
+
+**Implementation record (2026-12-28):**
+
+- `bdq_qc.ffdq.aggregation` validates the response collection and supplies the
+  three rules; `bdq_qc.multirecord` registers all 144 table rows through two
+  typed factories, not 144 algorithms. The new `multirecord` entry point makes
+  them available through normal `discover()` without loading rdflib.
+- The generated registration table now carries the exact Specification text as
+  well as identity, rule, upstream and return type. Registration tests
+  reconcile all 144 rows with the pinned RDF and the public typed signatures.
+- `Registry.run_measure` is the typed-response execution facade. Bare
+  `DQResponse` inputs retain the RDF-generated
+  `Sequence[DQResponse[ComplianceValue]]` signature and use the declared
+  upstream as their implicit source. They have no record identity, so duplicate
+  detection is not representable and repeated Responses remain separate
+  records. The existing `SourcedResponse` envelope gained an optional opaque
+  string `record_id`; envelopes validate source GUIDs and duplicate non-null
+  identities. Bare and sourced forms cannot be mixed.
+- Invalid collection shapes, null/malformed Responses, source/resource
+  mismatches and duplicate identities raise `ResponseCollectionError`, a
+  caller/binding error passed through the no-raise Test guard. This does not
+  turn defective framework input into a scientific result.
+- Empty input is explicitly `COMPLETE` for both QA rules (vacuous truth) and
+  integer `0` for QC. The pending TG2 empty/result-free decision is open in
+  `tests/manifests/discrepancy_ledger.csv`; no external issue was contacted.
+- The synthetic matrix covers every rule, all 144 empty registrations, source
+  and record identity, malformed/mixed collections and shuffled order. The full
+  local Python 3.13 suite passes, and the 25 existing SingleRecord Tests pass
+  all 190 main + 51 non-printing applicable rows with the targeted GBIF replay.
+- WB-B remains open. This step does not claim the separate workbench W5b
+  real-registration integration.
 
 ### Step 19 — Final compatibility, downstream smoke test, and release readiness
 
@@ -1669,13 +1702,14 @@ tests live in its own repository. This plan holds only the availability
 markers: the points at which a workbench with a stated minimum capability
 must exist, because this library's execution-framework contract (guide §6.6,
 6.6.1) cannot be validated without it. Nothing in this section is implemented
-inside `py_bdq_qc`; a marker that is not met blocks the named step's
-completion gate, not the workbench's own schedule.
+inside `py_bdq_qc`; a marker that is not met blocks its associated downstream
+integration or release claim, not the workbench's own schedule. Step 18's
+library-only implementation can complete before the separate WB-B acceptance.
 
 | Marker | Needed by | Minimum workbench capability |
 |---|---|---|
 | WB-A | Step 1b (API review) | Binds a Darwin Core row to a registry-provided signature by Acted Upon and Consulted terms, invokes a stub Test, emits the Response. Friction found is fixed here before Step 2. |
-| WB-B | Step 18 (MultiRecord Measures) | Use Case/Policy selection and QA/QC aggregation of typed Responses in development validation. |
+| WB-B | Step 18 downstream acceptance (workbench W5b) | Use Case/Policy selection and QA/QC aggregation of typed Responses in development validation. |
 | WB-C | Release 0.2 onward, per domain release (Steps 4, 9, 12, 16b) | Deterministic single-worker run over the domain's fixture records, covering the phases (§6.4.1) and Amendment order (§6.4.2). |
 | WB-D | Release 0.5 | Real-world relational input with cached-live authority runs; ingest unit tests remain offline. |
 | WB-E | Release 1.0 (Step 19) | Parallel and distinct-tuple-deduplicated execution (§6.2, 6.6.1) at the scale of Section 1.3, with responses identical to sequential runs. |

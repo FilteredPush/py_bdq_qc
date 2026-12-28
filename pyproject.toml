@@ -44,6 +44,7 @@ date = "bdq_qc.date:registry"
 sciname = "bdq_qc.sciname:registry"
 georef = "bdq_qc.georef:registry"
 metadata = "bdq_qc.metadata:registry"
+multirecord = "bdq_qc.multirecord:registry"
 
 [tool.setuptools.packages.find]
 where = ["src"]

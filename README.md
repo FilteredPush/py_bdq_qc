@@ -1,9 +1,10 @@
 # py_bdq_qc
 
-A Python framework for reimplementing the FilteredPush event date,
-scientific name, georeferencing, and record/occurrence quality libraries.
-The domain registries are currently empty: no quality checks or external
-authority clients have been implemented yet.
+A Python implementation of the BDQ quality Tests, reimplementing the
+FilteredPush event date, scientific name, georeferencing, and
+record/occurrence quality libraries. The registry currently contains 25
+SingleRecord Tests and all 144 MultiRecord Measures; later implementation
+steps cover the remaining SingleRecord Tests.
 
 ## Installation
 
@@ -42,14 +43,53 @@ The export uses the same structure the generator reads (Test, Method with
 It carries no Method or Specification GUIDs, so it is not the complete TDWG
 test graph.
 
-MultiRecord Measures take typed Response inputs, for example
-`Sequence[DQResponse[ComplianceValue]]`, marked
-`ActedUpon("bdqval:AggregatedTestResponseOutcomes", aggregates="<GUID of the Test>")`,
-which is `bdqffdq:aggregatesResponsesFrom`; QA Measures return
-`CompletenessValue`. `bdq_qc.ffdq.multirecord_measures()` is the pinned
-registration table of the 144 Measures (rule, aggregated Test, return type);
-`bdq-generate --resource-type MultiRecord` produces typed stubs for them, and
-`tools/build_multirecord_table.py --bdq ../bdq` regenerates the table.
+All 144 MultiRecord Measures are implemented by three generic rules (44
+strict QA, 28 QA allowing internal prerequisites not met, and 72 compliant
+counts), registered from `bdq_qc.ffdq.multirecord_measures()`. This pinned
+table preserves each Measure's exact RDF specification, identity, aggregated
+Test, rule, and return type; `tools/build_multirecord_table.py --bdq ../bdq`
+regenerates it, and `bdq-generate --resource-type MultiRecord` produces typed
+stubs. Execution needs no RDF dependency.
+
+`Registry.run_measure(label_or_guid, responses)` is the typed-response
+counterpart of `run_test`. The RDF-generated function signature remains
+`Sequence[DQResponse[ComplianceValue]]`; QA returns
+`DQResponse[CompletenessValue]` and QC returns `DQResponse[int]`:
+
+```python
+from bdq_qc.ffdq import (
+    ComplianceValue,
+    DQResponse,
+    ResultState,
+    SourcedResponse,
+    discover,
+    multirecord_measures,
+)
+
+registry = discover()
+metadata = next(row for row in multirecord_measures() if row.rule == "complete_if_all_compliant")
+response = DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
+assert registry.run_measure(metadata.label, [response]).result.value == "COMPLETE"
+
+identified = SourcedResponse(metadata.aggregated_guid, response, record_id="record-1")
+assert registry.run_measure(metadata.guid, [identified]).result.value == "COMPLETE"
+```
+
+Bare Responses have the Measure's declared upstream Validation as their
+implicit source. They carry no record identity, so repeated objects represent
+separate records and cannot be deduplicated. A `SourcedResponse` makes the
+source GUID explicit and adds an optional opaque string `record_id`; source
+mismatches and duplicate non-null identities are rejected. Do not mix bare
+and sourced forms in one collection. Null, malformed, wrong-resource, and
+mixed response collections raise `ResponseCollectionError` as caller/binding
+errors rather than returning a plausible scientific result.
+
+Empty input follows the Specifications as written: both QA rules return
+`COMPLETE` (vacuous truth), and QC returns `0`. The pending TG2 decision on
+empty or result-free collections is recorded in the local discrepancy ledger.
+The execution framework remains responsible for running the source Validation,
+supplying one record-level Response per record, and warning when a Measure was
+selected without its source Validation.
 
 ## Generating stubs
 
@@ -120,7 +160,7 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Twenty-five Tests of the metadata domain are implemented so far
+Twenty-five SingleRecord Tests of the metadata domain are implemented so far
 (`bdq_qc.metadata`): seven `NotEmpty` Tests and the dc:type, basisOfRecord,
 occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
 sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the

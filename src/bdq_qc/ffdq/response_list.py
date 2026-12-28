@@ -32,10 +32,16 @@ _SIMPLE = {
 
 @dataclass(frozen=True)
 class SourcedResponse:
-    """A Response together with the GUID of the Test that produced it."""
+    """A Response, its source Test GUID, and optional record identity.
+
+    ``record_id`` is used by MultiRecord Measures to reject duplicate
+    record-level Responses. It is opaque to the library and may be omitted
+    when the caller has no stable record identity.
+    """
 
     test_guid: str
     response: DQResponse[Any]
+    record_id: str | None = None
 
 
 def parse_response_list(value: str | None) -> list[SourcedResponse]:

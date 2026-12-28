@@ -22,6 +22,7 @@ from .context import ConfigurationError, Context
 from .empty import is_empty
 from .model import DQResponse, ResultState
 from .namespaces import BDQTEST_IRI, DEFAULT_RESOURCE_TYPE, FFDQ_IRI, PREFIXES, RESOURCE_TYPES
+from .response_list import SourcedResponse
 from .standard import StandardTest, standard_tests
 
 if TYPE_CHECKING:
@@ -399,6 +400,27 @@ class Registry:
             else:
                 kwargs[argument.name] = record.get(argument.term)
         return cast(DQResponse[Any], function(**kwargs))
+
+    def run_measure(
+        self,
+        identifier: str,
+        responses: Iterable[DQResponse[Any] | SourcedResponse],
+    ) -> DQResponse[Any]:
+        """Run a MultiRecord Measure on its typed record-level Responses.
+
+        Bare Responses have the Measure's declared upstream as their implicit
+        source. SourcedResponse envelopes additionally validate that source
+        and can carry record identities for duplicate detection. Collection
+        validation errors are caller/binding errors and raise
+        ``ResponseCollectionError``; they are not scientific Measure results.
+        """
+        info = self.info(identifier)
+        if info.resource_type != "MultiRecord" or info.kind != "Measure":
+            raise TypeError(f"{info.label} is not a MultiRecord Measure")
+        if len(info.arguments) != 1 or info.arguments[0].aggregates is None:
+            raise ValueError(f"{info.label} has no single aggregated Response input")
+        function = self.lookup(identifier)
+        return cast(DQResponse[Any], function(**{info.arguments[0].name: responses}))
 
     def to_rdf(self) -> "Graph":
         """Describe the tests in the bdqffdq structure that bdq-generate reads.
