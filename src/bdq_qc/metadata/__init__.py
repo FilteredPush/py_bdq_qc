@@ -2,10 +2,24 @@
 
 from bdq_qc.ffdq import Registry
 
-from . import notempty
+from . import gbif, local, notempty
 
 registry = Registry()
+for _factory in (
+    gbif.establishmentmeans_standard,
+    gbif.establishmentmeans_standardized,
+    gbif.degreeofestablishment_standard,
+    gbif.degreeofestablishment_standardized,
+    gbif.occurrencestatus_standardized,
+):
+    registry.register_factory(_factory)
+del _factory
 for _function in (
+    local.validation_dctype_standard,
+    local.amendment_dctype_standardized,
+    local.validation_basisofrecord_standard,
+    local.amendment_basisofrecord_standardized,
+    local.validation_occurrencestatus_standard,
     notempty.issue_datageneralizations_notempty,
     notempty.issue_establishmentmeans_notempty,
     notempty.validation_basisofrecord_notempty,

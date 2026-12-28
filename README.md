@@ -97,6 +97,9 @@ Parameter at its default. Strings such as `[null]` are ordinary values; `bdq:`
 and `bdqval:` parameter prefixes are equivalent.
 
 Options: `-l LABEL` (repeatable) runs only those Tests' rows;
+`--replay NAME=FILE` answers provider `NAME` (for example `gbif-vocabularies`)
+from a recorded fixture such as `tests/fixtures/gbif_vocabularies.json`, and
+`--live NAME` from the live service;
 `--summary FILE` writes cumulative, per-file and per-label counts as JSON;
 with several files the per-file counts are also printed to stderr.
 
@@ -117,8 +120,10 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Seven `NotEmpty` Tests of the metadata domain are implemented so far
-(`bdq_qc.metadata`); the example uses a Test that is not yet implemented:
+Seventeen Tests of the metadata domain are implemented so far
+(`bdq_qc.metadata`): seven `NotEmpty` Tests and the dc:type, basisOfRecord,
+occurrenceStatus, establishmentMeans and degreeOfEstablishment pairs (the last
+two use the `gbif-vocabularies` provider); the example uses a Test that is not yet implemented:
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
