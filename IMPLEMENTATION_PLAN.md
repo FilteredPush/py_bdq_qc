@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after the Step 5 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5 and 18 are implemented: 39 of the 110 SingleRecord Tests
-and all 144 MultiRecord Measures are registered (183 of the full 254-Test
-inventory). Step 6 is the next SingleRecord implementation step. The companion
+Status: active, revised 2026-12-28 after the Step 6 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6 and 18 are implemented: 41 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (185 of the full 254-Test
+inventory). Step 7 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1340,8 +1340,7 @@ that passed before changed. Decisions:
   (but IPNM when empty), IPNM for `DAY_INRANGE` and `YEAR_INRANGE`, as the
   specification and the data say. `bdqval:latestValidDate` defaults to the
   current year (injectable clock for tests). `NULL`, `none` etc. are data.
-  Roman and name months and day/month transposition are Step 6 concerns; here
-  they are just not integers.
+  Roman and name months are Step 6 concerns; here they are just not integers.
 - Tests: `test_date_numeric.py`, `test_date_interval.py`,
   `test_date_temporal.py` port the Java cases (NumberUtilsTest,
   LocalDateIntervalTest, DwcEventDQTest) and replay two recorded Java 3.2.1
@@ -1401,6 +1400,49 @@ and implementation cases. Include ambiguous values, out-of-range values,
 already standard values, valid transpositions, leap-day contexts, and empty
 results. Assert the exact changed-term mapping and preservation of unrelated
 input terms.
+
+**Status (2026-12-28, branch `step-6-day-month-amendments`): done.** Both
+Tests are implemented in `date/amendments.py`; all 16 validation rows (12
+main, 4 non-printing) pass, giving 353 + 74 passing rows with both TG2
+validation CSVs, and no row that passed before changed. Decisions:
+
+- Each Test takes only its own term, so there is no day/month transposition and
+  no leap-day context in either (the plan text above anticipated them; the
+  specifications and Java do not have them). The result holds only the acted-upon
+  term, so unrelated input terms cannot change. An Amendment that changes
+  nothing is NOT_AMENDED, with no result, as Java.
+- Day: English number words and ordinals (`one`, `twenty one`, `first`), an
+  integer with sign, padding, whitespace or decimal/scientific form (`05`,
+  `29.0`), and an integer followed by text (`23rd`, `5)`) are AMENDED when the
+  result is 1 to 31; `3rd Wednesday` (ordinal then a word) is ambiguous. Roman
+  numerals are not days (`IV`, `X` are NOT_AMENDED, as the data say).
+- Month: padded or decimal integers, Roman numerals I to XII (any case, a
+  trailing `.` or `,`), English number words one to ten and Chinese numerals
+  are AMENDED when the result is 1 to 12. Month names and abbreviations in any
+  language are NOT_AMENDED, as in Java (see discrepancy 1).
+- Tests: `test_date_amendments.py` ports DwcEventDQTest and
+  DwCEventDQTestDefinitions and replays recorded Java 3.2.1 results
+  (`tests/data/amendment_java_parity.jsonl`, 245 inputs; a row marked `python`
+  records an intentional difference and its reason). The recording is made with
+  a scratch Java program that calls `DwCEventDQ`; Python tests do not need Java.
+- Discrepancies, for the maintainers (none changed here): (1) the month
+  specification's Notes say implementations should translate unambiguous month
+  names and abbreviations, but Java (and its tests) give NOT_AMENDED for
+  `January`, `Jan.`, `Fevrier`; Java is followed, and the data need no names.
+  (2) Java's month words one to ten work but `eleven` and `twelve` do not (the
+  last two branches test `^one$` again). (3) Java does no range check on the
+  month it reads from text, so `十三` gives 103, `13月` 13 and `0月` 0 (AMENDED);
+  Python requires 1 to 12 as the specification does. (4) Java removes every `.`
+  and `,` from a month, so `1.5` gives 15, `4,5` gives 45 and `1.0.` gives 10;
+  only trailing ones are removed here. (5) Java's day words include `thirtytwo`
+  and `thirtysecond` (AMENDED 32, outside 1 to 31) and map the misspelling
+  `twenteth` to 21; neither is accepted here. `twentieth` and `thirtieth` are
+  not recognized by either. (6) The day ambiguity guard covers only `dd(st|nd|rd|th)
+  Word`: `5th Fri.` and `12 January` are AMENDED to 5 and 12 in both, although
+  the specification calls text such as `5th Friday` ambiguous. (7) Java parses
+  non-ASCII digits (`٣`, full-width `３`) as integers; Python does not (as Step 5).
+  (8) The Java `@ProvidesVersion` of the day Test is 2023-09-18; the RDF version
+  2026-11-20 is used. (9) Java returns an empty map where Python has no result.
 
 ### Step 7 — TIME: eventDate interpretation, range, standardization, and duration
 
