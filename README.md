@@ -72,23 +72,64 @@ type. `bdq-generate` refuses to replace an existing output file unless
 
 ## Running validation data
 
-`bdq-run validation.csv` reads TDWG's one-column-per-input validation CSV
-(`TG2_test_validation_data.csv` in the BDQ implementers guide), binds
-columns by annotated term, and prints one JSON object per row. Values stay
-strings. An empty cell is `None` for ActedUpon and Consulted terms, and leaves
-a Parameter at its default; `[null]` and `[non-printing characters]` become
-`"\x00"` and `"\x01"`; `bdq:` and `bdqval:` parameter prefixes are equivalent.
-A required argument with no column, an exception raised by an implementation,
-or a malformed response (not a `DQResponse`, or a result of the wrong shape) is
-reported as `error` for that row only and the run continues. Each output record
-carries `Label` and, when present, `LineNumber` and `dataID`. A CSV without the
-`Label`, `Response.status` and `Response.result` columns exits with status 2.
+`bdq-run validation.csv [more.csv ...]` reads TDWG's one-column-per-input
+validation CSVs (`TG2_test_validation_data.csv` and
+`TG2_test_validation_data_nonprintingchars.csv` in the BDQ implementers guide),
+binds columns by annotated term, and writes one JSON object per row (to stdout,
+or to `-o FILE`). Files containing NUL bytes are read the same way on Python
+3.10 to 3.13. Values stay strings. An empty cell is `None` for ActedUpon and
+Consulted terms (whitespace-only and control-character values are passed on
+unchanged, because the Test itself evaluates `bdqval:Empty`), and leaves a
+Parameter at its default. Strings such as `[null]` are ordinary values; `bdq:`
+and `bdqval:` parameter prefixes are equivalent.
+
+Options: `-l LABEL` (repeatable) runs only those Tests' rows;
+`--summary FILE` writes cumulative, per-file and per-label counts as JSON;
+with several files the per-file counts are also printed to stderr.
+
+A required argument with no column, a malformed response (not a `DQResponse`,
+or a result of the wrong shape), or an unexpected exception in a Test is
+reported as `error` for that row only and the run continues. Rows that are not
+`pass`, `fail`, `unsupported` or `unimplemented` carry a stable `code`:
+`missing_column`, `exception`, `malformed_response` or `defect`
+(see Using the API). Each output record carries `Label` and, when present,
+`LineNumber` and `dataID`. A CSV without the `Label`, `Response.status` and
+`Response.result` columns exits with status 2.
 
 It compares `Response.status` and `Response.result`, not free-text comments.
 AMENDED and FILLED_IN results are compared as JSON, independent of key order;
 other results as strings, numbers by value. Unregistered and unimplemented
 tests are reported as `unsupported` and `unimplemented`; either, `error`, or a
 mismatch makes the exit status nonzero.
+
+## Using the API
+
+Illustrative, since no domain Test is implemented yet:
+
+```python
+from bdq_qc.ffdq import discover, is_empty, parse_int
+
+registry = discover()  # every registry under the bdq.tests entry points
+registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
+info = registry.info("VALIDATION_YEAR_NOTEMPTY")
+info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
+response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
+registry.unimplemented()  # Tests of the standard (254) with no implementation
+```
+
+`run_test` is a thin convenience for SingleRecord Tests: it reads only the
+terms the Test declares, changes nothing, and adds no workflow. A Test never
+raises for a data or service condition. An unexpected exception in a
+registered Test is logged and returned as an `INTERNAL_PREREQUISITES_NOT_MET`
+Response whose comment starts with `bdq_qc.ffdq.DEFECT_COMMENT`; it is a
+defect to report, not a scientific result. A call whose arguments do not fit
+the signature, an unknown identifier or parameter, and registration errors
+(including duplicate labels, GUIDs or version IRIs) do raise.
+
+`is_empty` / `is_not_empty` are the single evaluation of `bdqval:Empty` and
+`bdqval:NotEmpty`: Empty means `None` or only characters U+0000 to U+0020.
+`parse_int` and `parse_float` parse numbers strictly from strings;
+`parse_response_list` and `response_matches` are adapters for validation data.
 
 ## Development
 

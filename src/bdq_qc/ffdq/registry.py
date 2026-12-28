@@ -1,19 +1,27 @@
 """Test metadata, argument annotations, the Registry and discovery."""
 
-from collections.abc import Callable, Iterable, Iterator
+import functools
+import logging
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from importlib.metadata import entry_points
 from inspect import Parameter as SignatureParameter
 from inspect import signature
-from typing import Annotated, Any, TypeVar, get_args, get_origin, get_type_hints
+from typing import Annotated, Any, TypeVar, cast, get_args, get_origin, get_type_hints
 
 from rdflib import RDF, RDFS, BNode, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL
 
+from .empty import is_empty
+from .model import DQResponse, ResultState
 from .namespaces import BDQTEST, DEFAULT_RESOURCE_TYPE, FFDQ, PREFIXES, RESOURCE_TYPES
+from .standard import StandardTest, standard_tests
 
 ENTRY_POINT_GROUP = "bdq.tests"
 KINDS = ("Validation", "Amendment", "Issue", "Measure")
+DEFECT_COMMENT = "Unexpected internal error"
+
+logger = logging.getLogger(__name__)
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -52,6 +60,36 @@ class TestMetadata:
     version: str
     specification: str
     resource_type: str = DEFAULT_RESOURCE_TYPE
+
+
+@dataclass(frozen=True)
+class ArgumentInfo:
+    """One declared argument of a Test: its role, Darwin Core or BDQ term, and default."""
+
+    name: str
+    role: str  # "ActedUpon", "Consulted" or "Parameter"
+    term: str
+    required: bool
+    default: Any = None
+
+
+@dataclass(frozen=True)
+class TestInfo:
+    """Public description of a registered Test; frameworks bind data from this."""
+
+    __test__ = False  # not a pytest test class
+
+    kind: str
+    label: str
+    guid: str
+    version: str
+    specification: str
+    resource_type: str
+    arguments: tuple[ArgumentInfo, ...]
+
+    def terms(self, role: str) -> tuple[str, ...]:
+        """The terms of the given role (``"ActedUpon"``, ``"Consulted"``, ``"Parameter"``)."""
+        return tuple(a.term for a in self.arguments if a.role == role)
 
 
 def _decorator(kind: str) -> Callable[..., Callable[[F], F]]:
@@ -111,6 +149,39 @@ def _annotations(hint: Any) -> Iterator[Any]:
             yield from _annotations(item)
 
 
+def _guard(function: F) -> F:
+    """Wrap a Test so that no exception escapes as a result (guide 6.5.1, 6.6).
+
+    An unexpected exception is logged and becomes an
+    INTERNAL_PREREQUISITES_NOT_MET Response whose comment starts with
+    DEFECT_COMMENT, never a plausible scientific result. NotImplementedError
+    is passed on: it marks a stub that has no implementation yet. A call with
+    arguments that do not fit the signature raises ``TypeError``.
+    """
+    if getattr(function, "bdq_guarded", False):
+        return function
+    label = metadata_of(function).label
+    parameters = signature(function)
+
+    @functools.wraps(function)
+    def guarded(*args: Any, **kwargs: Any) -> Any:
+        parameters.bind(*args, **kwargs)  # a wrong call is the caller's error, so it raises
+        try:
+            return function(*args, **kwargs)
+        except NotImplementedError:
+            raise
+        except Exception as error:
+            logger.exception("Unexpected error in BDQ test %s", label)
+            return DQResponse(
+                ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+                None,
+                f"{DEFECT_COMMENT} in {label}: {type(error).__name__}: {error}",
+            )
+
+    guarded.bdq_guarded = True  # type: ignore[attr-defined]
+    return cast(F, guarded)
+
+
 def _validate(function: Callable[..., Any]) -> TestMetadata:
     meta = metadata_of(function)
     name = getattr(function, "__qualname__", repr(function))
@@ -139,19 +210,28 @@ class Registry:
 
     def __init__(self, functions: Iterable[Callable[..., Any]] = ()) -> None:
         self._tests: dict[str, Callable[..., Any]] = {}
+        self._index: dict[str, str] = {}  # GUID or version IRI to label
         for function in functions:
             self.register(function)
 
     def register(self, function: F) -> F:
-        """Add a decorated test; usable as a decorator. Labels and GUIDs must be unique."""
+        """Add a decorated test; usable as a decorator. Labels, GUIDs and versions must be unique.
+
+        The registered callable (also returned) is guarded so that it never
+        raises for a data or service condition; see :func:`_guard`.
+        """
         meta = _validate(function)
         if meta.label in self._tests:
             raise ValueError(f"Duplicate BDQ label: {meta.label}")
-        for other in self._tests.values():
-            if metadata_of(other).guid == meta.guid:
-                raise ValueError(f"Duplicate BDQ GUID {meta.guid} for {meta.label}")
-        self._tests[meta.label] = function
-        return function
+        if meta.guid in self._index:
+            raise ValueError(f"Duplicate BDQ GUID {meta.guid} for {meta.label}")
+        if meta.version in self._index:
+            raise ValueError(f"Duplicate BDQ version {meta.version} for {meta.label}")
+        guarded = _guard(function)
+        self._tests[meta.label] = guarded
+        self._index[meta.guid] = meta.label
+        self._index[meta.version] = meta.label
+        return guarded
 
     def __iter__(self) -> Iterator[Callable[..., Any]]:
         return iter(self._tests.values())
@@ -170,6 +250,85 @@ class Registry:
 
     def labels(self) -> list[str]:
         return sorted(self._tests)
+
+    def find(self, identifier: str) -> Callable[..., Any] | None:
+        """Look a Test up by label, GUID (with or without ``urn:uuid:``) or version IRI."""
+        identifier = identifier.removeprefix("urn:uuid:")
+        label = identifier if identifier in self._tests else self._index.get(identifier)
+        return None if label is None else self._tests[label]
+
+    def lookup(self, identifier: str) -> Callable[..., Any]:
+        """As :meth:`find`, but raise ``KeyError`` for an unknown identifier."""
+        function = self.find(identifier)
+        if function is None:
+            raise KeyError(f"No BDQ test implementation for {identifier!r}")
+        return function
+
+    def info(self, identifier: str) -> TestInfo:
+        """Describe a Test (by label, GUID or version IRI) without inspecting its function."""
+        function = self.lookup(identifier)
+        meta = metadata_of(function)
+        parameters = signature(function).parameters
+        declared = []
+        for name, annotation in arguments(function):
+            default = parameters[name].default
+            required = default is SignatureParameter.empty
+            declared.append(
+                ArgumentInfo(
+                    name,
+                    type(annotation).__name__,
+                    annotation.term,
+                    required,
+                    None if required else default,
+                )
+            )
+        return TestInfo(
+            meta.kind,
+            meta.label,
+            meta.guid,
+            meta.version,
+            meta.specification,
+            meta.resource_type,
+            tuple(declared),
+        )
+
+    def unimplemented(self) -> list[StandardTest]:
+        """The standard's Tests (packaged list of 254) that this registry does not implement."""
+        return [test for test in standard_tests() if test.label not in self._tests]
+
+    def run_test(
+        self,
+        identifier: str,
+        record: Mapping[str, str | None],
+        parameters: Mapping[str, str | None] | None = None,
+    ) -> DQResponse[Any]:
+        """Run a SingleRecord Test on one record and return its Response.
+
+        ``record`` maps Darwin Core terms (``"dwc:eventDate"``) to strings or
+        ``None``; only the terms the Test declares are read, and a missing term
+        is ``None``. Values are passed as given: the Test itself evaluates
+        Empty. ``parameters`` maps BDQ terms to values; an Empty value leaves
+        the default. The inputs are not changed. This adds no workflow:
+        ordering, aggregation and applying Amendments belong to the caller.
+        An unknown identifier or parameter term raises, as it is a caller error.
+        """
+        function = self.lookup(identifier)
+        info = self.info(identifier)
+        if info.resource_type != "SingleRecord":
+            raise TypeError(f"{info.label} is a {info.resource_type} Test; it takes Responses")
+        given = dict(parameters or {})
+        unknown = set(given) - set(info.terms("Parameter"))
+        if unknown:
+            raise ValueError(f"{info.label} has no parameter {', '.join(sorted(unknown))}")
+        kwargs: dict[str, str | None] = {}
+        for argument in info.arguments:
+            if argument.role == "Parameter":
+                value = given.get(argument.term)
+                if value is not None and not is_empty(value):
+                    kwargs[argument.name] = value
+            else:
+                kwargs[argument.name] = record.get(argument.term)
+        return cast(DQResponse[Any], function(**kwargs))
 
     def to_rdf(self) -> Graph:
         """Describe the tests in the bdqffdq structure that bdq-generate reads.

@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLAN = ROOT / "IMPLEMENTATION_PLAN.md"
 OUTPUT = ROOT / "tests" / "manifests" / "test_coverage.csv"
+INVENTORY = ROOT / "src" / "bdq_qc" / "data" / "standard_tests.csv"
+INVENTORY_COLUMNS = ["label", "guid", "version_iri", "type", "resource_type", "domain"]
 
 DIST = "tg2/_review/dist"
 GUIDE = "tg2/_review/docs/guide/implementers"
@@ -137,23 +139,37 @@ def render(rows: list[dict[str, str]]) -> str:
     return out.getvalue()
 
 
+def render_inventory(rows: list[dict[str, str]]) -> str:
+    """The packaged list of the standard's Tests (no rdflib needed to read it)."""
+    import io
+
+    out = io.StringIO()
+    writer = csv.DictWriter(out, INVENTORY_COLUMNS, extrasaction="ignore", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--bdq", type=Path, required=True, help="tdwg/bdq checkout")
     parser.add_argument("--check", action="store_true", help="do not write")
     args = parser.parse_args(argv)
 
-    text = render(build(args.bdq))
-    if args.check:
-        current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
-        if current != text:
-            print(f"{OUTPUT} is out of date", file=sys.stderr)
-            return 1
-        return 0
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text, encoding="utf-8", newline="")
-    print(f"wrote {OUTPUT}")
-    return 0
+    rows = build(args.bdq)
+    outputs = [(OUTPUT, render(rows)), (INVENTORY, render_inventory(rows))]
+    status = 0
+    for path, text in outputs:
+        if args.check:
+            current = path.read_text(encoding="utf-8") if path.exists() else ""
+            if current != text:
+                print(f"{path} is out of date", file=sys.stderr)
+                status = 1
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="")
+        print(f"wrote {path}")
+    return status
 
 
 if __name__ == "__main__":

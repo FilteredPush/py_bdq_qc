@@ -46,7 +46,7 @@ def test_registry_discovery_and_duplicates(monkeypatch):
             return Registry([example])
 
     monkeypatch.setattr("bdq_qc.ffdq.registry.entry_points", lambda **kwargs: [EntryPoint()])
-    assert discover()["VALIDATION_EXAMPLE"] is example
+    assert discover()["VALIDATION_EXAMPLE"].__wrapped__ is example
     with pytest.raises(ValueError, match="Duplicate"):
         Registry([example, example])
 
@@ -177,7 +177,9 @@ def test_binding_keeps_strings_and_defaults():
         "value": None,
         "source": "Other",
     }
-    assert bind(bound, {"dwc:eventDate": "[null]"})[0] == {"value": "\x00"}
+    # Sentinel-looking strings are ordinary NotEmpty values; real NULs are kept.
+    assert bind(bound, {"dwc:eventDate": "[null]"})[0] == {"value": "[null]"}
+    assert bind(bound, {"dwc:eventDate": " \x00"})[0] == {"value": " \x00"}
     assert bind(bound, {})[1] == ["dwc:eventDate"]
 
 
@@ -242,7 +244,7 @@ def test_registry_public_api():
     registry = Registry([example])
     assert len(registry) == 1
     assert "VALIDATION_EXAMPLE" in registry
-    assert registry.get("VALIDATION_EXAMPLE") is example
+    assert registry.get("VALIDATION_EXAMPLE").__wrapped__ is example
     assert registry.get("NOPE") is None
     assert registry.labels() == ["VALIDATION_EXAMPLE"]
 
@@ -334,20 +336,21 @@ def test_run_row_reports_identity_and_outcome():
 
 
 def test_run_row_isolates_implementation_failures():
-    @validation(label="VALIDATION_RAISES", guid="4", version="v", specification="s")
+    @validation(label="VALIDATION_RAISES", guid="4", version="v4", specification="s")
     def raises(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
         raise RuntimeError("boom")
 
-    @validation(label="VALIDATION_MALFORMED", guid="5", version="v", specification="s")
+    @validation(label="VALIDATION_MALFORMED", guid="5", version="v5", specification="s")
     def malformed(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
         return "COMPLIANT"
 
     registry = Registry([raises, malformed])
     result = run_row(_row(Label="VALIDATION_RAISES", **{"dwc:eventDate": "x"}), registry)
-    assert result["outcome"] == "error" and "RuntimeError: boom" in result["message"]
-    assert result["LineNumber"] == "7"
+    assert result["outcome"] == "error" and result["code"] == "defect"
+    assert "RuntimeError: boom" in result["message"] and result["LineNumber"] == "7"
     result = run_row(_row(Label="VALIDATION_MALFORMED", **{"dwc:eventDate": "x"}), registry)
     assert result["outcome"] == "error" and "DQResponse" in result["message"]
+    assert result["code"] == "malformed_response"
 
 
 # --- CLI integration against real validation data --------------------------------------------
