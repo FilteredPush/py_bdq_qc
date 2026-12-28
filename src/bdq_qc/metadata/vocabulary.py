@@ -79,24 +79,30 @@ class Vocabulary:
             return Resolution(Match.AMBIGUOUS, None, candidates)
         return Resolution(Match.NONE)
 
-    def fragment(self, value: str, *, terms_only: bool = False) -> Resolution:
+    def fragment(self, value: str, *, terms_only: bool = False, prefix: bool = False) -> Resolution:
         """Find the one term that ``value`` abbreviates or is a long fragment of.
 
         An abbreviation ends in a full stop and is a prefix of a label
         (``"vag."``); a fragment of more than four characters is contained in
         one (case ignored). The match is AMBIGUOUS if the labels that qualify
         belong to different terms, and NONE if none do. With ``terms_only``
-        only term names are searched, not alternate labels.
+        only term names are searched, not alternate labels. With ``prefix`` any
+        prefix of a term name qualifies, with or without a full stop (``"f"``
+        for ``Female``), and fragments inside a name do not.
         """
         text = value.strip().lower().replace(".", "")
         abbreviation = value.endswith(".")
         found: set[str] = set()
+        if prefix:
+            terms_only, abbreviation = True, True
+            if not text:
+                return Resolution(Match.NONE)
         for term, aliases in self.labels.items():
             strings = (term,) if terms_only else (term, *aliases)
             for string in strings:
                 lowered = string.lower()
                 if (abbreviation and lowered.startswith(text)) or (
-                    len(text) > 4 and text in lowered
+                    not prefix and len(text) > 4 and text in lowered
                 ):
                     found.add(term)
         if len(found) == 1:

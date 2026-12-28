@@ -2,7 +2,7 @@
 
 from bdq_qc.ffdq import Registry
 
-from . import gbif, local, notempty
+from . import gbif, gbif_lists, license, local, notempty
 
 registry = Registry()
 for _factory in (
@@ -11,10 +11,18 @@ for _factory in (
     gbif.degreeofestablishment_standard,
     gbif.degreeofestablishment_standardized,
     gbif.occurrencestatus_standardized,
+    gbif_lists.pathway_standard,
+    gbif_lists.pathway_standardized,
+    gbif_lists.sex_standard,
+    gbif_lists.sex_standardized,
+    gbif_lists.typestatus_standard,
+    gbif_lists.typestatus_standardized,
 ):
     registry.register_factory(_factory)
 del _factory
 for _function in (
+    license.validation_license_standard,
+    license.amendment_license_standardized,
     local.validation_dctype_standard,
     local.amendment_dctype_standardized,
     local.validation_basisofrecord_standard,

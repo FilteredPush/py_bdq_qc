@@ -120,10 +120,11 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Seventeen Tests of the metadata domain are implemented so far
+Twenty-five Tests of the metadata domain are implemented so far
 (`bdq_qc.metadata`): seven `NotEmpty` Tests and the dc:type, basisOfRecord,
-occurrenceStatus, establishmentMeans and degreeOfEstablishment pairs (the last
-two use the `gbif-vocabularies` provider); the example uses a Test that is not yet implemented:
+occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
+sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the
+`gbif-vocabularies` provider); the example uses a Test that is not yet implemented:
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int

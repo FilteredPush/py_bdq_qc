@@ -1107,6 +1107,30 @@ local `dc:type` literals, occurrence-status alternatives, and amendment
 `NOT_AMENDED` versus `AMENDED` results. Test that each amendment changes only
 its specified terms.
 
+**Status (2026-12-28, branch `step-3b-vocabularies`): done.** All 8 Tests are
+implemented and all 78 validation rows (62 main, 16 non-printing) pass; the Java
+baseline agrees. Decisions:
+
+- Licence Tests need no service: `metadata/license.py` holds the Specification's
+  regular expression (full match; the optional `deed`/`legalcode` and language
+  suffixes; the CC0 language list has no `mi`) and the informal-name map. Java's
+  map is preserved as is, including its odd `CCBYNCD` key (`CCBYNCND` also
+  accepted). `AMENDMENT_LICENSE_STANDARDIZED` has no INTERNAL clause, so an empty
+  value is `NOT_AMENDED`; amended values end in `/legalcode`.
+- Pathway, sex and type status share one validation and one amendment ladder
+  (`metadata/gbif_lists.py`) over the 3a `Vocabulary`; the BDQ layer is a thin
+  factory per Test. `Vocabulary.fragment` gained `prefix=True` (sex and type
+  status match term-name prefixes; pathway keeps the abbreviation and
+  longer-than-four-character fragment rule, after a match ignoring case, spaces,
+  hyphens and underscores).
+- Type status is matched on the first word of each `|` element; amended
+  elements keep the rest of the text and are rejoined with ` | `.
+- Compliance is by exact, case-sensitive term name. Empty is checked before the
+  authority; an unsupported authority or unavailable vocabulary is EXTERNAL.
+- `authority.py` gained the Java names "Darwin Core pathway/sex/TypeStatus" and
+  the Pathway default "Pathway Controlled Vocabulary List of Terms".
+- Tests: `tests/test_metadata_vocabularies_2.py` (Java licence cases and more).
+
 ### Step 3b — OTHER: controlled vocabularies, part 2 (license and others)
 
 **Tests (8; 62 + 16 rows; cumulative 25 Tests, 190 + 51 rows)**
