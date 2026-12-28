@@ -1,8 +1,51 @@
 # BDQ Test implementation plan
 
-Status: proposed, revised 2026-12-28 after review. The framework is in place,
-but none of the 254 standard Tests (110 SingleRecord and 144 MultiRecord) is
-implemented yet.
+Status: active, revised 2026-12-28 after integration review. Steps 0, 1a-1d,
+2, 3a and 3b are implemented: 25 of the 110 SingleRecord Tests are registered.
+The 144 MultiRecord Measures have generated metadata but no implementations.
+Step 18 is the next implementation step, before Steps 4-17. The companion
+workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
+through it.
+
+## Repository write boundary (hard constraint)
+
+Work under this plan may modify only `FilteredPush/py_bdq_qc` and
+`FilteredPush/py_bdq_workbench`. Every other repository is reference-only,
+including `tdwg/bdq`, `rs.tdwg.org`, the Java `_qc` libraries, `kurator-ffdq`,
+`bdqtestrunner`, and Java `bdq_workbench`. Reference-only means no file edits,
+generated output, branches, commits, tags, pushes, pull requests, issue edits,
+or issue comments. Never change source RDF, validation CSVs, Java code, or
+Java expected output to make Python agree.
+
+Read, copy with provenance, or execute reference material where needed. Keep
+scratch output outside reference checkouts. Record discrepancies and baseline
+decisions in this repository or the companion workbench. Hand any required
+external correction to the user as a finding; do not make it under this plan.
+
+## Provider policy
+
+Development tests use small, targeted, versioned recordings of the exact
+source-authority requests exercised when validating implementations,
+especially against the Test validation CSVs. Replay is offline and strict,
+with no live fallback. These recordings are development-only validation
+fixtures, not a supported offline mode for evaluating arbitrary datasets and
+not dataset-run provenance. Other focused unit tests may use fake providers.
+
+Evaluation of arbitrary datasets uses live source authorities with bounded,
+thread-safe, single-flight response caching. Duplicate lookups coalesce;
+successful answers remain cached within the configured bounds; failures follow
+the short backoff semantics and never become scientific negatives. Dataset
+caches are ephemeral per context/process, not persistent cross-run authority
+snapshots. Do not add a production response-recording mode or replayable
+dataset-run artifact.
+
+The library will expose an explicit standard-context factory for its known
+cached live providers. Construction and discovery perform no network I/O.
+Provider-dependent registrations will expose required provider names through
+public metadata so frameworks can preflight configuration without invoking a
+Test. `discover()` remains suitable for metadata and explicit embedding; the
+execution framework chooses and binds the context. `bdq-run` remains
+conformance-oriented and uses targeted recordings for routine verification.
 
 Revision summary (2026-12-28): corrected the `bdqval:Empty` rule to the
 normative definition (U+0000-U+0020 only strings are Empty) and added the
@@ -14,6 +57,13 @@ with its own milestones; defaulted all gates to recorded service responses
 with Java as the live-service canary; moved geospatial decisions into Step 1;
 split Steps 1, 3, 13 and 16; added interim 0.x releases and a scale/parallel
 section; and removed ALA/APNI from scope.
+
+Integration-plan revision (2026-12-28): restricted writes to the two Python
+repositories; distinguished development-only targeted response recordings
+from cached-live evaluation of arbitrary datasets; made Step 18 the next
+implementation step as its dependencies already required; kept WB-B open
+pending real-Measure integration; and added provider-requirements metadata
+and preflight to the public API work.
 
 ## Executive overview
 
@@ -173,14 +223,17 @@ before domain implementations accumulate. The target contract has six parts:
 - **Execution context (provider binding):** the standard's Test signature
   carries only Information Elements and Parameters, so authority clients,
   local vocabularies/geometries, HTTP policy and caches cannot be extra
-  arguments. The leading design, to be confirmed in Step 1b with an
-  external-consumer test, is that provider-dependent Tests are implemented on
-  small objects constructed with an explicit context, and the registry hands
-  frameworks callables **bound** to a context whose signatures are exactly the
-  RDF-generated ones. A default context uses the standard authorities and
-  local data; a framework or test substitutes recorded or local providers by
-  building another bound registry. No mutable module singleton, ambient
-  context variable or per-call client construction.
+  arguments. Provider-dependent Tests are implemented on small objects
+  constructed with an explicit context, and the registry hands frameworks
+  callables **bound** to a context whose signatures are exactly the
+  RDF-generated ones. An explicit standard context uses cached live standard
+  authorities and local data for arbitrary-dataset evaluation. Development
+  validation substitutes targeted recorded or local providers by building
+  another bound registry; replay is not an arbitrary-dataset evaluation mode.
+  Provider-dependent registrations expose required provider names in public
+  metadata, and the context exposes a preflight check for missing names.
+  Construction and discovery perform no network I/O. No mutable module
+  singleton, ambient context variable or per-call client construction.
 - **Responsibilities, following sections 6.5.1 and 6.6 of the implementers
   guide.** The library owns the decision rules, the structured `Response`,
   the `bdqval:Empty` evaluation at the point of Test evaluation, and caching
@@ -446,6 +499,12 @@ deeper, not a reason to conclude that a Test has little behavior to verify.
 
 ## 3. Complementary levels of verification
 
+Use separate development environments for the two Python repositories, or
+install each repository's complete `.[dev]` extra before running its suite.
+The workbench does not need the library's `rdf` extra at runtime; a workbench
+environment that cannot run the library's RDF tests is an environment setup
+issue, not a product integration defect.
+
 SingleRecord implementation steps use the first three levels. MultiRecord
 Measures use the Java-derived unit cases and the dedicated internal response
 collection tests in Section 3.5; they have no rows in the SingleRecord
@@ -552,15 +611,20 @@ BDQ baseline for Java and Python. Its default classes are
 `DwCMetadataDQDefaults`, `DwCGeoRefDQDefaults`, `DwCEventDQDefaults`,
 `DwCOtherDateDQDefaults`, and `DwCSciNameDQDefaults`.
 
-Provider modes, in this priority:
+Provider modes, in this priority for development verification:
 
-- **Recorded (default).** All routine Python gates run against recorded
-  authority responses checked in with their provenance. This is what CI and
-  the step gates use, because it is fast, offline and deterministic.
-- **Live (opt-in).** The same suite can be pointed at live services. A live
-  run detects that an authority has changed, but it is slower and can also
-  fail from service outages, so a live failure is a triage signal and never
-  by itself a code defect or a gate failure.
+- **Targeted recorded responses (default for tests).** All routine Python
+  gates run against small recordings of the authority requests exercised by
+  the validation cases, checked in with their provenance. This is what CI and
+  the step gates use, because it is fast, offline and deterministic. These
+  fixtures support development validation only and are not an offline mode for
+  arbitrary datasets.
+- **Live (opt-in for tests; normal for datasets).** The same suite can be
+  pointed at live services. A live test run detects that an authority has
+  changed, but it is slower and can also fail from service outages, so a live
+  failure is a triage signal and never by itself a code defect or a gate
+  failure. Arbitrary-dataset evaluation through the workbench instead uses
+  cached live providers normally, with ephemeral per-context/process caches.
 - **Java as the canary.** The Java implementation run live against the
   validation data is the early warning that source-authority data have
   changed. When the Java run diverges from the recorded baseline, the
@@ -598,7 +662,9 @@ Java runner just to support Python.
 Validation rows are synthetic and do not exercise complete records, repeated
 values, relational inputs, amendment ordering, or reporting. The downstream
 `py_bdq_workbench` project should therefore compare itself with Java
-`bdq_workbench` using real records (its own plan is in its repository; markers are in Section 8). That acceptance work must
+`bdq_workbench` using real records (its own plan is in its repository; markers are in Section 8). Real
+arbitrary-dataset runs use cached live authorities; targeted recorded
+responses remain confined to development validation. That acceptance work must
 use the public API of this project; it must not require importing private Test
 modules or duplicating Test logic. It is an application integration check, not
 a required Java differential harness for the MultiRecord unit algorithms.
@@ -666,11 +732,12 @@ vocabularies, Getty TGN, annotations, and any remote gazetteer. Unit and
 validation CI uses recorded or local providers by default; a live provider is
 selectable with the same interface (Section 3.3). Production providers can use
 HTTP, but must have explicit timeouts, bounded retries, caching rules, and
-service-unavailable responses. Provide a small recording tool that captures
-request/response pairs from a live run into versioned fixtures, and a replay
-provider that fails loudly on an unrecorded request rather than falling back to
-the network. Record request/response pairs rather than
-unbounded live API snapshots. In particular, distinguish a moving authority
+service-unavailable responses. Provide a small development recording tool that
+captures the targeted request/response pairs needed by validation cases into
+versioned fixtures, and a replay provider that fails loudly on an unrecorded
+request rather than falling back to the network. These fixtures and tools are
+for development validation only, not persistent artifacts of arbitrary-dataset
+runs. Record request/response pairs rather than unbounded live API snapshots. In particular, distinguish a moving authority
 such as `CatalogOfLife:Latest` from a pinned ChecklistBank dataset; a changed
 answer may require a new fixture baseline rather than a code fix.
 
@@ -702,8 +769,10 @@ A step is complete only when all of the following are true:
       conformance files.
 - [ ] No Test raises for a data or service condition: fault-injection tests
       (provider timeout, malformed answer, internal error) return a structured
-      non-result `Response`. Threaded and process-parallel runs over the scoped
-      Tests give the same responses as a sequential run, and varying
+      non-result `Response`. Provider-dependent registrations expose their
+      required provider names publicly, and a consumer can preflight missing
+      providers without invoking a Test. Threaded and process-parallel runs over
+      the scoped Tests give the same responses as a sequential run, and varying
       undeclared record fields does not change a response.
 - [ ] For scoped SingleRecord Tests, the Java reference run passes and
       normalized Java/Python results agree. Any external-data difference is
@@ -729,18 +798,20 @@ Steps 2-17 (with the sub-steps 3a/3b, 13a/13b and 16a/16b) partition all 110
 SingleRecord Tests, all 1151 main validation rows, and all 199 non-printing
 rows. Step 18 adds the 144 MultiRecord Measures without inventing validation
 CSV rows. These counts are acceptance checks for the manifest as well as
-progress indicators; the full inventory after Step 18 is 254 Tests.
+progress indicators; after Steps 2-17 and Step 18, the full implemented
+inventory is 254 Tests.
 
 Ordering notes:
 
 - After Step 1 the four domains are independent and can proceed in parallel
   (OTHER, TIME, NAME, SPACE), subject to the shared-helper regression gates.
   The step order below is a sequential default, not a dependency chain.
-- Step 18 depends only on Step 1, not on any domain Test, because Measures
-  consume `Response` objects. Do it immediately after Step 1 (Step 1d below
-  prepares its metadata) so the companion workbench has complete QA/QC
-  aggregation as soon as any Validation exists. Its number is kept to avoid
-  renumbering.
+- **Step 18 is the next implementation step, before Steps 4-17.** It depends
+  only on Step 1, not on any domain Test, because Measures consume `Response`
+  objects. Step 1d has prepared its metadata, so the companion workbench can
+  have complete QA/QC aggregation as soon as any Validation exists. Its number
+  is kept to avoid renumbering. WB-B stays open until those real registrations
+  pass through the workbench.
 - Row targets are written "main + non-printing". A step's non-printing rows
   are those in the second file for that step's Tests.
 
@@ -749,7 +820,7 @@ clearly discoverable (Step 1a), so consumers can adopt early:
 
 | Release | After | Content |
 |---|---|---|
-| 0.1 | Steps 1 and 18 | API alpha, Empty predicate, MultiRecord Measures (144), no SingleRecord Tests |
+| 0.1 | Steps 1 and 18 | API alpha, Empty predicate, MultiRecord Measures (144), plus any SingleRecord Tests already implemented |
 | 0.2 | Steps 2-4 | OTHER minus `ISSUE_ANNOTATION_NOTEMPTY` |
 | 0.3 | Steps 5-9 | TIME |
 | 0.4 | Steps 10-12 | NAME |
@@ -758,7 +829,10 @@ clearly discoverable (Step 1a), so consumers can adopt early:
 
 Releases before 1.0 may change the API with release notes; the compatibility
 promise of Section 1.2 starts at 1.0. A release needs only the gates of the
-steps it contains, plus the packaging checks.
+steps it contains, plus the packaging checks. Package version 0.1.0 already
+exists while Step 18 remains open; do not rewrite that history. Before the next
+requested release, reconcile the version, actual content, companion minimum
+dependency, and release notes. Publishing is a separate explicit action.
 
 ### Step 0 — Pin baselines and build the coverage ledger
 
@@ -888,14 +962,15 @@ Python 3.10-3.12 runs are done by CI (only 3.13 was run locally).
 **Work**
 
 - Design and implement the provider binding of Section 1.1: context object,
-  bound registry whose callables keep the RDF-generated signatures, default and
-  substitute providers, and an authority-provider interface. Specify
-  configuration errors, service failures, cache ownership, and thread safety
-  in the API documentation.
-- Add the recorded-response provider, the recording tool, and the replay
-  provider that fails on an unrecorded request (Section 4), plus HTTP fixture
-  support, timeouts, bounded retries, and the thread-safe LRU cache with single
-  flight (Section 1.3).
+  bound registry whose callables keep the RDF-generated signatures, an explicit
+  cached-live standard context for arbitrary datasets, and substitute providers
+  for development validation. Specify configuration errors, service failures,
+  cache ownership, and thread safety in the API documentation.
+- Add the recorded-response provider, the development recording tool, and the
+  replay provider that fails on an unrecorded request (Section 4), plus HTTP
+  fixture support, timeouts, bounded retries, and the thread-safe LRU cache
+  with single flight (Section 1.3). Expose required provider names publicly
+  and support preflight of missing providers.
 - Prove the design with one external consumer: the first cut of the companion
   `py_bdq_workbench` (Section 8, marker WB-A), or a minimal in-repo example if it is not
   yet available, executing a stub Test through a bound registry sequentially,
@@ -911,9 +986,12 @@ single-flight tests pass under concurrency; parallel responses equal
 sequential responses; fault injection yields structured responses.
 
 **Status (2026-12-28, branch `step-1b-context-providers`):** implemented.
-`py_bdq_workbench` does not exist yet, so the in-repo example
-(`examples/mini_runner.py`, `examples/stub_provider_tests.py`) is the
-consumer; marker WB-A stays open until the workbench's first cut replaces it.
+The in-repo example (`examples/mini_runner.py`,
+`examples/stub_provider_tests.py`) was the initial consumer. The companion
+workbench's W2 binding/executor now satisfies WB-A. The explicit standard
+cached-live context and public provider-requirements preflight described above
+remain integration-hardening work; current provider-dependent runs still need
+an explicitly bound context.
 
 - `bdq_qc.ffdq.context`: `Context`, `Provider`, `Request`, `Response`,
   `ConfigurationError`, `ServiceUnavailable`, `UnrecordedRequest`.
@@ -1147,6 +1225,32 @@ language/deed/legalcode paths, and malformed URLs, plus pathway, sex and type
 status alternatives. Test that each amendment changes only its specified
 terms.
 
+### Integration hardening — standard provider context and preflight
+
+**Sequencing:** after Step 18 and before workbench W5a. This is new integration
+work, not part of the completed Step 1b status.
+
+**Work**
+
+- Add an explicit standard-context factory for known cached live providers,
+  initially `gbif-vocabularies`; later domain steps extend the same factory
+  registry. Construction and discovery perform no network I/O, and each worker
+  process constructs its own context.
+- Expose required provider names on public Test/registry metadata without
+  changing RDF-generated Darwin Core signatures. Add a context/preflight helper
+  that reports missing provider names before execution.
+- Preserve unbound discovery and strict `ConfigurationError` semantics. Normal
+  arbitrary-dataset execution uses cached live providers; strict replay remains
+  development-only validation tooling with no network fallback.
+- Avoid redundant `CachedProvider(HttpProvider(...))` wrapping because
+  `HttpProvider` already owns a cache.
+- Test construction with fake transports, missing-provider diagnostics,
+  duplicate-request coalescing, replay isolation, and installed-wheel imports.
+
+**Gate:** a consumer can configure cached-live arbitrary-dataset execution and
+preflight provider requirements entirely through public APIs; development
+validation can configure strict replay without network fallback.
+
 ### Step 4 — OTHER: conditional default and response-counting Measures
 
 **Tests (5; 21 + 2 rows; cumulative 30 Tests, 211 + 53 rows)**
@@ -1164,9 +1268,10 @@ malformed response lists, no Tests run, empty results, every result state,
 amendment JSON containing quotes, and exact integer outputs. The Measures act
 on simulated responses identified by Test GUID, not on arbitrary strings.
 
-**Downstream milestone:** in the separate workbench project, add offline OTHER
-records exercising vocabulary amendments and post-amendment Measures, with
-Java workbench output as reference. `ISSUE_ANNOTATION_NOTEMPTY` remains Step
+**Downstream milestone:** in the separate workbench project, add OTHER
+validation-data cases exercising vocabulary amendments and post-amendment
+Measures with targeted development recordings, using Java workbench output as
+a reference. `ISSUE_ANNOTATION_NOTEMPTY` remains Step
 17, so this is not yet full-domain completion.
 
 ### Step 5 — TIME: parsing kernel, presence, and atomic ranges
@@ -1327,8 +1432,10 @@ JSON exactly and distinguish no match, multiple matches, and service failure.
 
 **Downstream milestone:** execute real records containing synonyms, ambiguous
 names, higher classification, and existing identifiers in the separate
-workbench project. Use a controlled authority fixture for the normal gate and
-report live-authority parity separately. This completes the 22 core
+workbench project. These arbitrary real-record runs use cached live
+authorities; targeted recorded responses remain on the validation-data gate.
+Report live-authority parity separately from deterministic conformance tests.
+This completes the 22 core
 SingleRecord NAME Tests; their associated MultiRecord Measures are registered
 in Step 18.
 
@@ -1453,12 +1560,14 @@ check.
 **Completion gate:** all 110 registered SingleRecord Tests pass all 1151
 main and 199 non-printing validation rows (guide §8.5), with zero `fail`, `error`, `unimplemented`, or `unsupported`
 outcomes. Java reference results pass and agree after normalization. This
-completes the 31 core SingleRecord OTHER Tests and the SingleRecord inventory;
-the MultiRecord Measures follow in Step 18.
+completes the 31 core SingleRecord OTHER Tests and the SingleRecord inventory.
+The MultiRecord Measures are already implemented in Step 18, which precedes
+Steps 4-17.
 
-### Step 18 — MultiRecord: generic QA and QC Measures
+### Step 18 — MultiRecord: generic QA and QC Measures (next implementation step)
 
-**Tests (144; no SingleRecord validation rows; cumulative 254 Tests)**
+**Tests (144; no SingleRecord validation rows; 50 registered Tests with the 25
+already implemented, and 254 after Steps 4-17)**
 
 Implement and register the 72 QA and 72 QC Measures described in Section 1.
 They cover every one of the 72 SingleRecord Validations and use three generic
@@ -1491,9 +1600,12 @@ invalid mixed inputs. Reconcile all 144 registrations with RDF and assert one
 QA/QC pair per source Validation. No Java execution, `bdqtestrunner`, network,
 Darwin Core ingestion, or workbench is required for this gate.
 
-**Completion gate:** all 254 terms are implemented and registered. The 110
-SingleRecord Tests still pass all 1151 + 199 validation rows; all 144 MultiRecord
-Measures pass their internal unit and registration tests.
+**Completion gate:** all 144 MultiRecord Measures are implemented and
+registered and pass their internal unit and registration tests. Every
+SingleRecord Test implemented so far still passes its rows in both conformance
+files, with no regression in the full existing suite. Steps 4-17 then complete
+the 110 SingleRecord Tests; Step 19 verifies the final 254-Test inventory.
+Workbench W5b must verify real Measure integration before WB-B is marked met.
 
 ### Step 19 — Final compatibility, downstream smoke test, and release readiness
 
@@ -1563,10 +1675,17 @@ completion gate, not the workbench's own schedule.
 | Marker | Needed by | Minimum workbench capability |
 |---|---|---|
 | WB-A | Step 1b (API review) | Binds a Darwin Core row to a registry-provided signature by Acted Upon and Consulted terms, invokes a stub Test, emits the Response. Friction found is fixed here before Step 2. |
-| WB-B | Step 18 (MultiRecord Measures) | Use Case/Policy selection and QA/QC aggregation of recorded Responses. |
+| WB-B | Step 18 (MultiRecord Measures) | Use Case/Policy selection and QA/QC aggregation of typed Responses in development validation. |
 | WB-C | Release 0.2 onward, per domain release (Steps 4, 9, 12, 16b) | Deterministic single-worker run over the domain's fixture records, covering the phases (§6.4.1) and Amendment order (§6.4.2). |
-| WB-D | Release 0.5 | Real-world relational input and recorded-provider authority runs. |
+| WB-D | Release 0.5 | Real-world relational input with cached-live authority runs; ingest unit tests remain offline. |
 | WB-E | Release 1.0 (Step 19) | Parallel and distinct-tuple-deduplicated execution (§6.2, 6.6.1) at the scale of Section 1.3, with responses identical to sequential runs. |
+
+**Marker status (2026-12-28):** WB-A is met by workbench W2. WB-B is open:
+workbench W5 supplies selection and aggregation machinery with fake Measures,
+but Step 18 must supply the real registrations and workbench W5b must verify
+them before the marker is met. WB-C machinery exists, but each domain's marker
+requires a real domain-fixture run rather than fake Amendments alone. WB-D and
+WB-E are open.
 
 Failures at a marker that trace to a Test depending on an undeclared field,
 or to an API gap, are `py_bdq_qc` defects. Reporting and export components
