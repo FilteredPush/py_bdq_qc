@@ -1036,6 +1036,23 @@ Add the literal strings `"none"`, `"null"`, `"None"`, and `"NULL"` as NotEmpty
 cases. Verify that Issues return `POTENTIAL_ISSUE`/`NOT_ISSUE`, not validation
 compliance values.
 
+**Status (2026-12-28, branch `step-2-empty-value-validations`):** implemented.
+
+- `src/bdq_qc/metadata/notempty.py` implements the seven Tests; all are
+  registered in `bdq_qc.metadata.registry`. Layering decision: the logic is
+  two small helpers (`validate_not_empty`, `issue_if_not_empty`) over the single
+  `bdq_qc.ffdq.is_empty`, and each Test is a thin decorated function that names
+  its term. Java has no richer generic layer for these Tests, so no more is
+  needed. The literals `"none"`/`"null"` are NotEmpty.
+- `tests/test_metadata_notempty.py` covers Empty and NotEmpty inputs, Issue
+  versus Validation result types, the dataGeneralizations note, and
+  reconciliation of GUID, version IRI, Specification and ActedUpon term against
+  the pinned RDF.
+- Validation data: 51 main + 14 non-printing rows pass (`bdq-run`); the Java
+  baseline passes the same 65 rows, so the two agree with no ledger entries.
+- `tools/build_manifests.py` now fills `python_module`, `java_reference` and
+  `status` from the installed registries and `java_case_manifest.csv`.
+
 ### Step 3a — OTHER: controlled vocabularies, part 1 (shared resolver)
 
 **Tests (10; 77 + 21 rows; cumulative 17 Tests, 128 + 35 rows)**
