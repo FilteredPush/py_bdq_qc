@@ -20,7 +20,8 @@ def test_version_and_baseline_exposed():
 def test_core_imports_do_not_load_optional_dependencies():
     code = (
         "import sys, bdq_qc, bdq_qc.ffdq, bdq_qc.providers, bdq_qc.runner;"
-        "bad = [m for m in ('shapely', 'pyproj', 'numpy', 'requests') if m in sys.modules];"
+        "optional = ('shapely', 'pyproj', 'numpy', 'requests', 'rdflib', 'jinja2');"
+        "bad = [m for m in optional if m in sys.modules];"
         "sys.exit(1 if bad else 0)"
     )
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0

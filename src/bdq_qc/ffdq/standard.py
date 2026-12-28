@@ -34,3 +34,40 @@ def standard_tests() -> tuple[StandardTest, ...]:
         )
         for row in csv.DictReader(io.StringIO(text, newline=""))
     )
+
+
+@dataclass(frozen=True)
+class MultiRecordMeasure:
+    """One mechanical MultiRecord Measure and the Test whose Responses it aggregates."""
+
+    label: str
+    guid: str
+    version: str
+    rule: str
+    aggregated_guid: str
+    aggregated_label: str
+    aggregated_kind: str
+    return_type: str
+
+
+@lru_cache(maxsize=1)
+def multirecord_measures() -> tuple[MultiRecordMeasure, ...]:
+    """The pinned registration table of the 144 MultiRecord Measures.
+
+    Generated from the RDF baseline by ``tools/build_multirecord_table.py``;
+    ``rule`` identifies the generic algorithm (Step 18) that each one uses.
+    """
+    text = resources.files("bdq_qc").joinpath("data/multirecord_measures.csv").read_text("utf-8")
+    return tuple(
+        MultiRecordMeasure(
+            row["label"],
+            row["guid"],
+            row["version_iri"],
+            row["rule"],
+            row["aggregated_guid"],
+            row["aggregated_label"],
+            row["aggregated_kind"],
+            row["return_type"],
+        )
+        for row in csv.DictReader(io.StringIO(text, newline=""))
+    )

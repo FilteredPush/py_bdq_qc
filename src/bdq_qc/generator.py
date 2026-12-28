@@ -16,11 +16,18 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from jinja2 import Environment, StrictUndefined
-from rdflib import RDF, RDFS, Graph
-from rdflib.namespace import DCTERMS, OWL
+try:
+    from jinja2 import Environment, StrictUndefined
+    from rdflib import RDF, RDFS, Graph
+    from rdflib.namespace import DCTERMS, OWL, Namespace
+except ImportError as error:  # pragma: no cover
+    raise ImportError(
+        "Stub generation and RDF input need the rdf extra: pip install 'py-bdq-qc[rdf]'"
+    ) from error
 
-from bdq_qc.ffdq.namespaces import DEFAULT_RESOURCE_TYPE, FFDQ, PREFIXES, RESOURCE_TYPES
+from bdq_qc.ffdq.namespaces import DEFAULT_RESOURCE_TYPE, FFDQ_IRI, PREFIXES, RESOURCE_TYPES
+
+FFDQ = Namespace(FFDQ_IRI)
 
 KINDS = {
     "Validation": "validation",
@@ -34,12 +41,22 @@ RETURN_TYPES = {
     "issue": "DQResponse[IssueValue]",
     "measure": "DQResponse[MeasureValue]",
 }
+RESPONSE_TYPES = {
+    "validation": "ComplianceValue",
+    "amendment": "AmendmentValue",
+    "issue": "IssueValue",
+    "measure": "MeasureValue",
+}
 METHOD_LINKS = {
     "validation": FFDQ.forValidation,
     "amendment": FFDQ.forAmendment,
     "issue": FFDQ.forIssue,
     "measure": FFDQ.forMeasure,
 }
+MULTIRECORD_RETURNS = (
+    ("COMPLETE if", "DQResponse[CompletenessValue]"),
+    ("Count the number of", "DQResponse[int]"),
+)
 # Darwin Core data reaches the tests as strings, so every argument is a
 # string (or None); an implementation parses what it needs. ActedUpon and
 # Consulted arguments are required, Parameters default to their BDQ default
@@ -50,10 +67,11 @@ TEMPLATE = """\
 # These are stubs that raise NotImplementedError. Copy the functions you
 # implement into a hand-written module instead of editing this file;
 # bdq-generate will not overwrite it without --force.
+from collections.abc import Sequence
 from typing import Annotated
 from bdq_qc.ffdq import (
-    ActedUpon, AmendmentValue, ComplianceValue, Consulted, DQResponse,
-    IssueValue, MeasureValue, Parameter, Registry,
+    ActedUpon, AmendmentValue, CompletenessValue, ComplianceValue, Consulted,
+    DQResponse, IssueValue, MeasureValue, Parameter, Registry,
     amendment, issue, measure, validation,
 )
 
@@ -67,7 +85,7 @@ registry = Registry()
             specification={{ test.specification|repr }}{% if test.resource_type != default_resource_type %},
             resource_type={{ test.resource_type|repr }}{% endif %})
 def {{ test.name }}(
-{% for arg in test.arguments %}    {{ arg.name }}: Annotated[str | None, {{ arg.role }}({{ arg.term|repr }})]{% if arg.has_default %} = {{ arg.default|repr }}{% endif %},
+{% for arg in test.arguments %}    {{ arg.name }}: Annotated[{{ arg.type }}, {{ arg.role }}({{ arg.term|repr }}{% if arg.aggregates %}, aggregates={{ arg.aggregates|repr }}{% endif %})]{% if arg.has_default %} = {{ arg.default|repr }}{% endif %},
 {% endfor %}) -> {{ test.returns }}:
     raise NotImplementedError({{ (test.label ~ ' is not implemented')|repr }})
 {% endfor %}"""
@@ -125,6 +143,32 @@ def _resource_type(graph: Graph, node: Any) -> str:
     found = {str(value)[len(str(FFDQ)) :] for value in graph.objects(node, FFDQ.hasResourceType)}
     known = [name for name in RESOURCE_TYPES if name in found]
     return known[0] if len(known) == 1 else DEFAULT_RESOURCE_TYPE
+
+
+def resource_type_of(graph: Graph, node: Any) -> str:
+    return _resource_type(graph, node)
+
+
+def _aggregated(graph: Graph, test: Any, argument: dict[str, Any]) -> None:
+    """Type a MultiRecord input of Responses from ``bdqffdq:aggregatesResponsesFrom``."""
+    for element in graph.objects(test, FFDQ.hasActedUponInformationElement):
+        if argument["term"] not in {
+            _curie(graph, t) for t in graph.objects(element, FFDQ.composedOf)
+        }:
+            continue
+        sources = set(graph.objects(element, FFDQ.aggregatesResponsesFrom))
+        if not sources:
+            return
+        if len(sources) != 1:
+            raise ValueError(f"{test}: an input aggregates Responses from {len(sources)} Tests")
+        source = next(iter(sources))
+        kinds = [k for k in KINDS if (source, RDF.type, FFDQ[k]) in graph]
+        if len(kinds) != 1:
+            raise ValueError(f"{source}: aggregated Test not described in the graph")
+        kind = KINDS[kinds[0]]
+        argument["type"] = f"Sequence[DQResponse[{RESPONSE_TYPES[kind]}]]"
+        argument["aggregates"] = _guid(graph, source)
+        return
 
 
 def read_tests(
@@ -191,10 +235,20 @@ def read_tests(
                         "name": name,
                         "term": item,
                         "role": role,
+                        "type": "str | None",
+                        "aggregates": None,
                         "has_default": role == "Parameter",
                         "default": defaults.get(item),
                     }
                 )
+        returns = RETURN_TYPES[kind]
+        if resource_type_of(graph, node) == "MultiRecord":
+            for entry in arguments:
+                if entry["role"] == "ActedUpon":
+                    _aggregated(graph, node, entry)
+            for prefix, declared in MULTIRECORD_RETURNS:
+                if kind == "measure" and expected.startswith(prefix):
+                    returns = declared
         name = _identifier(label)
         if name in names:
             raise ValueError(f"Duplicate Python test name: {name}")
@@ -208,7 +262,7 @@ def read_tests(
                 "version": str(version),
                 "specification": expected,
                 "arguments": arguments,
-                "returns": RETURN_TYPES[kind],
+                "returns": returns,
                 "resource_type": _resource_type(graph, node),
             }
         )

@@ -23,6 +23,11 @@ class IssueValue(str, Enum):
     NOT_ISSUE = "NOT_ISSUE"
 
 
+class CompletenessValue(str, Enum):
+    COMPLETE = "COMPLETE"
+    NOT_COMPLETE = "NOT_COMPLETE"
+
+
 # Amendments return the changed Darwin Core terms ("dwc:eventDate") with
 # string values; Measures return a number or a string such as COMPLETE.
 AmendmentValue = dict[str, str]
