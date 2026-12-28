@@ -25,10 +25,13 @@ FIXTURE = Path(__file__).parent / "fixtures" / "gbif_vocabularies.json"
 VOCAB_LABEL = "VALIDATION_ESTABLISHMENTMEANS_STANDARD"
 LOCAL_LABEL = "VALIDATION_DCTYPE_STANDARD"
 ALL_PROVIDERS = (
+    "annosys",
     "catalogue-of-life",
+    "gbif-occurrences",
     "gbif-rank-vocabulary",
     GBIF_VOCABULARIES,
     "getty-tgn",
+    "web-annotation",
     "worms",
 )
 
@@ -204,9 +207,12 @@ def test_replay_is_strict_and_isolated_from_live_contexts():
     replay = replay_context({GBIF_VOCABULARIES: FIXTURE})
     registry = discover().bind(replay)
     assert registry.missing_providers() == (
+        "annosys",
         "catalogue-of-life",
+        "gbif-occurrences",
         "gbif-rank-vocabulary",
         "getty-tgn",
+        "web-annotation",
         "worms",
     )
     assert registry.missing_providers(labels=[VOCAB_LABEL]) == ()
