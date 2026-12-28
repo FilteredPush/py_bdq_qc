@@ -147,20 +147,37 @@ class Layer:
             trailing = len(pattern) - len(pattern.rstrip("\\"))
             if trailing % 2:
                 raise ValueError("The pattern ends with the escape character")
-            compiled.append((field, _like_pattern(pattern)))
+            # Java lower-cases both sides (so "İ" becomes "i" plus a combining dot and does not
+            # match "I"), where a case-insensitive regex would fold them together
+            like = _like_pattern(pattern.lower())
+            compiled.append((field, None if like is None else re.compile(like.pattern, re.DOTALL)))
         found = []
         for index, record in enumerate(self.records):
             for field, regex in compiled:
                 value = record.get(field)
-                if value is not None and regex is not None and regex.fullmatch(str(value)):
+                if value is not None and regex is not None and regex.fullmatch(str(value).lower()):
                     found.append(index)
                     break
         return found
 
-    def near(self, longitude: float, latitude: float, degrees: float, among: list[int]) -> bool:
-        """Is the point within ``degrees`` (planar) of the geometry of any record of ``among``?"""
+    def near(
+        self,
+        longitude: float,
+        latitude: float,
+        degrees: float,
+        among: list[int],
+        *,
+        negative_fails: bool = False,
+    ) -> bool:
+        """Is the point within ``degrees`` (planar) of the geometry of any record of ``among``?
+
+        A negative distance is an error where Java's query raises one (``negative_fails``) and
+        otherwise matches nothing.
+        """
         import shapely
 
+        if negative_fails and degrees < 0:
+            raise CqlError("DWITHIN needs a distance of zero or more")
         if not all(math.isfinite(value) for value in (longitude, latitude, degrees)):
             raise CqlError("NaN and Infinity are not numbers in ECQL")
         if not among:

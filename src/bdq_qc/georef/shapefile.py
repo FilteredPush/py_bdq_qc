@@ -124,8 +124,8 @@ def read_polygons(path: Path) -> list[Any]:
         if hole_rings:
             outlines = [shapely.Polygon(shell) for shell in shells]
             for ring in hole_rings:
-                inside = shapely.Polygon(ring).representative_point()
-                owners = [i for i, outline in enumerate(outlines) if outline.contains(inside)]
+                hole = shapely.Polygon(ring)
+                owners = [i for i, outline in enumerate(outlines) if outline.covers(hole)]
                 if owners:
                     holes[min(owners, key=lambda i: outlines[i].area)].append(ring)
         polygons = [

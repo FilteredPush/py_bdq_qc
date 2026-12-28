@@ -179,9 +179,7 @@ def validation_coordinatesstateprovince_consistent(
         return _internal("dwc:stateProvince is empty.")
     try:
         layer = geodata.layer(geodata.ADMIN_1)
-        tests = [(field, state_province) for field in _STATE_FIELDS]
-        tests += [(field, state_province + "%") for field in _STATE_PREFIX_FIELDS]
-        among = layer.matching(tests)
+        among = _states_named(layer, state_province)
     except ServiceUnavailable as error:
         return _unavailable(error)
     except ValueError as error:
@@ -298,7 +296,8 @@ def _center_of_country(
         return _internal(comment + "Unable to read the coordinates as numbers.")
     pattern = geodata.cql_literal(country_code)
     among = layer.matching([("iso2", pattern)])
-    if layer.near(longitude, latitude, geodata.degrees(buffer_km), among):
+    degrees = geodata.degrees(buffer_km)
+    if layer.near(longitude, latitude, degrees, among, negative_fails=True):
         return DQResponse(
             _RESULT,
             IssueValue.POTENTIAL_ISSUE,
@@ -452,5 +451,18 @@ def _coordinate(text: str | None, limit: float) -> float | None:
     return None if abs(value) > limit else value
 
 
+def _states_named(layer: geodata.Layer, name: str) -> list[int]:
+    """The admin-1 records Java's ``isPrimaryAloneKnown`` finds for ``name``."""
+    tests = [(field, name) for field in _STATE_FIELDS]
+    tests += [(field, f"{name}%") for field in _STATE_PREFIX_FIELDS]
+    return layer.matching(tests)
+
+
 def _near_land(layer: geodata.Layer, longitude: float, latitude: float, buffer_m: float) -> bool:
-    return layer.near(longitude, latitude, geodata.degrees(buffer_m / 1000.0), layer.everything())
+    return layer.near(
+        longitude,
+        latitude,
+        geodata.degrees(buffer_m / 1000.0),
+        layer.everything(),
+        negative_fails=True,
+    )
