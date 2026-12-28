@@ -1,7 +1,16 @@
 """Georeferencing quality checks."""
 
 from bdq_qc.ffdq import Registry
-from bdq_qc.georef import country, datum, presence, ranges, verbatim_coordinates, verbatim_range
+from bdq_qc.georef import (
+    country,
+    country_state,
+    datum,
+    presence,
+    ranges,
+    verbatim_coordinates,
+    verbatim_range,
+)
+from bdq_qc.providers import GETTY_TGN
 
 registry = Registry()
 for _function in (
@@ -22,6 +31,7 @@ for _function in (
     ranges.validation_maxelevation_inrange,
     ranges.validation_minelevation_lessthan_maxelevation,
     country.validation_countrycode_standard,
+    country_state.amendment_countrycode_standardized,
     datum.validation_geodeticdatum_standard,
     datum.amendment_geodeticdatum_standardized,
     datum.amendment_geodeticdatum_assumeddefault,
@@ -31,3 +41,11 @@ for _function in (
 ):
     registry.register(_function)
 del _function
+for _factory in (
+    country_state.country_found,
+    country_state.stateprovince_found,
+    country_state.countrycountrycode_consistent,
+    country_state.countrystateprovince_unambiguous,
+):
+    registry.register_factory(_factory, requires=(GETTY_TGN,))
+del _factory

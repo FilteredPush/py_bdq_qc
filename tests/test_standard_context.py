@@ -22,7 +22,7 @@ from bdq_qc.providers import standard as standard_module
 FIXTURE = Path(__file__).parent / "fixtures" / "gbif_vocabularies.json"
 VOCAB_LABEL = "VALIDATION_ESTABLISHMENTMEANS_STANDARD"
 LOCAL_LABEL = "VALIDATION_DCTYPE_STANDARD"
-ALL_PROVIDERS = ("catalogue-of-life", "gbif-rank-vocabulary", GBIF_VOCABULARIES)
+ALL_PROVIDERS = ("catalogue-of-life", "gbif-rank-vocabulary", GBIF_VOCABULARIES, "getty-tgn")
 
 
 def refuse(request, timeout):
@@ -185,7 +185,11 @@ def test_live_context_runs_a_test_over_a_fake_transport():
 def test_replay_is_strict_and_isolated_from_live_contexts():
     replay = replay_context({GBIF_VOCABULARIES: FIXTURE})
     registry = discover().bind(replay)
-    assert registry.missing_providers() == ("catalogue-of-life", "gbif-rank-vocabulary")
+    assert registry.missing_providers() == (
+        "catalogue-of-life",
+        "gbif-rank-vocabulary",
+        "getty-tgn",
+    )
     assert registry.missing_providers(labels=[VOCAB_LABEL]) == ()
     provider = replay.provider(GBIF_VOCABULARIES)
     with pytest.raises(UnrecordedRequest):

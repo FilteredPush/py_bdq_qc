@@ -26,6 +26,7 @@ CATALOGUE_OF_LIFE = "catalogue-of-life"
 GBIF_SPECIES = "gbif-species"
 WORMS = "worms"
 IRMNG = "irmng"
+GETTY_TGN = "getty-tgn"
 
 # A builder receives the provider name and the HttpProvider options given to
 # standard_context (transport, timeout, retries, backoff, sleep, cache).
@@ -42,6 +43,12 @@ def _http_builder(name: str, **options: Any) -> Provider:
 def _col_builder(name: str, **options: Any) -> Provider:
     # ChecklistBank asks for slow crawling: at most one request a second
     options.setdefault("min_interval", 1.0)
+    return HttpProvider(name, "live", **options)
+
+
+def _getty_builder(name: str, **options: Any) -> Provider:
+    # Java's client starts at most ten requests a second
+    options.setdefault("min_interval", 0.1)
     return HttpProvider(name, "live", **options)
 
 
@@ -112,3 +119,4 @@ register_standard_provider(CATALOGUE_OF_LIFE, _col_builder)
 register_standard_provider(GBIF_SPECIES)
 register_standard_provider(WORMS)
 register_standard_provider(IRMNG)
+register_standard_provider(GETTY_TGN, _getty_builder)

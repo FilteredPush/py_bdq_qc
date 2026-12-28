@@ -143,8 +143,8 @@ Options: `-l LABEL` (repeatable) runs only those Tests' rows;
 unrecorded request fails), and `--live NAME` from the live service;
 `--replay-dir DIR` configures every provider whose standard fixture file is in `DIR`
 (`gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
-`name_worms.json`, `name_irmng.json` for `gbif-vocabularies`, `gbif-rank-vocabulary`,
-`catalogue-of-life`, `worms`, `irmng`), for example `--replay-dir tests/fixtures`; it is as
+`name_worms.json`, `name_irmng.json`, `getty_tgn.json` for `gbif-vocabularies`, `gbif-rank-vocabulary`,
+`catalogue-of-life`, `worms`, `irmng`, `getty-tgn`), for example `--replay-dir tests/fixtures`; it is as
 strict as `--replay` (no network fallback), and `--replay` and `--live` take precedence over it;
 `--summary FILE` writes cumulative, per-file and per-label counts as JSON;
 with several files the per-file counts are also printed to stderr.
@@ -200,7 +200,12 @@ geodetic datum Tests (`VALIDATION_GEODETICDATUM_STANDARD`,
 EPSG tables bundled as data) and the three Amendments from verbatim values
 (`AMENDMENT_COORDINATES_FROM_VERBATIM`, `AMENDMENT_MINDEPTHMAXDEPTH_FROM_VERBATIM`,
 `AMENDMENT_MINELEVATIONMAXELEVATION_FROM_VERBATIM`; their numbers are written as Java's
-`Double.toString` does, and Java's thousands separators are not copied). Numbers are read as Java does
+`Double.toString` does, and Java's thousands separators are not copied), and the country and state
+Tests (`VALIDATION_COUNTRY_FOUND`, `VALIDATION_STATEPROVINCE_FOUND`,
+`VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT`, `VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS` and
+`AMENDMENT_COUNTRYCODE_STANDARDIZED`). The first four consult the Getty Thesaurus of Geographic
+Names (provider `getty-tgn`, which the Tests require); the ISO 3166, datahub and Natural Earth
+admin-0 country names are small tables inside the wheel. Numbers are read as Java does
 (ASCII digits, `.` and `-` only):
 
 ```python
@@ -211,7 +216,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 12 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 7 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

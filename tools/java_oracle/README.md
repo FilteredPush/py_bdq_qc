@@ -38,6 +38,17 @@ lines are ignored). `java -cp JAR:OUT DatumOracle dump` writes the `GEOUtil` EPS
 `python tools/gen_datum_data.py JAR OUT UnknownToWGS84Error.java` turns that and the datum-error grid into
 `src/bdq_qc/data/*.json`.
 
+## Country and state Tests (Step 15)
+
+`CountryOracle.java` runs `AMENDMENT_COUNTRYCODE_STANDARDIZED` and the local lookups of Java's
+`CountryLookup` (`NAMEFROMCODE`, `CODE2`, `DATAHUB`, `CODE2MATCHED`) and `NECOUNTRY` (the
+Natural Earth admin-0 name filter). Compile it against the jar with `-proc:none`, then
+`python tools/gen_country_parity.py JAR OUT` rewrites `tests/data/country_java_parity.jsonl`.
+`python tools/gen_country_data.py` regenerates `src/bdq_qc/data/country_codes.json` and
+`ne_admin0_names.json` from the Java sources and the jar's shapefile. The Getty TGN logic is not
+run against Java (the service is remote); it is tested with a fake transport and a recorded
+fixture.
+
 ## Verbatim Amendments (Step 14)
 
 `VerbatimOracle.java` runs the three verbatim Amendments (arguments in the Java signature
