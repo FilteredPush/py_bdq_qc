@@ -21,14 +21,22 @@ from `bdq_qc.ffdq`, providing `label`, `guid`, `version`, and `specification`.
 Use `typing.Annotated` with `ActedUpon`, `Consulted`, or `Parameter` to
 associate arguments with their prefixed BDQ/Darwin Core terms. Return a
 `DQResponse` with a `ResultState` and, for validations, a `ComplianceValue`.
-Register functions with a domain `registry.register` decorator.
+Register functions with a domain `registry.register` decorator. Registration
+validates the metadata: kind, non-empty fields, resource type, a term bound
+once, a default for every `Parameter`, and unique labels and GUIDs. A
+`Registry` offers `len()`, `in`, `get(label)`, `labels()`, `registry[label]`
+and iteration. Decorators preserve the decorated function's signature, and the
+package ships `py.typed`.
 
 Other distributions can expose a `Registry` through a `bdq.tests` entry point.
 `bdq_qc.ffdq.discover()` loads all installed registries and rejects duplicate
 labels. `registry.to_rdf()` returns an rdflib graph of test metadata and
 annotated arguments; for example, `registry.to_rdf().serialize(destination="tests.ttl")`.
-The export describes the metadata available to this framework, not the complete
-TDWG test graphs.
+The export uses the same structure the generator reads (Test, Method with
+`for<Kind>`, Specification, Arguments, information elements), so
+`bdq-generate` can regenerate stubs from it; a test covers this round trip.
+It carries no Method or Specification GUIDs, so it is not the complete TDWG
+test graph.
 
 ## Generating stubs
 
@@ -58,7 +66,9 @@ specification, not as an Argument in the RDF, are not generated.
 
 Generated functions raise `NotImplementedError`; copy selected functions
 into a domain module and implement them before registering them for use.
-Do not regenerate over hand-written implementations.
+Each generated file starts with a header naming its RDF sources and resource
+type. `bdq-generate` refuses to replace an existing output file unless
+`--force` is given, and writes atomically.
 
 ## Running validation data
 
@@ -68,10 +78,28 @@ columns by annotated term, and prints one JSON object per row. Values stay
 strings. An empty cell is `None` for ActedUpon and Consulted terms, and leaves
 a Parameter at its default; `[null]` and `[non-printing characters]` become
 `"\x00"` and `"\x01"`; `bdq:` and `bdqval:` parameter prefixes are equivalent.
-A required argument with no column is reported as `error`.
+A required argument with no column, an exception raised by an implementation,
+or a malformed response (not a `DQResponse`, or a result of the wrong shape) is
+reported as `error` for that row only and the run continues. Each output record
+carries `Label` and, when present, `LineNumber` and `dataID`. A CSV without the
+`Label`, `Response.status` and `Response.result` columns exits with status 2.
 
 It compares `Response.status` and `Response.result`, not free-text comments.
 AMENDED and FILLED_IN results are compared as JSON, independent of key order;
 other results as strings, numbers by value. Unregistered and unimplemented
 tests are reported as `unsupported` and `unimplemented`; either, `error`, or a
 mismatch makes the exit status nonzero.
+
+## Development
+
+```sh
+pip install -e '.[dev]'
+ruff check . && ruff format --check .
+mypy
+pytest
+python -m build
+```
+
+CI (`.github/workflows/ci.yml`) runs these on Python 3.10 to 3.13 and
+smoke-tests the built wheel. `tests/data` holds a small extract of the real
+bdqtest RDF and validation data.

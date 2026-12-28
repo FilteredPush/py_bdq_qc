@@ -3,25 +3,41 @@ import inspect
 from typing import Annotated
 
 import pytest
-from rdflib import Literal, Namespace, RDF, RDFS, URIRef
-from rdflib.namespace import DCTERMS
 
 from bdq_qc.ffdq import (
-    ActedUpon, AmendmentValue, ComplianceValue, Consulted, DQResponse, Parameter, Registry,
-    ResultState, amendment, discover, measure, validation,
+    ActedUpon,
+    AmendmentValue,
+    ComplianceValue,
+    Consulted,
+    DQResponse,
+    Parameter,
+    Registry,
+    ResultState,
+    amendment,
+    discover,
+    measure,
+    validation,
 )
 from bdq_qc.ffdq.registry import arguments
 from bdq_qc.generator import generate
 from bdq_qc.runner import bind, run_row
 
 
-@validation(label="VALIDATION_EXAMPLE", guid="123", version="https://example.org/v1",
-            specification="An example specification")
-def example(value: Annotated[str | None, ActedUpon("dwc:eventDate")],
-            other: Annotated[str | None, Consulted("dwc:year")] = None,
-            source: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = "default"):
-    return DQResponse(ResultState.RUN_HAS_RESULT,
-                      ComplianceValue.COMPLIANT if value == source else ComplianceValue.NOT_COMPLIANT)
+@validation(
+    label="VALIDATION_EXAMPLE",
+    guid="123",
+    version="https://example.org/v1",
+    specification="An example specification",
+)
+def example(
+    value: Annotated[str | None, ActedUpon("dwc:eventDate")],
+    other: Annotated[str | None, Consulted("dwc:year")] = None,
+    source: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = "default",
+):
+    return DQResponse(
+        ResultState.RUN_HAS_RESULT,
+        ComplianceValue.COMPLIANT if value == source else ComplianceValue.NOT_COMPLIANT,
+    )
 
 
 def test_registry_discovery_and_duplicates(monkeypatch):
@@ -33,20 +49,6 @@ def test_registry_discovery_and_duplicates(monkeypatch):
     assert discover()["VALIDATION_EXAMPLE"] is example
     with pytest.raises(ValueError, match="Duplicate"):
         Registry([example, example])
-
-
-def test_rdf_export():
-    graph = Registry([example]).to_rdf()
-    bdq = Namespace("https://rs.tdwg.org/bdqffdq/terms/")
-    subject = URIRef("https://example.org/v1")
-    assert (subject, RDF.type, bdq.Validation) in graph
-    assert (subject, RDFS.label, Literal("VALIDATION_EXAMPLE")) in graph
-    assert (subject, DCTERMS.isVersionOf, URIRef("https://rs.tdwg.org/bdqtest/terms/123")) in graph
-    assert (None, bdq.hasExpectedResponse, Literal("An example specification")) in graph
-    element = graph.value(subject, bdq.hasActedUponInformationElement)
-    assert (element, bdq.composedOf, URIRef("http://rs.tdwg.org/dwc/terms/eventDate")) in graph
-    assert graph.value(subject, bdq.hasConsultedInformationElement) is not None
-    assert graph.value(subject, bdq.hasParameter) is not None
 
 
 TESTS_TTL = """\
@@ -107,8 +109,7 @@ def test_generation_from_rdf(tmp_path):
     module = _load_generated(tmp_path)
     function = module.validation_depth_inrange
     assert module.registry["VALIDATION_DEPTH_INRANGE"] is function
-    assert [label for label in ("MULTIRECORD_MEASURE_EXAMPLE",)
-            if label in module.registry._tests] == []
+    assert "MULTIRECORD_MEASURE_EXAMPLE" not in module.registry
     metadata = function.bdq_metadata
     assert metadata.guid == "aaa"
     assert metadata.version.endswith("aaa-2026-11-21")
@@ -129,12 +130,14 @@ def test_generation_from_rdf(tmp_path):
     assert defaults["maximum_valid_depth_in_meters"].default == "11000"
     assert defaults["source_authority"].default is None
     assert "dwc:eventDate" in [a.term for _, a in arguments(module.amendment_example)]
-    assert inspect.signature(module.amendment_example).return_annotation == DQResponse[AmendmentValue]
+    assert (
+        inspect.signature(module.amendment_example).return_annotation == DQResponse[AmendmentValue]
+    )
 
 
 def test_generation_can_include_all_resource_types(tmp_path):
     module = _load_generated(tmp_path, None)
-    assert "MULTIRECORD_MEASURE_EXAMPLE" in module.registry._tests
+    assert "MULTIRECORD_MEASURE_EXAMPLE" in module.registry
 
 
 def test_generation_rejects_empty_input(tmp_path):
@@ -144,20 +147,22 @@ def test_generation_rejects_empty_input(tmp_path):
         generate([source], tmp_path / "out.py")
 
 
-@validation(label="VALIDATION_BOUND", guid="1", version="https://example.org/v1",
-            specification="s")
-def bound(value: Annotated[str | None, ActedUpon("dwc:eventDate")],
-          source: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = "default"):
-    return DQResponse(ResultState.RUN_HAS_RESULT,
-                      ComplianceValue.COMPLIANT if (value, source) == ("x", "default")
-                      else ComplianceValue.NOT_COMPLIANT)
+@validation(label="VALIDATION_BOUND", guid="1", version="https://example.org/v1", specification="s")
+def bound(
+    value: Annotated[str | None, ActedUpon("dwc:eventDate")],
+    source: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = "default",
+):
+    return DQResponse(
+        ResultState.RUN_HAS_RESULT,
+        ComplianceValue.COMPLIANT
+        if (value, source) == ("x", "default")
+        else ComplianceValue.NOT_COMPLIANT,
+    )
 
 
-@amendment(label="AMENDMENT_BOUND", guid="2", version="https://example.org/v2",
-           specification="s")
+@amendment(label="AMENDMENT_BOUND", guid="2", version="https://example.org/v2", specification="s")
 def amended(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
-    return DQResponse(ResultState.AMENDED,
-                      {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"})
+    return DQResponse(ResultState.AMENDED, {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"})
 
 
 @measure(label="MEASURE_BOUND", guid="3", version="https://example.org/v3", specification="s")
@@ -169,7 +174,9 @@ def test_binding_keeps_strings_and_defaults():
     kwargs, missing = bind(bound, {"dwc:eventDate": "x", "bdqval:sourceAuthority": " "})
     assert kwargs == {"value": "x"} and missing == []
     assert bind(bound, {"dwc:eventDate": "", "bdq:sourceAuthority": "Other"})[0] == {
-        "value": None, "source": "Other"}
+        "value": None,
+        "source": "Other",
+    }
     assert bind(bound, {"dwc:eventDate": "[null]"})[0] == {"value": "\x00"}
     assert bind(bound, {})[1] == ["dwc:eventDate"]
 
@@ -181,9 +188,12 @@ def test_row_missing_required_column_is_an_error():
 
 def test_amendment_result_compares_json_without_key_order():
     registry = Registry([amended])
-    row = {"Label": "AMENDMENT_BOUND", "dwc:eventDate": "",
-           "Response.status": "AMENDED",
-           "Response.result": '{"dwc:year":"2020","dwc:day":"2","dwc:month":"1"}'}
+    row = {
+        "Label": "AMENDMENT_BOUND",
+        "dwc:eventDate": "",
+        "Response.status": "AMENDED",
+        "Response.result": '{"dwc:year":"2020","dwc:day":"2","dwc:month":"1"}',
+    }
     assert run_row(row, registry)["outcome"] == "pass"
     assert run_row({**row, "Response.result": '{"dwc:year":"2021"}'}, registry)["outcome"] == "fail"
     assert run_row({**row, "Response.result": "not json"}, registry)["outcome"] == "fail"
@@ -191,19 +201,30 @@ def test_amendment_result_compares_json_without_key_order():
 
 
 def test_measure_number_compares_by_value():
-    row = {"Label": "MEASURE_BOUND", "dwc:eventDate": "", "Response.status": "RUN_HAS_RESULT",
-           "Response.result": "86400"}
+    row = {
+        "Label": "MEASURE_BOUND",
+        "dwc:eventDate": "",
+        "Response.status": "RUN_HAS_RESULT",
+        "Response.result": "86400",
+    }
     assert run_row(row, Registry([measured]))["outcome"] == "pass"
 
 
-@pytest.mark.parametrize(("value", "expected", "outcome"), [
-    ("default", "COMPLIANT", "pass"),
-    ("other", "COMPLIANT", "fail"),
-    ("other", "NOT_COMPLIANT", "pass"),
-])
+@pytest.mark.parametrize(
+    ("value", "expected", "outcome"),
+    [
+        ("default", "COMPLIANT", "pass"),
+        ("other", "COMPLIANT", "fail"),
+        ("other", "NOT_COMPLIANT", "pass"),
+    ],
+)
 def test_validation_row(value, expected, outcome):
-    row = {"Label": "VALIDATION_EXAMPLE", "dwc:eventDate": value,
-           "Response.status": "RUN_HAS_RESULT", "Response.result": expected}
+    row = {
+        "Label": "VALIDATION_EXAMPLE",
+        "dwc:eventDate": value,
+        "Response.status": "RUN_HAS_RESULT",
+        "Response.result": expected,
+    }
     assert run_row(row, Registry([example]))["outcome"] == outcome
 
 
@@ -212,3 +233,157 @@ def test_unsupported_and_invalid_rows():
     assert run_row(row, Registry())["outcome"] == "unsupported"
     with pytest.raises(ValueError, match="require"):
         run_row({"Label": "UNKNOWN"}, Registry())
+
+
+# --- Registry API and validation -------------------------------------------------------------
+
+
+def test_registry_public_api():
+    registry = Registry([example])
+    assert len(registry) == 1
+    assert "VALIDATION_EXAMPLE" in registry
+    assert registry.get("VALIDATION_EXAMPLE") is example
+    assert registry.get("NOPE") is None
+    assert registry.labels() == ["VALIDATION_EXAMPLE"]
+
+
+def test_registry_rejects_bad_registrations():
+    with pytest.raises(TypeError, match="no BDQ metadata"):
+        Registry([lambda: None])
+
+    with pytest.raises(ValueError, match="Duplicate"):
+        Registry([example, _same_guid_other_label])
+
+
+@validation(label="VALIDATION_OTHER", guid="123", version="v", specification="s")
+def _same_guid_other_label(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
+    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
+
+
+def test_rdf_round_trip(tmp_path):
+    """Registry.to_rdf() output must be readable by the stub generator."""
+    source, output = tmp_path / "export.ttl", tmp_path / "stubs.py"
+    Registry([example, amended, measured]).to_rdf().serialize(source, format="turtle")
+    generate([source], output)
+    spec = importlib.util.spec_from_file_location("roundtrip", output)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for original in (example, amended, measured):
+        original_meta = original.bdq_metadata
+        regenerated = module.registry[original_meta.label]
+        meta = regenerated.bdq_metadata
+        assert (meta.kind, meta.guid, meta.version, meta.specification) == (
+            original_meta.kind,
+            original_meta.guid,
+            original_meta.version,
+            original_meta.specification,
+        )
+        assert sorted((type(a).__name__, a.term) for _, a in arguments(regenerated)) == sorted(
+            (type(a).__name__, a.term) for _, a in arguments(original)
+        )
+    defaults = inspect.signature(module.registry["VALIDATION_EXAMPLE"]).parameters
+    assert defaults["source_authority"].default == "default"
+
+
+# --- Generator guardrails --------------------------------------------------------------------
+
+
+def test_generator_header_and_overwrite_guard(tmp_path):
+    source, output = tmp_path / "tests.ttl", tmp_path / "out.py"
+    source.write_text(TESTS_TTL, encoding="utf-8")
+    generate([source], output)
+    text = output.read_text(encoding="utf-8")
+    assert text.startswith("#") and "tests.ttl" in text.splitlines()[0] + text.splitlines()[1]
+    assert str(tmp_path) not in text
+    output.write_text("# hand-written\n", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        generate([source], output)
+    assert output.read_text(encoding="utf-8") == "# hand-written\n"
+    generate([source], output, overwrite=True)
+    assert "VALIDATION_DEPTH_INRANGE" in output.read_text(encoding="utf-8")
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_generator_cli_requires_force(tmp_path, capsys):
+    from bdq_qc.generator import main as generate_main
+
+    source, output = tmp_path / "tests.ttl", tmp_path / "out.py"
+    source.write_text(TESTS_TTL, encoding="utf-8")
+    assert generate_main([str(output), str(source)]) == 0
+    assert generate_main([str(output), str(source)]) != 0
+    assert "--force" in capsys.readouterr().err
+    assert generate_main([str(output), str(source), "--force"]) == 0
+
+
+# --- Runner ----------------------------------------------------------------------------------
+
+
+def _row(**extra):
+    row = {"Label": "VALIDATION_BOUND", "LineNumber": "7", "dataID": "6"}
+    row.update({"Response.status": "RUN_HAS_RESULT", "Response.result": "COMPLIANT"})
+    row.update(extra)
+    return row
+
+
+def test_run_row_reports_identity_and_outcome():
+    registry = Registry([bound])
+    result = run_row(_row(**{"dwc:eventDate": "x"}), registry)
+    assert result["outcome"] == "pass" and result["LineNumber"] == "7" and result["dataID"] == "6"
+    assert run_row(_row(Label="NOPE"), registry)["outcome"] == "unsupported"
+    assert run_row(_row(**{"dwc:eventDate": "y"}), registry)["outcome"] == "fail"
+
+
+def test_run_row_isolates_implementation_failures():
+    @validation(label="VALIDATION_RAISES", guid="4", version="v", specification="s")
+    def raises(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
+        raise RuntimeError("boom")
+
+    @validation(label="VALIDATION_MALFORMED", guid="5", version="v", specification="s")
+    def malformed(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
+        return "COMPLIANT"
+
+    registry = Registry([raises, malformed])
+    result = run_row(_row(Label="VALIDATION_RAISES", **{"dwc:eventDate": "x"}), registry)
+    assert result["outcome"] == "error" and "RuntimeError: boom" in result["message"]
+    assert result["LineNumber"] == "7"
+    result = run_row(_row(Label="VALIDATION_MALFORMED", **{"dwc:eventDate": "x"}), registry)
+    assert result["outcome"] == "error" and "DQResponse" in result["message"]
+
+
+# --- CLI integration against real validation data --------------------------------------------
+
+DATA = __import__("pathlib").Path(__file__).parent / "data"
+
+
+def _sample_module(tmp_path):
+    output = tmp_path / "sample_stubs.py"
+    generate([DATA / "bdqtest_sample.ttl"], output, resource_type=None)
+    spec = importlib.util.spec_from_file_location("sample_stubs", output)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_cli_on_real_validation_data(tmp_path, capsys):
+    import json
+
+    from bdq_qc.runner import main as run_main
+
+    module = _sample_module(tmp_path)
+    assert len(module.registry) == 3
+    assert run_main([str(DATA / "validation_sample.csv")], registry=module.registry) == 1
+    lines = capsys.readouterr().out.splitlines()
+    records = [json.loads(line) for line in lines]
+    assert len(records) == 22
+    assert {r["outcome"] for r in records} == {"unimplemented"}
+    assert all(r["LineNumber"] and r["dataID"] for r in records)
+
+
+def test_cli_reports_malformed_csv(tmp_path, capsys):
+    from bdq_qc.runner import main as run_main
+
+    bad = tmp_path / "bad.csv"
+    bad.write_text("a,b\n1,2\n", encoding="utf-8")
+    assert run_main([str(bad)], registry=Registry()) == 2
+    assert "Response.status" in capsys.readouterr().err
+    assert run_main([str(tmp_path / "missing.csv")], registry=Registry()) == 2

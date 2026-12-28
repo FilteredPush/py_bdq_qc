@@ -1,16 +1,37 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "py-bdq-qc"
 version = "0.1.0"
 description = "Python framework for biodiversity data quality tests"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["biodiversity", "data quality", "TDWG", "BDQ", "Darwin Core"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
 requires-python = ">=3.10"
 dependencies = ["Jinja2>=3.1.6,<4", "rdflib>=7.6.0,<8"]
 
 [project.optional-dependencies]
 test = ["pytest>=9.2.0,<10"]
+dev = ["py-bdq-qc[test]", "ruff>=0.17,<1", "mypy>=2,<3", "build>=1.2"]
+
+[project.urls]
+Homepage = "https://github.com/FilteredPush/py_bdq_qc"
+Issues = "https://github.com/FilteredPush/py_bdq_qc/issues"
+Standard = "https://github.com/tdwg/bdq"
 
 [project.scripts]
 bdq-generate = "bdq_qc.generator:main"
@@ -24,3 +45,25 @@ metadata = "bdq_qc.metadata:registry"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+bdq_qc = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/bdq_qc/generator.py" = ["E501"]  # Jinja template lines
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
