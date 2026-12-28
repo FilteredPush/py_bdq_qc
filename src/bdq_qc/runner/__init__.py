@@ -1,20 +1,31 @@
 """Run installed implementations against TDWG validation-data rows."""
 
 import argparse
-import csv
+import contextlib
 import inspect
 import json
 import sys
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from enum import Enum
+from pathlib import Path
 from typing import Any
 
-from bdq_qc.ffdq import DQResponse, Parameter, Registry, ResultState, discover
+from bdq_qc.ffdq import (
+    DEFECT_COMMENT,
+    DQResponse,
+    Parameter,
+    Registry,
+    ResultState,
+    discover,
+    same_result,
+    standard_tests,
+)
+from bdq_qc.ffdq.compare import text_of
 from bdq_qc.ffdq.registry import arguments, metadata_of
 
-SPECIAL_VALUES = {"[non-printing characters]": "\x01", "[null]": "\x00"}
-STRUCTURED_STATUSES = {"AMENDED", "FILLED_IN"}
+from .data import read_rows
+
 REQUIRED_COLUMNS = ("Label", "Response.status", "Response.result")
 IDENTIFYING_COLUMNS = ("LineNumber", "dataID")
 
@@ -56,36 +67,8 @@ def bind(
             if value.strip():
                 kwargs[name] = value
         else:
-            kwargs[name] = SPECIAL_VALUES.get(value, value) or None
+            kwargs[name] = value or None
     return kwargs, missing
-
-
-def _text(value: Any) -> Any:
-    if isinstance(value, Enum):
-        value = value.value
-    return "" if value is None else value
-
-
-def _same_result(status: str, actual: Any, expected: str) -> bool:
-    """Compare results as the TDWG validation data defines them.
-
-    Amendment results are JSON objects and compare independent of key
-    order; other results compare as strings, numbers by value.
-    """
-    if status in STRUCTURED_STATUSES:
-        try:
-            expected_value = json.loads(expected)
-            actual_value = actual if isinstance(actual, dict) else json.loads(actual)
-        except (TypeError, ValueError):
-            return False
-        return bool(expected_value == actual_value)
-    actual = str(_text(actual))
-    if actual == expected:
-        return True
-    try:
-        return float(actual) == float(expected)
-    except ValueError:
-        return False
 
 
 def _malformed(kind: str, response: Any) -> str | None:
@@ -118,31 +101,46 @@ def _identity(row: Mapping[str, str]) -> dict[str, str]:
     }
 
 
+def _problem(record: dict[str, str], outcome: str, code: str, message: str = "") -> dict[str, Any]:
+    """An outcome with a stable machine-readable ``code`` and a human-readable message."""
+    result: dict[str, Any] = {**record, "outcome": outcome, "code": code}
+    if message:
+        result["message"] = message
+    return result
+
+
 def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
-    """Run one validation-data row; failures of the implementation are reported, not raised."""
+    """Run one validation-data row; failures of the implementation are reported, not raised.
+
+    The outcome is pass, fail, unsupported, unimplemented or error. Every
+    outcome other than pass and fail has a stable ``code``: no_implementation,
+    not_implemented, missing_column, exception, malformed_response or defect.
+    """
     for column in ("Response.status", "Response.result"):
         if column not in row:
             raise ValueError("Validation rows require Response.status and Response.result")
     record = _identity(row)
     function = registry.get(row["Label"])
     if function is None:
-        return {**record, "outcome": "unsupported"}
+        return _problem(record, "unsupported", "no_implementation")
     kwargs, missing = bind(function, row)
     if missing:
-        return {**record, "outcome": "error", "message": "no column for " + ", ".join(missing)}
+        return _problem(record, "error", "missing_column", "no column for " + ", ".join(missing))
     try:
         response = function(**kwargs)
     except NotImplementedError:
-        return {**record, "outcome": "unimplemented"}
+        return _problem(record, "unimplemented", "not_implemented")
     except Exception as error:
-        return {**record, "outcome": "error", "message": f"{type(error).__name__}: {error}"}
+        return _problem(record, "error", "exception", f"{type(error).__name__}: {error}")
     problem = _malformed(metadata_of(function).kind, response)
     if problem:
-        return {**record, "outcome": "error", "message": problem}
-    status = _text(response.status)
+        return _problem(record, "error", "malformed_response", problem)
+    if response.comment.startswith(DEFECT_COMMENT):
+        return _problem(record, "error", "defect", response.comment)
+    status = text_of(response.status)
     result = response.result
-    shown = json.dumps(result) if isinstance(result, dict) else str(_text(result))
-    passed = status == row["Response.status"] and _same_result(
+    shown = json.dumps(result) if isinstance(result, dict) else str(text_of(result))
+    passed = status == row["Response.status"] and same_result(
         status, result, row["Response.result"]
     )
     return {
@@ -153,30 +151,75 @@ def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
     }
 
 
+def _summary_line(counts: Mapping[str, int]) -> str:
+    return ", ".join(f"{count} {name}" for name, count in sorted(counts.items()))
+
+
 def main(argv: Sequence[str] | None = None, registry: Registry | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", help="TDWG validation-data CSV")
+    parser.add_argument("csv", nargs="+", help="TDWG validation-data CSV file(s)")
+    parser.add_argument(
+        "-l",
+        "--label",
+        action="append",
+        default=[],
+        help="run only rows of this Test label; repeatable",
+    )
+    parser.add_argument("-o", "--output", help="write the JSON Lines results here, not to stdout")
+    parser.add_argument("--summary", help="write a JSON summary (cumulative, per file, per label)")
     args = parser.parse_args(argv)
     try:
         registry = registry if registry is not None else discover()
-        with open(args.csv, newline="", encoding="utf-8-sig") as file:
-            reader = csv.DictReader(file)
-            missing = [name for name in REQUIRED_COLUMNS if name not in (reader.fieldnames or ())]
-            if missing:
-                raise ValueError(f"{args.csv} lacks the column(s) {', '.join(missing)}")
-            outcomes: Counter[str] = Counter()
-            for row in reader:
-                result = run_row(row, registry)
-                outcomes[result["outcome"]] += 1
-                print(json.dumps(result))
+        known = {test.label for test in standard_tests()} | set(registry.labels())
+        unknown = sorted(set(args.label) - known)
+        if unknown:
+            raise ValueError("unknown Test label(s): " + ", ".join(unknown))
+        selected = set(args.label)
+        total: Counter[str] = Counter()
+        by_file: dict[str, Counter[str]] = {}
+        by_label: dict[str, Counter[str]] = {}
+        with contextlib.ExitStack() as stack:
+            output = (
+                stack.enter_context(open(args.output, "w", encoding="utf-8"))
+                if args.output
+                else sys.stdout
+            )
+            for path in args.csv:
+                file_counts = by_file.setdefault(str(path), Counter())
+                for row in read_rows(path, REQUIRED_COLUMNS):
+                    if selected and row["Label"] not in selected:
+                        continue
+                    result = run_row(row, registry)
+                    for counts in (
+                        total,
+                        file_counts,
+                        by_label.setdefault(row["Label"], Counter()),
+                    ):
+                        counts[result["outcome"]] += 1
+                    output.write(json.dumps(result) + "\n")
+        if selected and not total:
+            raise ValueError("no rows for the selected label(s) in " + ", ".join(args.csv))
+        if args.summary:
+            Path(args.summary).write_text(
+                json.dumps(
+                    {
+                        "total": dict(total),
+                        "files": {name: dict(c) for name, c in by_file.items()},
+                        "labels": {name: dict(c) for name, c in sorted(by_label.items())},
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
     except (OSError, ValueError, RuntimeError, TypeError) as error:
         print(f"bdq-run: {error}", file=sys.stderr)
         return 2
-    print(
-        "bdq-run: " + ", ".join(f"{count} {name}" for name, count in sorted(outcomes.items())),
-        file=sys.stderr,
-    )
-    return int(set(outcomes) != {"pass"})
+    if len(by_file) > 1:
+        for name, counts in by_file.items():
+            print(f"bdq-run: {name}: {_summary_line(counts)}", file=sys.stderr)
+    print("bdq-run: " + _summary_line(total), file=sys.stderr)
+    return int(set(total) != {"pass"})
 
 
 if __name__ == "__main__":
