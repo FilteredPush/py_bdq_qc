@@ -56,7 +56,8 @@ minimal Test and execution framework (sequential, threads, processes under
 `standard_context(providers=None, *, extra=None, **http_options)` builds a
 `Context` of `HttpProvider` objects (each with its own single-flight cache;
 no extra wrapping) for the names in the factory registry
-(`standard_provider_names()`, initially `gbif-vocabularies`); domain steps add
+(`standard_provider_names()`, `gbif-vocabularies`, `gbif-rank-vocabulary`, `catalogue-of-life`, `gbif-species`,
+`worms`, `irmng`); domain steps add
 names with `register_standard_provider(name, builder)`. Nothing is fetched at
 construction, and each worker process builds its own. `replay_context` is the
 strict, development-only counterpart.
@@ -77,3 +78,32 @@ Provider `gbif-vocabularies` (GBIF vocabulary API, `…/vocabularies/{name}/conc
 the establishmentMeans and degreeOfEstablishment Tests and the occurrenceStatus
 amendment. Record it with `tools/record_gbif_vocabularies.py FIXTURE NAME...`
 and replay it with `bdq-run --replay gbif-vocabularies=FIXTURE`.
+
+Step 11 (NAME rank and higher-taxon Tests):
+
+- `gbif-rank-vocabulary` (`https://rs.gbif.org/vocabulary/gbif/rank.xml`): the two
+  taxonRank Tests. The whole thesaurus is read once per context; every title of every
+  concept is accepted. A fetch or parse failure is EXTERNAL_PREREQUISITES_NOT_MET.
+- `catalogue-of-life` (ChecklistBank `.../dataset/KEY/nameusage/search`, default dataset
+  `3LR`, or the pin of `CatalogOfLife:PIN`): required by the six `*_FOUND` Tests. Its
+  standard builder spaces requests at least one second apart (`min_interval`), as the
+  service asks for slow crawling; cached answers are not delayed.
+- `gbif-species` (`https://api.gbif.org/v1/species/`), `worms` and `irmng` (Aphia REST
+  `AphiaRecordsByName`): used only when `bdqval:sourceAuthority` names a GBIF checklist,
+  WoRMS or IRMNG. They are not in `requires`, so a context without them still passes
+  preflight; naming such an authority then raises `ConfigurationError`. APNI and
+  `GBIF_ARBITRARY` are unsupported (EXTERNAL_PREREQUISITES_NOT_MET), as is the reserved
+  `https://invalid/...` address.
+
+A 404 (ChecklistBank, Aphia) or an empty/204 Aphia answer means "no match"; any other
+non-200 status after retries, a timeout, or an unreadable or unexpected answer is
+EXTERNAL_PREREQUISITES_NOT_MET, never a scientific NOT_COMPLIANT. Only the first 100
+results of a request are examined.
+
+Record the validation-data fixtures (development only, needs the network) with
+`tools/record_name_authorities.py tests/fixtures TG2.csv TG2_nonprinting.csv`; it writes
+`gbif_rank_vocabulary.json` and `name_catalogue_of_life.json` (recorded 2026-12-28 from
+rs.gbif.org and ChecklistBank dataset 3LR, the then-latest Catalogue of Life release).
+Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...`.
+The Catalogue of Life changes with each release, so a refreshed fixture can change the
+expected TG2 rows; the diff shows it.

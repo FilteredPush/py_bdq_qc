@@ -1,0 +1,1673 @@
+{
+ "authority": "catalogue-of-life",
+ "dataset": "checklistbank-3LR",
+ "entries": [
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "?"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Agaricacae"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Agaricaceae"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"64F\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"F\",\"name\":\"Fungi\",\"rank\":\"kingdom\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Fungi\",\"labelHtml\":\"Fungi\"},{\"id\":\"BM\",\"name\":\"Basidiomycota\",\"rank\":\"phylum\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Basidiomycota\",\"labelHtml\":\"Basidiomycota\"},{\"id\":\"7C\",\"name\":\"Agaricomycetes\",\"rank\":\"class\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Agaricomycetes\",\"labelHtml\":\"Agaricomycetes\"},{\"id\":\"N8\",\"name\":\"Agaricales\",\"rank\":\"order\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Agaricales\",\"labelHtml\":\"Agaricales\"},{\"id\":\"64F\",\"name\":\"Agaricaceae\",\"rank\":\"family\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Agaricaceae\",\"labelHtml\":\"Agaricaceae\"}],\"usage\":{\"created\":\"2026-08-11T21:20:25.071073\",\"createdBy\":102,\"modified\":\"2026-08-11T21:20:25.071073\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"64F\",\"sectorKey\":663,\"verbatimSourceKey\":352351656,\"name\":{\"created\":\"2026-08-11T21:20:25.071073\",\"createdBy\":102,\"modified\":\"2026-08-11T21:20:25.071073\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"64F\",\"sectorKey\":663,\"verbatimSourceKey\":352351656,\"namesIndexId\":18761,\"scientificName\":\"Agaricaceae\",\"rank\":\"family\",\"uninomial\":\"Agaricaceae\",\"code\":\"botanical\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"N8\",\"label\":\"Agaricaceae\",\"labelHtml\":\"Agaricaceae\",\"merged\":false},\"issues\":[\"missing authorship\"],\"sectorDatasetKey\":2073,\"sectorPublisherKey\":\"061b4f20-f241-11da-a328-b8a03c50a862\",\"group\":\"basidiomycetes\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Animalia"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"N\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"}],\"usage\":{\"created\":\"2019-11-20T11:08:11.507938\",\"createdBy\":0,\"modified\":\"2019-11-20T11:08:11.507938\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"N\",\"verbatimSourceKey\":376965317,\"name\":{\"created\":\"2019-11-20T11:08:06.236767\",\"createdBy\":0,\"modified\":\"2020-09-30T03:10:02.97996\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"N\",\"namesIndexId\":9237,\"scientificName\":\"Animalia\",\"rank\":\"kingdom\",\"uninomial\":\"Animalia\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"CS5HF\",\"scrutinizer\":\"CoL\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},\"issues\":[\"missing authorship\"],\"group\":\"animals\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Chareophyta"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Charophyta"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"37\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"P\",\"name\":\"Plantae\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Plantae\",\"labelHtml\":\"Plantae\"},{\"id\":\"37\",\"name\":\"Charophyta\",\"authorship\":\"Cavalier-Smith\",\"rank\":\"phylum\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Charophyta Cavalier-Smith\",\"labelHtml\":\"Charophyta Cavalier-Smith\"}],\"usage\":{\"created\":\"2026-08-20T15:44:33.432651\",\"createdBy\":102,\"modified\":\"2026-08-20T15:44:33.432651\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"37\",\"verbatimSourceKey\":376968778,\"name\":{\"created\":\"2026-08-20T15:44:33.432651\",\"createdBy\":102,\"modified\":\"2026-08-20T15:44:33.432651\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"37\",\"namesIndexId\":1907346,\"identifier\":[\"lsid:urn:lsid:marinespecies.org:taxname:368664\"],\"scientificName\":\"Charophyta\",\"authorship\":\"Cavalier-Smith\",\"rank\":\"phylum\",\"uninomial\":\"Charophyta\",\"combinationAuthorship\":{\"authors\":[\"Cavalier-Smith\"]},\"code\":\"botanical\",\"origin\":\"source\",\"type\":\"scientific\",\"link\":\"https://www.marinespecies.org/aphia.php?p=taxdetails&id=368664\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"P\",\"link\":\"https://www.marinespecies.org/aphia.php?p=taxdetails&id=368664\",\"referenceIds\":[\"d9da80e5-071f-48b8-bfe9-fd649f6f6afc\",\"9a040781-4cd0-40f0-b9d3-bcdf105be575\"],\"environments\":[\"freshwater\",\"marine\",\"terrestrial\"],\"label\":\"Charophyta Cavalier-Smith\",\"labelHtml\":\"Charophyta Cavalier-Smith\"},\"issues\":[\"no species included\"],\"group\":\"algae\",\"vernacularNames\":[{\"name\":\"stoneworts\",\"language\":\"eng\"},{\"name\":\"brittleworts\",\"language\":\"eng\"},{\"name\":\"freshwater green algae\",\"language\":\"eng\"},{\"name\":\"kranswieren\",\"language\":\"nld\"}]}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Chordata"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"CH2\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"CH2\",\"name\":\"Chordata\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Chordata\",\"labelHtml\":\"Chordata\"}],\"usage\":{\"created\":\"2022-03-09T18:04:28.236595\",\"createdBy\":102,\"modified\":\"2022-03-09T18:04:28.236595\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"CH2\",\"verbatimSourceKey\":376965320,\"name\":{\"created\":\"2022-03-09T18:04:28.221347\",\"createdBy\":102,\"modified\":\"2022-03-09T18:04:28.221347\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"CH2\",\"namesIndexId\":10276,\"scientificName\":\"Chordata\",\"rank\":\"phylum\",\"uninomial\":\"Chordata\",\"origin\":\"user\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"user\",\"parentId\":\"N\",\"label\":\"Chordata\",\"labelHtml\":\"Chordata\"},\"issues\":[\"missing authorship\"],\"group\":\"chordates\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Dicotyledonae"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Dicotyledoneae"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Egernea"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Egernia"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"632MD\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"CH2\",\"name\":\"Chordata\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Chordata\",\"labelHtml\":\"Chordata\"},{\"id\":\"8V4V3\",\"name\":\"Vertebrata\",\"rank\":\"subphylum\",\"status\":\"accepted\",\"label\":\"Vertebrata\",\"labelHtml\":\"Vertebrata\"},{\"id\":\"8V4V5\",\"name\":\"Gnathostomata\",\"rank\":\"infraphylum\",\"status\":\"accepted\",\"label\":\"Gnathostomata\",\"labelHtml\":\"Gnathostomata\"},{\"id\":\"8VVWB\",\"name\":\"Osteichthyes\",\"rank\":\"parvphylum\",\"status\":\"accepted\",\"label\":\"Osteichthyes\",\"labelHtml\":\"Osteichthyes\"},{\"id\":\"9CK8W\",\"name\":\"Tetrapoda\",\"rank\":\"megaclass\",\"status\":\"accepted\",\"label\":\"Tetrapoda\",\"labelHtml\":\"Tetrapoda\"},{\"id\":\"RP\",\"name\":\"Reptilia\",\"authorship\":\"Laurenti, 1768\",\"rank\":\"class\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Reptilia Laurenti, 1768\",\"labelHtml\":\"Reptilia Laurenti, 1768\"},{\"id\":\"45C\",\"name\":\"Squamata\",\"authorship\":\"Oppel, 1811\",\"rank\":\"order\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Squamata Oppel, 1811\",\"labelHtml\":\"Squamata Oppel, 1811\"},{\"id\":\"V7J5V\",\"name\":\"Autarchoglossa\",\"rank\":\"suborder\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Autarchoglossa\",\"labelHtml\":\"Autarchoglossa\"},{\"id\":\"G43\",\"name\":\"Scincidae\",\"rank\":\"family\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Scincidae\",\"labelHtml\":\"Scincidae\"},{\"id\":\"8GNQQ\",\"name\":\"Egerniinae\",\"rank\":\"subfamily\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Egerniinae\",\"labelHtml\":\"Egerniinae\"},{\"id\":\"632MD\",\"name\":\"Egernia\",\"rank\":\"genus\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Egernia\",\"labelHtml\":\"<i>Egernia</i>\"}],\"usage\":{\"created\":\"2026-11-24T17:18:09.638456\",\"createdBy\":102,\"modified\":\"2026-11-24T17:18:09.638456\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"632MD\",\"sectorKey\":64308,\"verbatimSourceKey\":376950760,\"name\":{\"created\":\"2026-11-24T17:18:09.638456\",\"createdBy\":102,\"modified\":\"2026-11-24T17:18:09.638456\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"632MD\",\"sectorKey\":64308,\"verbatimSourceKey\":376950760,\"namesIndexId\":3144821,\"scientificName\":\"Egernia\",\"rank\":\"genus\",\"uninomial\":\"Egernia\",\"code\":\"zoological\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"8GNQQ\",\"label\":\"Egernia\",\"labelHtml\":\"<i>Egernia</i>\",\"merged\":false},\"issues\":[\"missing authorship\"],\"sectorDatasetKey\":1008,\"group\":\"chordates\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Fungi"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"F\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"F\",\"name\":\"Fungi\",\"rank\":\"kingdom\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Fungi\",\"labelHtml\":\"Fungi\"}],\"usage\":{\"created\":\"2026-08-11T21:19:38.396231\",\"createdBy\":102,\"modified\":\"2026-08-11T21:19:38.396231\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"F\",\"sectorKey\":663,\"verbatimSourceKey\":352338212,\"name\":{\"created\":\"2026-08-11T21:19:38.396231\",\"createdBy\":102,\"modified\":\"2026-08-11T21:19:38.396231\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"F\",\"sectorKey\":663,\"verbatimSourceKey\":352338212,\"namesIndexId\":17262,\"scientificName\":\"Fungi\",\"rank\":\"kingdom\",\"uninomial\":\"Fungi\",\"code\":\"botanical\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"CS5HF\",\"label\":\"Fungi\",\"labelHtml\":\"Fungi\",\"merged\":false},\"issues\":[\"missing authorship\"],\"sectorDatasetKey\":2073,\"sectorPublisherKey\":\"061b4f20-f241-11da-a328-b8a03c50a862\",\"group\":\"fungi\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Insecta"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"H6\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"RT\",\"name\":\"Arthropoda\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Arthropoda\",\"labelHtml\":\"Arthropoda\"},{\"id\":\"L2655\",\"name\":\"Hexapoda\",\"rank\":\"subphylum\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Hexapoda\",\"labelHtml\":\"Hexapoda\"},{\"id\":\"H6\",\"name\":\"Insecta\",\"rank\":\"class\",\"status\":\"accepted\",\"label\":\"Insecta\",\"labelHtml\":\"Insecta\"}],\"usage\":{\"created\":\"2019-11-20T11:08:11.507938\",\"createdBy\":0,\"modified\":\"2025-07-16T11:11:32.45118\",\"modifiedBy\":101,\"datasetKey\":317052,\"id\":\"H6\",\"verbatimSourceKey\":143532670,\"name\":{\"created\":\"2025-07-16T11:11:32.452735\",\"createdBy\":0,\"modified\":\"2025-07-16T11:11:32.452735\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"H6\",\"verbatimSourceKey\":143532670,\"namesIndexId\":17393,\"scientificName\":\"Insecta\",\"rank\":\"class\",\"uninomial\":\"Insecta\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"L2655\",\"scrutinizer\":\"CoL\",\"label\":\"Insecta\",\"labelHtml\":\"Insecta\"},\"issues\":[\"missing authorship\"],\"secondarySourceGroups\":[\"parent\"],\"secondarySourceKeys\":[299728],\"group\":\"insects\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Insetca"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Lepidoptera"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"B6L67\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"RT\",\"name\":\"Arthropoda\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Arthropoda\",\"labelHtml\":\"Arthropoda\"},{\"id\":\"L2655\",\"name\":\"Hexapoda\",\"rank\":\"subphylum\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Hexapoda\",\"labelHtml\":\"Hexapoda\"},{\"id\":\"H6\",\"name\":\"Insecta\",\"rank\":\"class\",\"status\":\"accepted\",\"label\":\"Insecta\",\"labelHtml\":\"Insecta\"},{\"id\":\"B6L67\",\"name\":\"Lepidoptera\",\"authorship\":\"Linnaeus, 1758\",\"rank\":\"order\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Lepidoptera Linnaeus, 1758\",\"labelHtml\":\"Lepidoptera Linnaeus, 1758\"}],\"usage\":{\"created\":\"2026-11-11T14:06:20.591012\",\"createdBy\":102,\"modified\":\"2026-11-11T14:06:20.591012\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"B6L67\",\"sectorKey\":1738,\"verbatimSourceKey\":374620374,\"name\":{\"created\":\"2026-11-11T14:06:20.591012\",\"createdBy\":102,\"modified\":\"2026-11-11T14:06:20.591012\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"B6L67\",\"sectorKey\":1738,\"verbatimSourceKey\":374620374,\"namesIndexId\":17489,\"scientificName\":\"Lepidoptera\",\"authorship\":\"Linnaeus, 1758\",\"rank\":\"order\",\"uninomial\":\"Lepidoptera\",\"combinationAuthorship\":{\"authors\":[\"Linnaeus\"],\"year\":\"1758\"},\"code\":\"zoological\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"remarks\":\"http://purl.obolibrary.org/obo/NOMEN_0000224\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"H6\",\"scrutinizer\":\"Donald Hobern\",\"scrutinizerDate\":\"2026-04-11\",\"label\":\"Lepidoptera Linnaeus, 1758\",\"labelHtml\":\"Lepidoptera Linnaeus, 1758\",\"merged\":false},\"sectorDatasetKey\":55434,\"group\":\"lepidoptera\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Lizard"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Macropodidae"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"CBD\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"CH2\",\"name\":\"Chordata\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Chordata\",\"labelHtml\":\"Chordata\"},{\"id\":\"8V4V3\",\"name\":\"Vertebrata\",\"rank\":\"subphylum\",\"status\":\"accepted\",\"label\":\"Vertebrata\",\"labelHtml\":\"Vertebrata\"},{\"id\":\"8V4V5\",\"name\":\"Gnathostomata\",\"rank\":\"infraphylum\",\"status\":\"accepted\",\"label\":\"Gnathostomata\",\"labelHtml\":\"Gnathostomata\"},{\"id\":\"8VVWB\",\"name\":\"Osteichthyes\",\"rank\":\"parvphylum\",\"status\":\"accepted\",\"label\":\"Osteichthyes\",\"labelHtml\":\"Osteichthyes\"},{\"id\":\"9CK8W\",\"name\":\"Tetrapoda\",\"rank\":\"megaclass\",\"status\":\"accepted\",\"label\":\"Tetrapoda\",\"labelHtml\":\"Tetrapoda\"},{\"id\":\"6224G\",\"name\":\"Mammalia\",\"authorship\":\"Linnaeus, 1758\",\"rank\":\"class\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Mammalia Linnaeus, 1758\",\"labelHtml\":\"Mammalia Linnaeus, 1758\"},{\"id\":\"6226C\",\"name\":\"Theria\",\"authorship\":\"Parker & Haswell, 1897\",\"rank\":\"subclass\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Theria Parker & Haswell, 1897\",\"labelHtml\":\"Theria Parker &amp; Haswell, 1897\"},{\"id\":\"LJ\",\"name\":\"Metatheria\",\"authorship\":\"Huxley, 1880\",\"rank\":\"infraclass\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Metatheria Huxley, 1880\",\"labelHtml\":\"Metatheria Huxley, 1880\"},{\"id\":\"35B\",\"name\":\"Diprotodontia\",\"authorship\":\"Owen, 1866\",\"rank\":\"order\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Diprotodontia Owen, 1866\",\"labelHtml\":\"Diprotodontia Owen, 1866\"},{\"id\":\"6238Q\",\"name\":\"Macropodiformes\",\"authorship\":\"Ameghino, 1889\",\"rank\":\"suborder\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Macropodiformes Ameghino, 1889\",\"labelHtml\":\"Macropodiformes Ameghino, 1889\"},{\"id\":\"CBD\",\"name\":\"Macropodidae\",\"authorship\":\"Gray, 1821\",\"rank\":\"family\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Macropodidae Gray, 1821\",\"labelHtml\":\"Macropodidae Gray, 1821\"}],\"usage\":{\"created\":\"2026-11-24T17:00:41.976745\",\"createdBy\":102,\"modified\":\"2026-11-24T17:00:41.976745\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"CBD\",\"sectorKey\":1508,\"verbatimSourceKey\":376921323,\"name\":{\"created\":\"2026-11-24T17:00:41.976745\",\"createdBy\":102,\"modified\":\"2026-11-24T17:00:41.976745\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"CBD\",\"sectorKey\":1508,\"verbatimSourceKey\":376921323,\"namesIndexId\":5248146,\"scientificName\":\"Macropodidae\",\"authorship\":\"Gray, 1821\",\"rank\":\"family\",\"uninomial\":\"Macropodidae\",\"combinationAuthorship\":{\"authors\":[\"Gray\"],\"year\":\"1821\"},\"code\":\"zoological\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"link\":\"https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=179922\",\"remarks\":\"http://purl.obolibrary.org/obo/NOMEN_0000224\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"6238Q\",\"link\":\"https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=179922\",\"referenceIds\":[\"50aa1e5e-3e26-484b-bc78-1fe713cdb565\",\"3887a2a7-0d6c-409e-8fa7-e47ebb9ded06\",\"eebb4480-13f6-4903-bcbe-a0c158d42b97\",\"049c0d19-c520-45a0-a8ee-fd11a00c2d4e\",\"1f2818e3-0125-4059-adc1-bccbfa423bce\",\"30aea9da-66c6-4ee7-b326-568ac05b95e5\"],\"scrutinizer\":\"Colin P. Groves\",\"scrutinizerDate\":\"2025-03-19\",\"extinct\":false,\"label\":\"Macropodidae Gray, 1821\",\"labelHtml\":\"Macropodidae Gray, 1821\",\"merged\":false},\"sectorDatasetKey\":2144,\"sectorPublisherKey\":\"bc092ff0-02e4-11dc-991f-b8a03c50a862\",\"group\":\"chordates\",\"vernacularNames\":[{\"name\":\"wallabies\",\"language\":\"eng\"},{\"name\":\"kangaroos\",\"language\":\"eng\"}]}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Macropods"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Magnoleopsida"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Magnoliophyta"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Magnoliopsida"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":2,\"result\":[{\"id\":\"MG\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"P\",\"name\":\"Plantae\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Plantae\",\"labelHtml\":\"Plantae\"},{\"id\":\"CMQ8S\",\"name\":\"Pteridobiotina\",\"authorship\":\"Britton & Brown\",\"rank\":\"subkingdom\",\"status\":\"accepted\",\"label\":\"Pteridobiotina Britton & Brown\",\"labelHtml\":\"Pteridobiotina Britton &amp; Brown\"},{\"id\":\"TP\",\"name\":\"Tracheophyta\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Tracheophyta\",\"labelHtml\":\"Tracheophyta\"},{\"id\":\"MG\",\"name\":\"Magnoliopsida\",\"rank\":\"class\",\"status\":\"accepted\",\"label\":\"Magnoliopsida\",\"labelHtml\":\"Magnoliopsida\"}],\"usage\":{\"created\":\"2019-11-20T11:08:11.507938\",\"createdBy\":0,\"modified\":\"2019-11-20T11:08:11.507938\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"MG\",\"verbatimSourceKey\":376970317,\"name\":{\"created\":\"2019-11-20T11:08:06.236767\",\"createdBy\":0,\"modified\":\"2020-09-30T03:10:02.97996\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"MG\",\"namesIndexId\":17544,\"scientificName\":\"Magnoliopsida\",\"rank\":\"class\",\"uninomial\":\"Magnoliopsida\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"TP\",\"scrutinizer\":\"CoL\",\"label\":\"Magnoliopsida\",\"labelHtml\":\"Magnoliopsida\"},\"issues\":[\"missing authorship\"],\"group\":\"angiosperms\"},{\"id\":\"V5CJF\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"P\",\"name\":\"Plantae\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Plantae\",\"labelHtml\":\"Plantae\"},{\"id\":\"CMQ8S\",\"name\":\"Pteridobiotina\",\"authorship\":\"Britton & Brown\",\"rank\":\"subkingdom\",\"status\":\"accepted\",\"label\":\"Pteridobiotina Britton & Brown\",\"labelHtml\":\"Pteridobiotina Britton &amp; Brown\"},{\"id\":\"TP\",\"name\":\"Tracheophyta\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Tracheophyta\",\"labelHtml\":\"Tracheophyta\"},{\"id\":\"MG\",\"name\":\"Magnoliopsida\",\"rank\":\"class\",\"status\":\"accepted\",\"label\":\"Magnoliopsida\",\"labelHtml\":\"Magnoliopsida\"},{\"id\":\"3HL\",\"name\":\"Magnoliales\",\"authorship\":\"Juss. ex Bercht. & J.Presl\",\"rank\":\"order\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Magnoliales Juss. ex Bercht. & J.Presl\",\"labelHtml\":\"Magnoliales Juss. ex Bercht. &amp; J.Presl\"},{\"id\":\"V5CJF\",\"name\":\"Magnoliopsida\",\"authorship\":\"Brongn.\",\"rank\":\"class\",\"code\":\"botanical\",\"status\":\"synonym\",\"label\":\"Magnoliopsida Brongn.\",\"labelHtml\":\"Magnoliopsida Brongn.\"}],\"usage\":{\"created\":\"2026-10-29T15:15:04.895643\",\"createdBy\":102,\"modified\":\"2026-10-29T15:15:04.895643\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"V5CJF\",\"sectorKey\":66238,\"verbatimSourceKey\":366375220,\"name\":{\"created\":\"2026-10-29T15:15:04.895643\",\"createdBy\":102,\"modified\":\"2026-10-29T15:15:04.895643\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"V5CJF\",\"sectorKey\":66238,\"verbatimSourceKey\":366375220,\"namesIndexId\":17544,\"scientificName\":\"Magnoliopsida\",\"authorship\":\"Brongn.\",\"rank\":\"class\",\"uninomial\":\"Magnoliopsida\",\"combinationAuthorship\":{\"authors\":[\"Brongn.\"]},\"code\":\"botanical\",\"publishedInId\":\"81048853-d99d-46d2-ba20-b369f6102265\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"synonym\",\"origin\":\"source\",\"parentId\":\"3HL\",\"referenceIds\":[\"81048853-d99d-46d2-ba20-b369f6102265\"],\"accepted\":{\"id\":\"3HL\",\"name\":{\"scientificName\":\"Magnoliales\",\"authorship\":\"Juss. ex Bercht. & J.Presl\",\"rank\":\"order\",\"code\":\"botanical\",\"type\":\"scientific\",\"parsed\":false,\"notho\":[]},\"status\":\"accepted\",\"label\":\"Magnoliales Juss. ex Bercht. & J.Presl\",\"labelHtml\":\"Magnoliales Juss. ex Bercht. &amp; J.Presl\"},\"label\":\"Magnoliopsida Brongn.\",\"labelHtml\":\"Magnoliopsida Brongn.\",\"merged\":false},\"issues\":[\"synonym rank differs\"],\"sectorDatasetKey\":1141,\"group\":\"angiosperms\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Metazoa"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Metazoo"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Myrtales"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"3LY\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"P\",\"name\":\"Plantae\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Plantae\",\"labelHtml\":\"Plantae\"},{\"id\":\"CMQ8S\",\"name\":\"Pteridobiotina\",\"authorship\":\"Britton & Brown\",\"rank\":\"subkingdom\",\"status\":\"accepted\",\"label\":\"Pteridobiotina Britton & Brown\",\"labelHtml\":\"Pteridobiotina Britton &amp; Brown\"},{\"id\":\"TP\",\"name\":\"Tracheophyta\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Tracheophyta\",\"labelHtml\":\"Tracheophyta\"},{\"id\":\"MG\",\"name\":\"Magnoliopsida\",\"rank\":\"class\",\"status\":\"accepted\",\"label\":\"Magnoliopsida\",\"labelHtml\":\"Magnoliopsida\"},{\"id\":\"3LY\",\"name\":\"Myrtales\",\"authorship\":\"Juss. ex Bercht. & J.Presl\",\"rank\":\"order\",\"code\":\"botanical\",\"status\":\"accepted\",\"label\":\"Myrtales Juss. ex Bercht. & J.Presl\",\"labelHtml\":\"Myrtales Juss. ex Bercht. &amp; J.Presl\"}],\"usage\":{\"created\":\"2026-10-29T16:24:01.245051\",\"createdBy\":102,\"modified\":\"2026-10-29T16:24:01.245051\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"3LY\",\"sectorKey\":66242,\"verbatimSourceKey\":366934499,\"name\":{\"created\":\"2026-10-29T16:24:01.245051\",\"createdBy\":102,\"modified\":\"2026-10-29T16:24:01.245051\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"3LY\",\"sectorKey\":66242,\"verbatimSourceKey\":366934499,\"namesIndexId\":17664,\"scientificName\":\"Myrtales\",\"authorship\":\"Juss. ex Bercht. & J.Presl\",\"rank\":\"order\",\"uninomial\":\"Myrtales\",\"combinationAuthorship\":{\"authors\":[\"Bercht.\",\"J.Presl\"],\"exAuthors\":[\"Juss.\"]},\"code\":\"botanical\",\"publishedInId\":\"6a2ff1c9-001c-4a55-a4ef-091486dbe9bc\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"MG\",\"referenceIds\":[\"6a2ff1c9-001c-4a55-a4ef-091486dbe9bc\"],\"label\":\"Myrtales Juss. ex Bercht. & J.Presl\",\"labelHtml\":\"Myrtales Juss. ex Bercht. &amp; J.Presl\",\"merged\":false},\"sectorDatasetKey\":1141,\"group\":\"angiosperms\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Nymphalidae"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Scincidae"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Tracheophyta"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"TP\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"P\",\"name\":\"Plantae\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Plantae\",\"labelHtml\":\"Plantae\"},{\"id\":\"CMQ8S\",\"name\":\"Pteridobiotina\",\"authorship\":\"Britton & Brown\",\"rank\":\"subkingdom\",\"status\":\"accepted\",\"label\":\"Pteridobiotina Britton & Brown\",\"labelHtml\":\"Pteridobiotina Britton &amp; Brown\"},{\"id\":\"TP\",\"name\":\"Tracheophyta\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Tracheophyta\",\"labelHtml\":\"Tracheophyta\"}],\"usage\":{\"created\":\"2024-11-14T15:33:08.085942\",\"createdBy\":0,\"modified\":\"2024-11-14T15:33:08.085942\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"TP\",\"verbatimSourceKey\":376970313,\"name\":{\"created\":\"2019-11-20T11:08:06.236767\",\"createdBy\":0,\"modified\":\"2020-09-30T03:10:02.97996\",\"modifiedBy\":0,\"datasetKey\":317052,\"id\":\"TP\",\"namesIndexId\":18442,\"scientificName\":\"Tracheophyta\",\"rank\":\"phylum\",\"uninomial\":\"Tracheophyta\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"CMQ8S\",\"scrutinizer\":\"CoL\",\"label\":\"Tracheophyta\",\"labelHtml\":\"Tracheophyta\"},\"issues\":[\"missing authorship\"],\"group\":\"plants\"}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Trachyophyta"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "Wallabia"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":1,\"result\":[{\"id\":\"87G7\",\"classification\":[{\"id\":\"CS5HF\",\"name\":\"Eukaryota\",\"authorship\":\"(Chatton, 1925) Whittaker & Margulis, 1978\",\"rank\":\"domain\",\"status\":\"accepted\",\"label\":\"Eukaryota (Chatton, 1925) Whittaker & Margulis, 1978\",\"labelHtml\":\"Eukaryota (Chatton, 1925) Whittaker &amp; Margulis, 1978\"},{\"id\":\"N\",\"name\":\"Animalia\",\"rank\":\"kingdom\",\"status\":\"accepted\",\"label\":\"Animalia\",\"labelHtml\":\"Animalia\"},{\"id\":\"CH2\",\"name\":\"Chordata\",\"rank\":\"phylum\",\"status\":\"accepted\",\"label\":\"Chordata\",\"labelHtml\":\"Chordata\"},{\"id\":\"8V4V3\",\"name\":\"Vertebrata\",\"rank\":\"subphylum\",\"status\":\"accepted\",\"label\":\"Vertebrata\",\"labelHtml\":\"Vertebrata\"},{\"id\":\"8V4V5\",\"name\":\"Gnathostomata\",\"rank\":\"infraphylum\",\"status\":\"accepted\",\"label\":\"Gnathostomata\",\"labelHtml\":\"Gnathostomata\"},{\"id\":\"8VVWB\",\"name\":\"Osteichthyes\",\"rank\":\"parvphylum\",\"status\":\"accepted\",\"label\":\"Osteichthyes\",\"labelHtml\":\"Osteichthyes\"},{\"id\":\"9CK8W\",\"name\":\"Tetrapoda\",\"rank\":\"megaclass\",\"status\":\"accepted\",\"label\":\"Tetrapoda\",\"labelHtml\":\"Tetrapoda\"},{\"id\":\"6224G\",\"name\":\"Mammalia\",\"authorship\":\"Linnaeus, 1758\",\"rank\":\"class\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Mammalia Linnaeus, 1758\",\"labelHtml\":\"Mammalia Linnaeus, 1758\"},{\"id\":\"6226C\",\"name\":\"Theria\",\"authorship\":\"Parker & Haswell, 1897\",\"rank\":\"subclass\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Theria Parker & Haswell, 1897\",\"labelHtml\":\"Theria Parker &amp; Haswell, 1897\"},{\"id\":\"LJ\",\"name\":\"Metatheria\",\"authorship\":\"Huxley, 1880\",\"rank\":\"infraclass\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Metatheria Huxley, 1880\",\"labelHtml\":\"Metatheria Huxley, 1880\"},{\"id\":\"35B\",\"name\":\"Diprotodontia\",\"authorship\":\"Owen, 1866\",\"rank\":\"order\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Diprotodontia Owen, 1866\",\"labelHtml\":\"Diprotodontia Owen, 1866\"},{\"id\":\"6238Q\",\"name\":\"Macropodiformes\",\"authorship\":\"Ameghino, 1889\",\"rank\":\"suborder\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Macropodiformes Ameghino, 1889\",\"labelHtml\":\"Macropodiformes Ameghino, 1889\"},{\"id\":\"CBD\",\"name\":\"Macropodidae\",\"authorship\":\"Gray, 1821\",\"rank\":\"family\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Macropodidae Gray, 1821\",\"labelHtml\":\"Macropodidae Gray, 1821\"},{\"id\":\"628L6\",\"name\":\"Macropodinae\",\"authorship\":\"Gray, 1821\",\"rank\":\"subfamily\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Macropodinae Gray, 1821\",\"labelHtml\":\"Macropodinae Gray, 1821\"},{\"id\":\"87G7\",\"name\":\"Wallabia\",\"authorship\":\"Trouessart, 1905\",\"rank\":\"genus\",\"code\":\"zoological\",\"status\":\"accepted\",\"label\":\"Wallabia Trouessart, 1905\",\"labelHtml\":\"<i>Wallabia</i> Trouessart, 1905\"}],\"usage\":{\"created\":\"2026-11-24T17:01:03.870845\",\"createdBy\":102,\"modified\":\"2026-11-24T17:01:03.870845\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"87G7\",\"sectorKey\":1508,\"verbatimSourceKey\":376924308,\"name\":{\"created\":\"2026-11-24T17:01:03.870845\",\"createdBy\":102,\"modified\":\"2026-11-24T17:01:03.870845\",\"modifiedBy\":102,\"datasetKey\":317052,\"id\":\"87G7\",\"sectorKey\":1508,\"verbatimSourceKey\":376924308,\"namesIndexId\":9543322,\"scientificName\":\"Wallabia\",\"authorship\":\"Trouessart, 1905\",\"rank\":\"genus\",\"uninomial\":\"Wallabia\",\"combinationAuthorship\":{\"authors\":[\"Trouessart\"],\"year\":\"1905\"},\"code\":\"zoological\",\"nomStatus\":\"acceptable\",\"origin\":\"source\",\"type\":\"scientific\",\"link\":\"https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=552451\",\"remarks\":\"http://purl.obolibrary.org/obo/NOMEN_0000224\",\"parsed\":true,\"notho\":[]},\"status\":\"accepted\",\"origin\":\"source\",\"parentId\":\"628L6\",\"link\":\"https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=552451\",\"referenceIds\":[\"50aa1e5e-3e26-484b-bc78-1fe713cdb565\",\"eebb4480-13f6-4903-bcbe-a0c158d42b97\",\"049c0d19-c520-45a0-a8ee-fd11a00c2d4e\",\"1f2818e3-0125-4059-adc1-bccbfa423bce\",\"30aea9da-66c6-4ee7-b326-568ac05b95e5\"],\"scrutinizer\":\"Colin P. Groves\",\"scrutinizerDate\":\"2025-03-19\",\"extinct\":false,\"label\":\"Wallabia Trouessart, 1905\",\"labelHtml\":\"<i>Wallabia</i> Trouessart, 1905\",\"merged\":false},\"sectorDatasetKey\":2144,\"sectorPublisherKey\":\"bc092ff0-02e4-11dc-991f-b8a03c50a862\",\"group\":\"chordates\",\"vernacularNames\":[{\"name\":\"swamp wallaby\",\"language\":\"eng\"}]}],\"empty\":false,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "animals"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "butterflies"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "chordate"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "dwc:family"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "dwc:genus"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "dwc:kingdom"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "dwc:order"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "dwc:phylum"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "fungus"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "herps"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "kangaroos"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "class"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "family"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "kingdom"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "order"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "null"
+     ],
+     [
+      "rank",
+      "phylum"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "params": [
+     [
+      "content",
+      "SCIENTIFIC_NAME"
+     ],
+     [
+      "limit",
+      "100"
+     ],
+     [
+      "q",
+      "skink"
+     ],
+     [
+      "rank",
+      "genus"
+     ],
+     [
+      "type",
+      "EXACT"
+     ]
+    ],
+    "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search"
+   },
+   "response": {
+    "body": "{\"offset\":0,\"limit\":100,\"total\":0,\"empty\":true,\"last\":true}",
+    "status": 200
+   }
+  }
+ ],
+ "format": "bdq-qc-fixture",
+ "recorded_on": "2026-12-28",
+ "version": 1
+}

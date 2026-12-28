@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 10 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10 and 18 are implemented: 62 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (206 of the full 254-Test
-inventory). Step 11 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 11 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11 and 18 are implemented: 70 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (214 of the full 254-Test
+inventory). Step 12 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1649,6 +1649,34 @@ explicitly makes the name parser an external prerequisite.
 
 ### Step 11 — NAME: rank standardization and higher-taxon lookup
 
+**Status: implemented** (`bdq_qc.sciname.{rank,rank_vocabulary,higher_taxon,authority}`).
+`bdq-run` on both TG2 files with strict replay: 700 + 128 rows pass (was 613 + 112), no
+regression, no row unattainable.
+
+- Providers (standard, cached live): `gbif-rank-vocabulary` (rank.xml), `catalogue-of-life`
+  (ChecklistBank; one request a second), and `gbif-species`, `worms`, `irmng` for named
+  authorities. The `*_FOUND` Tests require only `catalogue-of-life`; the others raise
+  `ConfigurationError` when named without their provider. APNI, `GBIF_ARBITRARY` and
+  unknown authorities are EXTERNAL_PREREQUISITES_NOT_MET.
+- Fixtures: `tests/fixtures/gbif_rank_vocabulary.json` and `name_catalogue_of_life.json`,
+  recorded 2026-12-28 by `tools/record_name_authorities.py` from rs.gbif.org and
+  ChecklistBank dataset 3LR; the live answers agreed with every TG2 expectation (for
+  example Metazoa, Magnoliophyta, Nymphalidae as order and Scincidae as genus are not
+  found; Magnoliopsida is found although it also has a synonym record). Unit tests use
+  fake transports for GBIF species, WoRMS and IRMNG (no recording of those services).
+- Discrepancies from Java (also in `tests/manifests/discrepancy_ledger.csv`):
+  (1) `RankAuthorityLoader` loops over a child count that includes whitespace nodes and so
+  loads only about the first two titles of each preferred/alternative group; Python loads
+  all titles. (2) Java falls back silently to a hard-coded list when rank.xml cannot be
+  read; Python reports EXTERNAL_PREREQUISITES_NOT_MET. (3) The amendment lowercases the
+  untrimmed value in Java and does not accept the default authority name; Python trims,
+  folds case, and accepts the same authority names in both Tests (case and spaces ignored);
+  a title shared by several identifiers is NOT_AMENDED. (4) For a GBIF checklist other than
+  the Backbone Java searches rank Order whatever the Test; Python uses the Test's rank.
+  (5) Java adds a "similar names" comment from a fuzzy COL search to NOT_COMPLIANT; Python
+  does not. (6) Results beyond the first 100 are not paged. (7) APNI is out of scope.
+  (8) The acted-upon parameter of the six `*_FOUND` functions is named `value`.
+
 **Tests (8; 87 + 16 rows; cumulative 70 Tests, 700 + 128 rows)**
 
 - `VALIDATION_TAXONRANK_STANDARD`
@@ -2005,3 +2033,4 @@ The library is ready for a stable implementation release when:
   to reproduce every reported result.
 
 *2026-12-28: Step 10 implemented (NAME NotEmpty, SCIENTIFICNAMEID_COMPLETE, POLYNOMIAL_CONSISTENT; GBIF name-parser port verified against a Java oracle).*
+*2026-12-28: Step 11 implemented (taxonRank against the GBIF rank vocabulary; kingdom-to-genus lookups in Catalogue of Life, GBIF, WoRMS and IRMNG).*

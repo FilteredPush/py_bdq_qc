@@ -1,6 +1,7 @@
 """An HTTP provider with timeouts, bounded retries and a cache."""
 
 import logging
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -45,7 +46,9 @@ class HttpProvider:
     and 5xx statuses are retried up to ``retries`` times with exponential
     ``backoff`` and then raise :class:`ServiceUnavailable`. Other statuses,
     including 404, are answers and are returned. Successful answers (any
-    status below 500 except 429) are cached; failures only briefly. Logs show
+    status below 500 except 429) are cached; failures only briefly. A positive
+    ``min_interval`` spaces the requests that actually leave the process (for
+    services that ask for slow crawling). Logs show
     the request with credentials hidden and never the body.
     """
 
@@ -60,13 +63,18 @@ class HttpProvider:
         cache: LRUCache | None = None,
         transport: Transport = urllib_transport,
         sleep: Callable[[float], None] = time.sleep,
+        min_interval: float = 0.0,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
-        if timeout <= 0 or retries < 0:
-            raise ValueError("timeout must be positive and retries not negative")
+        if timeout <= 0 or retries < 0 or min_interval < 0:
+            raise ValueError("timeout must be positive; retries and min_interval not negative")
         self.authority, self.dataset = authority, dataset
         self.timeout, self.retries, self.backoff = timeout, retries, backoff
         self.cache = cache if cache is not None else LRUCache()
         self._transport, self._sleep = transport, sleep
+        self._min_interval, self._clock = min_interval, clock
+        self._next_send = 0.0
+        self._pace_lock = threading.Lock()
 
     def fetch(self, request: Request) -> Response:
         response: Response = self.cache.get_or_compute(
@@ -74,11 +82,22 @@ class HttpProvider:
         )
         return response
 
+    def _pace(self) -> None:
+        """Wait so that requests leave at least ``min_interval`` seconds apart."""
+        if not self._min_interval:
+            return
+        with self._pace_lock:
+            wait = self._next_send - self._clock()
+            if wait > 0:
+                self._sleep(wait)
+            self._next_send = max(self._clock(), self._next_send) + self._min_interval
+
     def _fetch(self, request: Request) -> Response:
         failure = "no attempt"
         for attempt in range(self.retries + 1):
             if attempt:
                 self._sleep(self.backoff * 2 ** (attempt - 1))
+            self._pace()
             try:
                 response = self._transport(request, self.timeout)
             except (OSError, TimeoutError) as error:

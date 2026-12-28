@@ -4,6 +4,12 @@ from .cache import LRUCache
 from .http import HttpProvider, redacted, urllib_transport
 from .recorded import CachedProvider, RecordingProvider, ReplayProvider
 from .standard import (
+    CATALOGUE_OF_LIFE,
+    GBIF_RANK_VOCABULARY,
+    GBIF_SPECIES,
+    GBIF_VOCABULARIES,
+    IRMNG,
+    WORMS,
     register_standard_provider,
     replay_context,
     standard_context,
@@ -11,6 +17,12 @@ from .standard import (
 )
 
 __all__ = [
+    "CATALOGUE_OF_LIFE",
+    "GBIF_RANK_VOCABULARY",
+    "GBIF_SPECIES",
+    "GBIF_VOCABULARIES",
+    "IRMNG",
+    "WORMS",
     "CachedProvider",
     "HttpProvider",
     "LRUCache",

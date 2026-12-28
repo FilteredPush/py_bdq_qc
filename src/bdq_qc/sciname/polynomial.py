@@ -5,6 +5,7 @@ use of the GBIF name parser (see :mod:`bdq_qc.sciname.parser`).
 """
 
 import re
+import warnings
 from typing import Annotated
 
 from bdq_qc.ffdq import (
@@ -34,8 +35,12 @@ def _not_compliant(comment: str) -> DQResponse[ComplianceValue]:
 def _spliced_fullmatch(prefix: str, epithet: str, suffix: str, text: str) -> bool:
     # Java splices the epithet unescaped into the pattern, so it acts as a regular expression.
     try:
-        pattern = re.compile(parser.translate_regex(prefix + epithet + suffix), re.ASCII)
-    except re.error as error:
+        with warnings.catch_warnings():
+            # Python 3.10 only warns about inline flags that are not at the start; later
+            # versions (and Java's semantics here) reject them
+            warnings.simplefilter("error", DeprecationWarning)
+            pattern = re.compile(parser.translate_regex(prefix + epithet + suffix), re.ASCII)
+    except (re.error, DeprecationWarning) as error:
         raise ValueError(f"epithet {epithet!r} is not a valid regular expression") from error
     return pattern.fullmatch(text) is not None
 

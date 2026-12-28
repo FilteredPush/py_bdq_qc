@@ -271,8 +271,8 @@ def test_discovery_exposes_all_real_registrations_and_public_metadata(
     registry: Registry,
 ) -> None:
     standard = {test.guid: test for test in standard_tests()}
-    assert len(registry) == 206
-    assert len(registry.unimplemented()) == 48
+    assert len(registry) == 214
+    assert len(registry.unimplemented()) == 40
     assert Counter(row.rule for row in ROWS) == {
         "complete_if_all_compliant": 44,
         "complete_if_all_compliant_or_internal_prerequisites_not_met": 28,
