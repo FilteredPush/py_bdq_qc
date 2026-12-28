@@ -160,8 +160,9 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Thirty-nine SingleRecord Tests are implemented so far. The nine TIME Validations
-(`bdq_qc.date`) are the presence, day, month, year and day-of-year Tests. In the
+Forty-one SingleRecord Tests are implemented so far. The nine TIME Validations
+and the two Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`
+(`bdq_qc.date`) cover presence, day, month, year and day-of-year. In the
 metadata domain (`bdq_qc.metadata`): seven `NotEmpty` Tests, `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`,
 the four counting Measures (`MEASURE_VALIDATIONTESTS_*`, `MEASURE_AMENDMENTS_PROPOSED`,
 which take a sequence of `SourcedResponse`, one per Test GUID) and the dc:type, basisOfRecord,
@@ -177,7 +178,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 71 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 69 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

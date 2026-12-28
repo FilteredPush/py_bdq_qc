@@ -1,10 +1,12 @@
 """Event and other date quality checks."""
 
-from bdq_qc.date import temporal
+from bdq_qc.date import amendments, temporal
 from bdq_qc.ffdq import Registry
 
 registry = Registry()
 for _function in (
+    amendments.amendment_day_standardized,
+    amendments.amendment_month_standardized,
     temporal.validation_day_inrange,
     temporal.validation_day_standard,
     temporal.validation_enddayofyear_inrange,

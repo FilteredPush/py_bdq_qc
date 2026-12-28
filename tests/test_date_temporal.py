@@ -41,7 +41,7 @@ def test_registered_with_the_standard_metadata():
         assert registry.lookup(info.version) is registry.lookup(label)
         assert (info.guid, info.version) == (standard[label].guid, standard[label].version)
         assert info.kind == "Validation" and info.resource_type == "SingleRecord"
-    assert len(registry) == 9
+    assert len(registry) == 11  # with the two Step 6 Amendments
 
 
 def test_arguments_by_term():
