@@ -160,7 +160,7 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Fifty-three SingleRecord Tests are implemented so far. The nine TIME Validations,
+Sixty-two SingleRecord Tests are implemented so far. The nine TIME Validations,
 the two Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`
 and the four `dwc:eventDate` Tests (standard, in range, standardized, duration in
 seconds), the four `dwc:eventDate` construction Amendments, `VALIDATION_EVENT_CONSISTENT` and the three `dwc:dateIdentified` Tests (standard, in range, standardized) (`bdq_qc.date`) cover presence, day, month, year, day-of-year, eventDate and dateIdentified. In the
@@ -169,7 +169,9 @@ the four counting Measures (`MEASURE_VALIDATIONTESTS_*`, `MEASURE_AMENDMENTS_PRO
 which take a sequence of `SourcedResponse`, one per Test GUID) and the dc:type, basisOfRecord,
 occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
 sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the
-`gbif-vocabularies` provider):
+`gbif-vocabularies` provider). In the name domain (`bdq_qc.sciname`): the seven
+scientific-name `NotEmpty` Tests, `VALIDATION_SCIENTIFICNAMEID_COMPLETE` and
+`VALIDATION_POLYNOMIAL_CONSISTENT`, which uses a port of the GBIF name parser:
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
@@ -179,7 +181,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 57 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 48 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

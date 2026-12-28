@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 9 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9 and 18 are implemented: 53 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (197 of the full 254-Test
-inventory). Step 10 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 10 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10 and 18 are implemented: 62 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (206 of the full 254-Test
+inventory). Step 11 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1605,6 +1605,28 @@ Tests; their associated MultiRecord Measures are registered in Step 18.
 
 ### Step 10 — NAME: local presence, identifier, and polynomial logic
 
+**Status: implemented** (`bdq_qc.sciname.{notempty,identifier,polynomial,parser}`).
+`bdq-run` on both TG2 files: 613 + 112 rows pass (was 534 + 92), no regression.
+
+- Verification: `tools/java_oracle/NameOracle.java` runs the Java 3.2.1 sci_name_qc
+  (with the shaded GBIF name-parser 3.8.5) as an oracle. Recorded results are in
+  `tests/data/sciname_{id,parse,polynomial}_java_parity.jsonl`; the name-parser port
+  matches Java on every one of about 2,100 corpus names and about 45,000 fuzzed names.
+- The parser (`parser.py`) is a port of `ParsingJob` limited to genus, specific and
+  infraspecific epithets, uninomial and rank; its regexes and tables are generated
+  (`tools/gen_gbif_data.py`, `_gbif_data.py`) from the Java classes and translated to
+  stdlib `re`. Authorship splitting, name types, warnings and nomenclatural-code
+  determination are not ported (they cannot change those fields).
+- Discrepancies: (1) for a name the parser cannot parse, Java logs and returns state
+  `NOT_RUN` with no value; Python returns `NOT_COMPLIANT`, as the specification says
+  ("otherwise NOT_COMPLIANT"). (2) Java splices dwc:specificEpithet and
+  dwc:infraspecificEpithet unescaped into a regex; an invalid pattern throws there and
+  `ValueError` here (an unexpected-exception defect response), and Java-only syntax
+  (inline flags, POSIX classes, `\p{L}`) is not translated. (3) Java's parse timeout
+  (1 s) is not reproduced. (4) `\p{Lu}`/`\p{Ll}` follow the Python Unicode database.
+  (5) The parser needs only stdlib `re`; the `regex` module was not required.
+  The Java unit tests `testValidationPolynomialConsistent` are covered by the
+  oracle corpus and the TG2 rows.
 **Tests (9; 79 + 20 rows; cumulative 62 Tests, 613 + 112 rows)**
 
 - `VALIDATION_SCIENTIFICNAME_NOTEMPTY`
@@ -1981,3 +2003,5 @@ The library is ready for a stable implementation release when:
   public API and produce results consistent with Java workbench; and
 - provenance and remaining discrepancies are explicit enough for a maintainer
   to reproduce every reported result.
+
+*2026-12-28: Step 10 implemented (NAME NotEmpty, SCIENTIFICNAMEID_COMPLETE, POLYNOMIAL_CONSISTENT; GBIF name-parser port verified against a Java oracle).*
