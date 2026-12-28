@@ -117,7 +117,8 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Illustrative, since no domain Test is implemented yet:
+Seven `NotEmpty` Tests of the metadata domain are implemented so far
+(`bdq_qc.metadata`); the example uses a Test that is not yet implemented:
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int

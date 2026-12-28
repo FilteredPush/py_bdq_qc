@@ -88,6 +88,26 @@ def counts_by_label(path: Path) -> Counter[str]:
     return Counter(row["Label"] for row in read_csv(path))
 
 
+JAVA_CASES = ROOT / "tests" / "manifests" / "java_case_manifest.csv"
+
+
+def implementations() -> dict[str, str]:
+    """Label -> Python module for every Test the installed registries implement."""
+    from bdq_qc.ffdq import discover
+
+    registry = discover()
+    return {label: registry.lookup(label).__module__ for label in registry.labels()}
+
+
+def java_references() -> dict[str, list[str]]:
+    """Label -> Java unit tests that call the Test directly (java_case_manifest)."""
+    references: dict[str, list[str]] = {}
+    for case in read_csv(JAVA_CASES):
+        for label in filter(None, case["direct_labels"].split(";")):
+            references.setdefault(label, []).append(f"{case['test_class']}#{case['test_method']}")
+    return references
+
+
 def build(bdq: Path) -> list[dict[str, str]]:
     single = read_csv(bdq / SINGLE)
     multi = read_csv(bdq / MULTI)
@@ -95,6 +115,8 @@ def build(bdq: Path) -> list[dict[str, str]]:
     nonprinting = counts_by_label(bdq / NONPRINTING_DATA)
     assignments = plan_assignments()
     by_iri = {row["term_iri"]: row for row in single + multi}
+    modules = implementations()
+    java = java_references()
 
     rows = []
     for source in single + multi:
@@ -120,9 +142,9 @@ def build(bdq: Path) -> list[dict[str, str]]:
                 "plan_step": step,
                 "rows_main": str(main.get(label, 0)),
                 "rows_nonprinting": str(nonprinting.get(label, 0)),
-                "python_module": "",
-                "java_reference": "",
-                "status": "unimplemented",
+                "python_module": modules.get(label, ""),
+                "java_reference": ";".join(sorted(set(java.get(label, [])))),
+                "status": "implemented" if label in modules else "unimplemented",
             }
         )
     rows.sort(key=lambda r: (r["resource_type"] != "SingleRecord", r["label"]))
