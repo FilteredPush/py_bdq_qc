@@ -32,26 +32,46 @@ TDWG test graphs.
 
 ## Generating stubs
 
-Download the TDWG SingleRecord descriptor CSV
-[`TG2_tests.csv`](https://github.com/tdwg/bdq/blob/master/tg2/core/TG2_tests.csv)
-(derived from the rs.tdwg.org baseline), then run:
+The stubs are generated from the bdqffdq RDF description of the tests, not
+from a CSV. Use `bdqtest.ttl` (any RDF serialization, file or URL; several
+sources may be given, for example per-Test graphs from rs.tdwg.org):
 
 ```sh
-bdq-generate TG2_tests.csv generated.py
+bdq-generate generated.py bdqtest.ttl
 ```
 
-The generator preserves labels, GUIDs, version IRIs, expected-response
-specifications and annotated arguments. It raises an error for duplicate
-Python names or missing columns rather than silently dropping metadata.
+By default only SingleRecord tests are generated (`--resource-type all` for
+every type). For each Test the generator takes the label, GUID
+(`owl:sameAs urn:uuid:`), latest version IRI (`dcterms:hasVersion`), expected
+response, ActedUpon and Consulted information elements, and the Parameters
+with their default Arguments. It raises an error for duplicate Python names or
+missing metadata rather than dropping it.
+
+All Darwin Core input arrives as strings, so every argument is typed
+`str | None`; an implementation parses what it needs. ActedUpon and Consulted
+arguments are required. A Parameter defaults to the value of its BDQ Argument
+(for example `"11000"`), or `None` where the standard gives none. Return types
+are `DQResponse[ComplianceValue]`, `DQResponse[AmendmentValue]` (a dict of
+changed terms to string values), `DQResponse[IssueValue]` and
+`DQResponse[MeasureValue]`. Parameters that appear only in the prose of a
+specification, not as an Argument in the RDF, are not generated.
+
 Generated functions raise `NotImplementedError`; copy selected functions
 into a domain module and implement them before registering them for use.
 Do not regenerate over hand-written implementations.
 
 ## Running validation data
 
-`bdq-run validation.csv` reads TDWG's one-column-per-input validation CSV,
-binds columns by annotated term, and prints one JSON object per row. It
-compares `Response.status` and `Response.result`, not free-text comments.
-Unregistered and unimplemented tests are reported as `unsupported` and
-`unimplemented`; either, or a mismatch, makes the exit status nonzero. Empty
-input cells are passed as `None`; missing columns use Python defaults.
+`bdq-run validation.csv` reads TDWG's one-column-per-input validation CSV
+(`TG2_test_validation_data.csv` in the BDQ implementers guide), binds
+columns by annotated term, and prints one JSON object per row. Values stay
+strings. An empty cell is `None` for ActedUpon and Consulted terms, and leaves
+a Parameter at its default; `[null]` and `[non-printing characters]` become
+`"\x00"` and `"\x01"`; `bdq:` and `bdqval:` parameter prefixes are equivalent.
+A required argument with no column is reported as `error`.
+
+It compares `Response.status` and `Response.result`, not free-text comments.
+AMENDED and FILLED_IN results are compared as JSON, independent of key order;
+other results as strings, numbers by value. Unregistered and unimplemented
+tests are reported as `unsupported` and `unimplemented`; either, `error`, or a
+mismatch makes the exit status nonzero.
