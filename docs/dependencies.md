@@ -8,7 +8,7 @@
 | RDF | Optional extra `rdf`: `Jinja2`, `rdflib` | Used only by `bdq-generate` and `Registry.to_rdf()`; imported lazily. RDF parsing is never a runtime dependency of an installed implementation (Step 1d). |
 | HTTP | Standard library `urllib` inside `HttpProvider`; the transport is injectable | No required HTTP client. A framework may supply its own `Provider` (for example one built on `requests` or `httpx`) without the library depending on it. |
 | Date parsing | Standard library only (`datetime` plus the library's own ISO 8601 interval and day-of-year logic) | The Tests define their own grammar (ISO 8601 and the extra forms in the Java `DateUtils`); a general date parser would accept strings the Tests must reject. Revisit only if a Java-derived case needs it. |
-| Spatial | Optional extra `geo`: `shapely>=2.1,<3` and `pyproj>=3.7,<4` | The prototype passes both cases (`tools/geospatial_spike.py`, `tests/test_geospatial_spike.py`). Non-spatial Tests import nothing from the extra. |
+| Spatial | Optional extra `geo`: `shapely>=2.1,<3` and `pyproj>=3.7,<4` (Step 16a uses only Shapely: Java's checks are planar; the shapefile reader is pure Python) | The prototype passes both cases (`tools/geospatial_spike.py`, `tests/test_geospatial_spike.py`). Non-spatial Tests import nothing from the extra. |
 
 Importing `bdq_qc`, `bdq_qc.ffdq`, `bdq_qc.providers` and `bdq_qc.runner`
 loads no optional dependency; `tests/test_versions.py` enforces this.
@@ -17,7 +17,7 @@ loads no optional dependency; `tests/test_versions.py` enforces this.
 
 | Java | Used for | Python |
 |---|---|---|
-| GeoTools `gt-shapefile`, JTS | Read Natural Earth shapefiles; point in polygon; buffers | Shapely 2 (GEOS, `STRtree`, prepared geometries). The reader (`pyogrio`, `pyshp`, or a converted GeoPackage) is chosen in Step 16a. |
+| GeoTools `gt-shapefile`, JTS | Read Natural Earth shapefiles; point in polygon; buffers | Shapely 2 (`dwithin`, `covers`). Step 16a chose a small pure-Python .shp/.dbf reader (`bdq_qc.georef.shapefile`) over `pyogrio`/`pyshp`: no extra dependency, and the files are read byte for byte as Java does. |
 | GeoTools `gt-referencing`, `gt-epsg-hsql`, `NADCONTransform`, proj4j + EPSG | Datum and CRS transformation, including NAD27 | `pyproj` (PROJ). NAD27 to WGS84 needs NADCON/NTv2 grids, which PROJ fetches on demand; Step 16 must pin them or accept PROJ's ballpark transform and record the difference (open item). |
 | `GeodeticCalculator` | Distances in metres | `pyproj.Geod`, or a local azimuthal equidistant projection as in the spike |
 | `gt-cql` (ECQL) | Attribute filters on shapefile features | Plain Python filters |
@@ -45,3 +45,26 @@ fixture geometries kept in the repository.
 Open items for the maintainers: whether the Natural Earth versions in the Java
 jar are the intended baseline (the validation data decide), and how to obtain
 the NADCON grids reproducibly.
+
+## Step 16a: what was built
+
+`bdq-qc-data fetch` downloads the files below from the pinned geo_ref_qc commit
+`7e86c5062e71c8f0cc157189fed2e93ccecdfc83` (`src/main/resources/org.filteredpush.kuration.services/`)
+into the directory named by `BDQ_QC_DATA` (default `~/.local/share/bdq-qc`, honouring
+`XDG_DATA_HOME`) and checks each SHA-256 (listed in `bdq_qc.georef.geodata.CHECKSUMS`);
+`bdq-qc-data path` and `status` print the directory and whether it is complete. A partial
+download is never left behind. The wheel holds no geometry.
+
+| Dataset | Files (bytes) | Licence | Provenance |
+|---|---|---|---|
+| `ne_10m_admin_1_states_provinces` (Natural Earth 3.0.0) | .shp 21,612,568; .dbf 15,267,317; .cpg | Public domain | naturalearthdata.com, as bundled by geo_ref_qc |
+| `ne_10m_land` (Natural Earth 5.0.0) | .shp 7,166,824; .dbf 350; .cpg | Public domain | as above |
+| `merged_countries_and_eez` (Natural Earth admin-0 3.1.0 with World EEZ v11) | .shp 6,495,144; .dbf 22,632; .cpg | EEZ: CC-BY 4.0, Flanders Marine Institute (2019), doi 10.14284/386; Marine Regions asks that it not be redistributed | Derived by the Java project; not published by Marine Regions, so the pinned Java resource is the source |
+| `gbif_pcli_country_centroids` | .shp 30,984; .dbf 2,322,201; .cpg | **Unconfirmed**: the catalogue-of-centroids repository states none, and its sources include GPL-3 CoordinateCleaner, GeoNames and TGN | Java resource, derived from jhnwllr/catalogue-of-centroids |
+
+Each `.cpg` is 5 bytes. The total is about 55 MB. Loading takes about 0.5 s (admin-1) and
+0.3 s (countries and EEZ) once per process. Shapely is imported lazily; without it, or without
+the data, the four Tests return `EXTERNAL_PREREQUISITES_NOT_MET`. The land layer is
+`ne_10m_land` alone, as in Java (the minor-islands layer is not used). CI fetches the data
+with `bdq-qc-data fetch` and caches the directory; the Java parity tests skip where the data
+is absent.

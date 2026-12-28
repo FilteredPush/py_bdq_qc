@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 15 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15 and 18 are implemented: 103 of the 110
-SingleRecord Tests and all 144 MultiRecord Measures are registered (247 of the full 254-Test
-inventory). Step 16a is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 16a implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a and 18 are implemented: 107 of the 110
+SingleRecord Tests and all 144 MultiRecord Measures are registered (251 of the full 254-Test
+inventory). Step 16b is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -57,6 +57,10 @@ with its own milestones; defaulted all gates to recorded service responses
 with Java as the live-service canary; moved geospatial decisions into Step 1;
 split Steps 1, 3, 13 and 16; added interim 0.x releases and a scale/parallel
 section; and removed ALA/APNI from scope.
+
+Step 16a revision (2026-12-28): the spatial Tests use optional Shapely and downloaded,
+checksummed datasets rather than datasets in the wheel; the merged countries-and-EEZ source
+is the pinned Java resource, not marineregions.org.
 
 Integration-plan revision (2026-12-28): restricted writes to the two Python
 repositories; distinguished development-only targeted response recordings
@@ -1933,6 +1937,44 @@ explicit CRS handling decided in Step 1c. Include points exactly on
 boundaries, near-antimeridian and polar points, marine/terrestrial ambiguity,
 invalid datum prerequisites, and multiple candidate countries/states. Compare
 geometries with documented case-specific tolerances.
+
+**Status (2026-12-28, branch `step-16a-spatial`):** implemented in `bdq_qc.georef`:
+`shapefile` (a pure-Python .shp/.dbf reader; the polygon reader needs Shapely and NumPy, which
+Shapely brings), `geodata` (the pinned dataset list with SHA-256s, the `bdq-qc-data fetch|path|
+status` command, the layer cache, and Java's `ILIKE` and `DWITHIN`), `worms_habitat` (the WoRMS
+match and habitat flags of `WoRMSService.validate`/`habitatFor`) and `space_consistency` (the four
+Tests; the terrestrial/marine Test is a factory registered with `requires=(worms,)`).
+**Choice:** the core wheel stays dependency-free and ships no geometry. Shapely stays in the
+optional `geo` extra (lazy import; pyproj is not needed because Java's checks are planar) and
+the datasets (about 55 MB: admin-1 21.6 + 15.3 MB, land 7.2 MB, merged countries and EEZ
+6.5 MB, GBIF centroids 31 kB + 2.3 MB) are downloaded by `bdq-qc-data fetch` into `BDQ_QC_DATA`
+(default `~/.local/share/bdq-qc`) from the pinned geo_ref_qc commit
+`7e86c5062e71c8f0cc157189fed2e93ccecdfc83`, each SHA-256 checked; they are byte-identical to
+the files the Java oracle reads, which makes parity exact. Without Shapely or the data each Test
+returns EXTERNAL_PREREQUISITES_NOT_MET. **Plan correction:** Step 1c said to download the merged
+countries-and-EEZ file from marineregions.org, but that merged product is derived by the Java
+project and is not published there; the Java resource is the source. Licences: Natural Earth
+is public domain; EEZ v11 is CC-BY 4.0 (Flanders Marine Institute, doi 10.14284/386) with a
+request not to redistribute, hence download only; the GBIF centroid file's licence is
+unconfirmed (its sources include GPL-3 CoordinateCleaner, GeoNames and TGN), hence also
+download only. `SpatialOracle.java` and `tools/gen_spatial_parity.py` record 14,111 Java
+outcomes (`tests/data/spatial_java_parity.jsonl`, 1.7 MB) from boundary-straddling points,
+buffers, odd numbers and text; the parity tests skip without data (CI fetches and caches it).
+`tools/record_name_authorities.py` also recorded the WoRMS rows. Strict replay of both TG2 CSVs:
+1119 + 193 rows pass, no regression (32 + 6 unsupported remain; all 57 new rows pass).
+Discrepancies are in `tests/manifests/discrepancy_ledger.csv`: (1) CENTEROFCOUNTRY's default
+buffer is 3000 m in Java, 5000 in the specification; (2) Java's land check uses
+`ne_10m_land` only, and any valid land or taxon authority name is accepted; (3) DWITHIN is
+planar in degrees (metres/111000), with no antimeridian handling; (4) the `^[A-Z]$` country
+code check is a bug and the alpha-3 lookup always runs; (5) several WoRMS records without an
+exact match give a NullPointerException in Java (no match here), an unreadable TM buffer an
+uncaught NumberFormatException (INTERNAL here), the fuzzy match is not ported; (6) ILIKE
+lower-cases both sides, a trailing backslash throws and apostrophes break the CQL filter;
+(7) NaN, Infinity and negative buffers are query errors (EXTERNAL for CENTEROFCOUNTRY and the
+land check, NOT_COMPLIANT elsewhere), and CENTEROFCOUNTRY leaves a stale NOT_ISSUE beside
+EXTERNAL in Java; (8) the state Test accepts any valid authority; (9) the order of the
+prerequisite checks follows Java, not the order of the specification; (10) the merged
+countries-and-EEZ file is not obtainable from Marine Regions.
 
 ### Step 16b — SPACE: coordinate Amendments
 

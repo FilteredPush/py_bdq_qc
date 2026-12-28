@@ -7,10 +7,11 @@ from bdq_qc.georef import (
     datum,
     presence,
     ranges,
+    space_consistency,
     verbatim_coordinates,
     verbatim_range,
 )
-from bdq_qc.providers import GETTY_TGN
+from bdq_qc.providers import GETTY_TGN, WORMS
 
 registry = Registry()
 for _function in (
@@ -23,6 +24,9 @@ for _function in (
     ranges.validation_decimallatitude_inrange,
     ranges.validation_decimallongitude_inrange,
     ranges.validation_coordinates_notzero,
+    space_consistency.validation_coordinatescountrycode_consistent,
+    space_consistency.validation_coordinatesstateprovince_consistent,
+    space_consistency.issue_coordinates_centerofcountry,
     ranges.validation_coordinateuncertainty_inrange,
     ranges.validation_mindepth_inrange,
     ranges.validation_maxdepth_inrange,
@@ -49,3 +53,6 @@ for _factory in (
 ):
     registry.register_factory(_factory, requires=(GETTY_TGN,))
 del _factory
+registry.register_factory(
+    space_consistency.coordinates_terrestrialmarine_consistent, requires=(WORMS,)
+)
