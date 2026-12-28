@@ -103,3 +103,12 @@ python -m build
 CI (`.github/workflows/ci.yml`) runs these on Python 3.10 to 3.13 and
 smoke-tests the built wheel. `tests/data` holds a small extract of the real
 bdqtest RDF and validation data.
+
+### AI-assisted development
+
+The design, framework code, and `IMPLEMENTATION_PLAN.md` of this project were
+developed with AI assistance, directed and reviewed by the maintainers. The
+models used so far, through GitHub Copilot, are Claude Sonnet 5.5
+(`claude-sonnet-5.5`), Kimi K3.1 Pro (`kimi-k3.1-pro`), and GPT-6 Luna
+(`gpt-6-luna`). Correctness is established by the tests and by the BDQ
+conformance data, not by the assistance used to write the code.
