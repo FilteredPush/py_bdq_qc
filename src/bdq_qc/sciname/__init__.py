@@ -2,7 +2,7 @@
 
 from bdq_qc.ffdq import Registry
 from bdq_qc.providers import CATALOGUE_OF_LIFE, GBIF_RANK_VOCABULARY
-from bdq_qc.sciname import higher_taxon, identifier, notempty, polynomial, rank
+from bdq_qc.sciname import higher_taxon, identifier, notempty, polynomial, rank, resolution
 
 registry = Registry()
 for _function in (
@@ -28,6 +28,16 @@ for _factory in (
     higher_taxon.validation_order_found,
     higher_taxon.validation_family_found,
     higher_taxon.validation_genus_found,
+):
+    registry.register_factory(_factory, requires=(CATALOGUE_OF_LIFE,))
+del _factory
+
+for _factory in (
+    resolution.scientificname_found,
+    resolution.taxon_unambiguous,
+    resolution.scientificnameid_from_taxon,
+    resolution.scientificname_from_scientificnameid,
+    resolution.classification_consistent,
 ):
     registry.register_factory(_factory, requires=(CATALOGUE_OF_LIFE,))
 del _factory
