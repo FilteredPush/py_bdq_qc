@@ -1,7 +1,19 @@
 # BDQ Test implementation plan
 
-Status: proposed, 2026-12-28. The framework is in place, but none of the 254
-standard Tests (110 SingleRecord and 144 MultiRecord) is implemented yet.
+Status: proposed, revised 2026-12-28 after review. The framework is in place,
+but none of the 254 standard Tests (110 SingleRecord and 144 MultiRecord) is
+implemented yet.
+
+Revision summary (2026-12-28): corrected the `bdqval:Empty` rule to the
+normative definition (U+0000-U+0020 only strings are Empty) and added the
+second conformance file of non-printing-character rows; adopted the BDQ
+implementers guide's division of responsibility (Tests never raise to the
+framework; the execution framework owns binding, ordering, parallelism and
+distinct-value aggregation); made the Python workbench a companion track
+with its own milestones; defaulted all gates to recorded service responses
+with Java as the live-service canary; moved geospatial decisions into Step 1;
+split Steps 1, 3, 13 and 16; added interim 0.x releases and a scale/parallel
+section; and removed ALA/APNI from scope.
 
 ## Executive overview
 
@@ -44,6 +56,18 @@ and responses as the standard. The SingleRecord starting inventory is:
 | OTHER | `rec_occur_qc` | 14 | 10 | 3 | 4 | 31 | 219 |
 | **Total** | | **72** | **29** | **4** | **5** | **110** | **1151** |
 
+The conformance data has two files with identical columns: the 1151-row
+`TG2_test_validation_data.csv` and the 199-row
+`TG2_test_validation_data_nonprintingchars.csv` (103 Tests), which exercises
+the `bdqval:Empty` definition with `0x00` and `0x0E0x0F` input values. Both
+are in scope for every gate. The second file contains raw NUL bytes, which the
+`csv` module of Python 3.10 rejects, so the runner and test loaders must read
+it in a NUL-safe way on the full supported Python matrix.
+
+ALA/APNI authority support is out of scope. No validation row uses it, and the
+Java code paths and tests that reach APNI through an ALA API are recorded in
+the Java-case manifest as `excluded: out of scope`.
+
 The inventories in this section describe the current pinned inputs, not a
 promise to freeze the standard forever. A later BDQ release requires an explicit baseline-update
 step, not silent regeneration over hand-written code.
@@ -67,7 +91,11 @@ exercise shared code. A graphical application, use-case editing, and a general
 Darwin Core data-quality workbench are outside this repository.
 
 **Workbench boundary:** a separate project, tentatively `py_bdq_workbench`,
-should consume `py-bdq-qc` through its public registry and execution APIs. It
+consumes `py-bdq-qc` through its public registry and execution APIs. It is a
+planned companion, planned in its own repository, that must be available
+alongside this library at the markers in Section 8, because it is the first execution framework (others
+are expected) and the place where parallel execution, distinct-value
+aggregation and real Darwin Core data are exercised. It
 should own Darwin Core archive/data-package ingestion, relational views,
 use-case policies, amendment phases, scheduling, and reports. This repository
 should not grow those features. The existing Java `bdq_workbench` is the
@@ -114,14 +142,20 @@ before domain implementations accumulate. The target contract has six parts:
   resource type, specification, information elements, Arguments, and defaults.
   Frameworks should not inspect decorators, private dictionaries, or generated
   source files.
-- **Execution:** a documented operation conceptually equivalent to
-  `run_test(label, record, parameters=..., context=...) -> DQResponse` for a
-  SingleRecord Test and a resource-type-aware equivalent accepting a typed
-  response collection for a MultiRecord Measure. It selects the registered
-  implementation, binds only the terms or aggregated responses declared in the
-  RDF, leaves its input unchanged, and returns the specified response.
-  Directly decorated functions remain useful for focused unit tests, but the
-  facade is the stable integration point for other libraries.
+- **Execution:** the Test API is the standard's own: Darwin Core string inputs
+  and Parameters in, one `Response` out, with the method signature **generated
+  from the RDF** (and later checkable against it) rather than hand-designed.
+  An execution framework binds data to the signature, chooses ordering,
+  parallelism and aggregation, and locates the Test by label, GUID or
+  version IRI. The library therefore exposes (a) lookup by all three
+  identifiers, (b) the declared Acted Upon, Consulted and Parameter terms for
+  binding, and (c) a thin convenience operation conceptually equivalent to
+  `run_test(label, record, parameters=...) -> DQResponse` for a SingleRecord
+  Test and a typed-response equivalent for a MultiRecord Measure. None of
+  these may add workflow behaviour (no phases, no ordering, no dataset
+  handling). The convenience operation leaves its input unchanged and binds
+  only the declared terms, which also guarantees that a Test cannot read
+  record fields outside its declared tuple.
 - **Response aggregation:** MultiRecord Measures accept an iterable of typed
   record-level `DQResponse` objects for the one upstream Validation identified
   by `bdqffdq:aggregatesResponsesFrom`. The API defines how that association
@@ -129,23 +163,46 @@ before domain implementations accumulate. The target contract has six parts:
   supplying mixed responses must use a typed envelope carrying source Test and
   record identity rather than relying on list position. QA Measures return
   `DQResponse[CompletenessValue]`; QC Measures return an integer numerical
-  response. The four SingleRecord response-counting Measures likewise consume
+  response (a single value only; guide §4 and §5.1.4). Per guide §4 a Measure
+  may also carry a `Response.qualifier` with the total number of records
+  evaluated and counts per status and result; the library should provide
+  this as an optional structured extension so pre- and post-amendment
+  comparisons (guide §6.6.1) need no second pass. The four SingleRecord
+  response-counting Measures likewise consume
   response objects identified by Test GUID, not their string serialization.
-- **Execution context:** an explicit, reusable object owning authority
-  clients, local vocabularies/geometries, HTTP policy, and caches. Tests must
-  not construct clients, read global configuration, or load large datasets on
-  every record. Context propagation must not rely on mutable module singletons
-  or ambient context variables; the exact mechanism is an API design task in
-  Step 1 and needs an external-consumer test.
+- **Execution context (provider binding):** the standard's Test signature
+  carries only Information Elements and Parameters, so authority clients,
+  local vocabularies/geometries, HTTP policy and caches cannot be extra
+  arguments. The leading design, to be confirmed in Step 1b with an
+  external-consumer test, is that provider-dependent Tests are implemented on
+  small objects constructed with an explicit context, and the registry hands
+  frameworks callables **bound** to a context whose signatures are exactly the
+  RDF-generated ones. A default context uses the standard authorities and
+  local data; a framework or test substitutes recorded or local providers by
+  building another bound registry. No mutable module singleton, ambient
+  context variable or per-call client construction.
+- **Responsibilities, following sections 6.5.1 and 6.6 of the implementers
+  guide.** The library owns the decision rules, the structured `Response`,
+  the `bdqval:Empty` evaluation at the point of Test evaluation, and caching
+  of remote answers (section 6.3). The execution framework owns data loading,
+  binding, phases and ordering, parallelism, distinct-tuple aggregation and
+  disaggregation, selection by Use Case, and reporting. The library must make
+  each of those framework choices safe (Section 1.3) but must not implement
+  them.
 - **Introspection and export:** typed signatures and RDF metadata export remain
   available to frameworks, but neither Jinja generation nor rdflib processing
   is required just to execute an already installed Test.
 
-Expected data problems produce BDQ prerequisite or result states, not Python
-exceptions. Service outages produce the specified external-prerequisite
-state. Exceptions remain appropriate for programmer errors, invalid library
-configuration, and defects; batch runners may isolate those exceptions, but
-must not turn them into plausible scientific results.
+Per sections 6.5.1 and 6.6 of the implementers guide, a Test never raises to
+its caller for data or service conditions. It catches exceptions and returns
+a structured `Response`: `EXTERNAL_PREREQUISITES_NOT_MET` with a comment when
+an external resource is unavailable, `INTERNAL_PREREQUISITES_NOT_MET` when
+the inputs do not meet the specification's prerequisites. Unexpected
+internal failures (defects) are also converted to a non-result status with a
+diagnostic comment and logged, never to a plausible scientific result. Only
+invalid library configuration and registration errors, detected before a Test
+runs, raise exceptions. Batch runners still isolate any exception that
+escapes, and treat it as a defect to be reported.
 
 ### 1.2 Compatibility, dependencies, and operational behavior
 
@@ -171,11 +228,48 @@ licenses and versions just like code dependencies.
 Given the same record or response collection, parameters, BDQ baseline, and
 provider responses, a Test is deterministic. Aggregation results do not depend
 on response iteration order. Locale, host timezone, wall-clock time, global
-caches, and thread scheduling must not change its answer. Provider clients and caches may
-be shared across calls only through the execution context and must document
-their thread-safety. Concurrency and amendment ordering belong to the calling
-application; individual Tests must be safe to embed in either synchronous or
-concurrent runners.
+caches, and thread scheduling must not change its answer. Concurrency and
+amendment ordering belong to the calling application, so Tests must be safe
+under the parallel execution models described in section 6.2 of the guide;
+Section 1.3 states the requirements.
+
+### 1.3 Scale, parallel execution, and caching
+
+Scale expectations: tests and CI run on the order of 1,000 records;
+production use is millions of records with heavy value repetition (higher
+geography, scientific names). Frameworks may run Tests in threads or
+processes, on single records, on streams per Information Element, or on
+distinct input tuples with results exploded back to records.
+
+Requirements on the library:
+
+- **Purity in the tuple.** A Test's response depends only on its declared
+  Acted Upon and Consulted values, its Parameters, the BDQ baseline, and
+  provider state. This is what makes distinct-tuple aggregation by a framework
+  correct, so the declared elements exported in metadata must be exact, and a
+  property test must show that varying undeclared record fields never changes
+  a response.
+- **Thread safety.** Registered Tests and bound registries are stateless and
+  re-entrant. Providers document and test their thread safety. Caches are
+  owned by a provider or context, thread-safe, bounded (LRU), and coalesce
+  concurrent identical lookups (single flight) so a parallel run does not
+  multiply requests for the same value.
+- **Process safety.** Contexts can be constructed independently in each
+  worker process under both `fork` and `spawn`; nothing requires pickling live
+  clients. Large local datasets and spatial indexes are loaded lazily once per
+  process, never per call, and may be memory-mapped.
+- **Cache semantics.** Successful authority answers are cached per section 6.3
+  of the guide. Failures are not cached as scientific negatives; a service
+  failure is cached only briefly (backoff) and still returns
+  `EXTERNAL_PREREQUISITES_NOT_MET`. Cache keys include the source authority
+  and its version or dataset key (for example the ChecklistBank key).
+- **Optional batching.** Providers may offer a bulk lookup for a set of
+  distinct values so that a framework can warm a cache. This is an optional
+  provider capability, never a change to the Test signature.
+- **Performance evidence.** Step 1c adds a benchmark with 1,000,000 synthetic
+  records at realistic repetition, run threaded and multi-process against a
+  recorded provider. The step records throughput and memory as a baseline, and
+  later steps must not regress it without an explanation.
 
 Documentation needs a minimal third-party example, a service-configuration
 guide, an authority/data-version matrix, and a clear statement of which Tests
@@ -185,15 +279,75 @@ process, and consumers must be able to choose offline/local providers.
 
 ## 2. Authorities and interpretation rules
 
-Use the following order of authority when implementing a Test:
+Use the following order of authority when implementing a Test. The BDQ
+implementers guide ("the guide", cited below as `guide §N`) is
+`https://bdq.tdwg.org/draft/docs/guide/implementers/index.html` (source:
+`tg2/_review/docs/guide/implementers/index.md` in tdwg/bdq; the section
+anchors are indexed in Section 2.0). Step 0 pins its commit with the other
+baselines. Its normative sections bind
+every Test; its non-normative sections (6.5, 6.6) frame the division of
+responsibility between this library and execution frameworks.
 
 1. Its current bdqffdq RDF term, expected response, information elements,
    Arguments, defaults, and resource type in `bdqtest.ttl`.
-2. The expected status and result in `TG2_test_validation_data.csv`.
-3. Java implementation behavior and Java unit tests, as a compatibility and
+2. The guide's normative rules that apply across Tests: the concept of Empty
+   (guide §2.2), "interpreted as" (§2.3.3), whitespace handling (§2.3.4),
+   exact controlled-vocabulary matching (§2.4), Response structure and Measure
+   results (§3.4, 5.1, 5.1.4), Parameters (§3.6, 6.1), and conformance (§8.5).
+3. The expected status and result in the two conformance files described in
+   guide §8.1-8.5, which the guide requires every compliant implementation
+   to reproduce, except where a non-default `bdqval:sourceAuthority` is used
+   (§8.5).
+4. Java implementation behavior and Java unit tests, as a compatibility and
    edge-case reference.
-4. General Python library behavior or convenience, which must never override
-   the first three.
+5. General Python library behavior or convenience, which must never override
+   the first four.
+
+### 2.0 Guide reference index
+
+Citations of the form `guide §N` resolve against the deployed draft guide at
+`https://bdq.tdwg.org/draft/docs/guide/implementers/index.html`, by appending
+the anchor below. Step 0 verifies these anchors against the pinned guide
+commit, since the draft may be renumbered.
+
+| § | Topic | Anchor |
+|---|---|---|
+| 2.1 | Independence | `#21-independence-normative` |
+| 2.2.1 | The concept of Empty | `#221-the-concept-of-empty-normative` |
+| 2.2.2 | Example Empty function | `#222-example-implementation-of-a-function-to-assess-empty-non-normative` |
+| 2.3.2.4 | Default value strings in Parameters | `#2324-default-value-strings-in-parameters-normative` |
+| 2.3.3 | "interpreted as" | `#233-the-concept-of-interpreted-as-normative` |
+| 2.3.4 | Leading and trailing whitespace | `#234-handling-leading-and-trailing-whitespace-normative` |
+| 2.4 | Matching to controlled vocabularies | `#24-matching-to-controlled-vocabularies-normative` |
+| 3.2 | Minimum Test suite composition | `#32-minimum-test-suite-composition-normative` |
+| 3.4 | Required outputs for every Test execution | `#34-required-outputs-for-every-test-execution-normative` |
+| 3.4.1 | Amendment Response/result ordering | `#341-amendment-responseresult-ordering-normative` |
+| 3.6 | Parameterized Tests, defaults, unsupported values | `#36-parameterized-tests-default-behavior-and-unsupported-values-normative` |
+| 3.7 | Bulk, non-framework execution | `#37-bulk-non-framework-execution-normative` |
+| 4 | Extension points | `#4-extension-points-normative` |
+| 5.1.1 | Amendment Test responses | `#511-amendment-test-responses-normative` |
+| 5.1.4 | Results from Measures | `#514-results-from-measures-normative` |
+| 5.2 | Framework elements not in Test descriptions | `#52-framework-elements-not-included-in-bdq-test-descriptions-normative` |
+| 6.1.2 | Non-default Parameters in `Response.comment` | `#612-identifying-non-default-parameter-values-in-responsecomment-normative` |
+| 6.1.3 | Expectations for Tests with Parameters | `#613-expectations-for-tests-with-parameters-normative` |
+| 6.1.4 | Departures from specifications | `#614-test-departures-from-specifications-normative` |
+| 6.2 | Execution-process agnostic | `#62-execution-process-agnostic-non-normative` |
+| 6.3 | Considerations for Test execution (caching) | `#63-considerations-for-test-execution-normative` |
+| 6.4.1 | Phases | `#641-phases-pre-amendment-amendment-post-amendment-normative` |
+| 6.4.2 | Test dependencies (Amendment order) | `#642-test-dependencies-normative` |
+| 6.4.3 | Implementing a complete Test | `#643-implementing-a-complete-test-normative` |
+| 6.4.4 | Presenting Darwin Core data to a method | `#644-presenting-darwin-core-data-to-a-method-that-implements-a-test-non-normative` |
+| 6.5.1 | Responsibilities of a Test | `#651-responsibilities-of-a-test-non-normative` |
+| 6.5.2, 6.5.3 | Validation and Amendment checklists | `#652-checklist-for-a-validation-test-non-normative`, `#653-checklist-for-implementing-an-amendment-test-non-normative` |
+| 6.6 | Responsibilities of a Test execution framework | `#66-responsibilities-of-a-test-execution-framework-non-normative` |
+| 6.6.1 | Linking raw input, Tests and outputs in a workflow | `#661-linking-raw-input-terms-tests-and-outputs-in-a-workflow-non-normative` |
+| 7.1 | Data quality reports | `#71-data-quality-reports-normative` |
+| 7.2 | Annotations | `#72-annotations-normative` |
+| 8.1.1 | `dataID` | `#811-dataid-as-a-conformance-testing-data-record-identifier-normative` |
+| 8.2 | Structure of the conformance data | `#82-structure-of-the-test-conformance-testing-data-non-normative` |
+| 8.4 | Where to get the conformance data | `#84-where-to-get-the-test-conformance-testing-data-non-normative` |
+| 8.5 | Implementation and the conformance data | `#85-implementation-and-the-conformance-testing-data-normative` |
+| 8.6.1 | Tools for validating implementations | `#861-tools-for-validating-test-implementations-with-the-conformance-testing-data-non-normative` |
 
 Do not copy a Java bug merely to make outputs agree. If RDF, validation data,
 and Java disagree, stop that Test at a documented discrepancy, identify the
@@ -204,29 +358,58 @@ implementation.
 Additional invariants:
 
 - Every Darwin Core input is a string, an empty string, or Python `None`
-  (Python's null value). Parsing belongs inside Tests and helpers. Do not
-  replace this public interface with typed Darwin Core inputs. Aggregated Test
-  responses are a separate input kind and remain typed response objects, never
-  string-encoded Darwin Core values.
+  (Python's null value), and an Information Element that is absent from the
+  supplied record is treated as `None`. Parsing belongs inside Tests and
+  helpers. Do not replace this public interface with typed Darwin Core inputs.
+  Aggregated Test responses are a separate input kind and remain typed
+  response objects, never string-encoded Darwin Core values.
 - Exactly one shared predicate, with complementary `bdqval:Empty` and
   `bdqval:NotEmpty` operations, defines empty-value semantics across all
-  domains. Under the BDQ contract, `None` and `""` are Empty and any other
-  supplied string is NotEmpty. In particular, string literals such as
-  `"none"`, `"null"`, `"None"`, and `"NULL"` are ordinary NotEmpty values;
-  never convert them to Python `None`. Do not use Python truthiness or a
-  domain-specific null-like-string list in place of this predicate.
-- Preserve leading/trailing whitespace, case, non-printing characters, empty
-  strings, and malformed values until the specification says to normalize
-  them.
+  domains, per section 2.2 of the implementers guide (normative). A value is
+  Empty if it is `None` or a string containing no character other than those
+  in U+0000 to U+0020; it is NotEmpty otherwise. So `None`, `""`, `" "`,
+  tabs, newlines, `"\x00"` and `"\x0e\x0f"` are Empty, and `"0"`,
+  `"none"`, `"null"`, `"None"`, `"NULL"`, `"\\N"`, `"unknown"` and
+  `"a\x00"` are NotEmpty. String serializations of null are never converted
+  to `None`; only the calling framework may do that before the Test runs.
+  Characters outside the range, such as U+007F or U+00A0, are not Empty
+  under the normative text even though the guide's glossary describes
+  "non-printing" as including 127; Step 0 records this as a point to confirm
+  against the nonprinting conformance rows. Do not use Python truthiness,
+  `str.strip()` (which strips more than the range) or a domain-specific
+  null-like list in place of this predicate. Empty is evaluated at the point
+  of Test evaluation, not assumed from the framework.
+- Beyond the Empty check, preserve leading/trailing whitespace, case,
+  non-printing characters, and malformed values until the specification says
+  to normalize them. A `*_STANDARD` Test matches exactly and returns
+  `NOT_COMPLIANT` for leading or trailing whitespace or non-printing
+  characters (guide section on controlled vocabularies).
 - `AMENDED` and `FILLED_IN` values are mappings of complete prefixed terms to
-  string values. JSON object key order is not significant.
+  string values; an Amendment result is a proposal, never an applied change
+  (guide §5.1.1). JSON object key order is not significant (guide §3.4.1).
 - Compare status and result, not free-text comments. Retain useful comments
   for diagnostics, but do not make Java comment wording a compatibility
-  requirement.
+  requirement. The one required comment content is that a Test run with a
+  non-default Parameter value names the Parameter and value (guide §6.1.2).
+- Parameters (guide §3.6, 6.1.3, 6.1.4): every Test supports its default
+  Parameter values and reproduces the conformance rows for them. Non-default
+  values change behavior only as the specification's `hasExpectedResponse`
+  allows. An unsupported Parameter value is a configuration/argument error
+  reported by the Test, but never `EXTERNAL_PREREQUISITES_NOT_MET` unless the
+  specification says so. An implementation that supports only a non-default
+  value (for example a license Test without the default Creative Commons
+  authority) must use different identifiers than the BDQ Test.
 - A service failure is not the same as a negative scientific result. Return
-  `EXTERNAL_PREREQUISITES_NOT_MET` where the specification requires it.
-- Generated stubs are scratch scaffolding. Implementations and their metadata
-  live in reviewed, hand-written modules and are registered explicitly.
+  `EXTERNAL_PREREQUISITES_NOT_MET` where the specification requires it
+  (guide §6.6.1).
+- Method signatures, Argument/Parameter names and defaults, and Annotated
+  metadata are **generated from the RDF** and then checked against it by a
+  reconciliation test, so they cannot drift. Hand-written code supplies the
+  bodies and helpers. The generator never overwrites a reviewed module; a
+  changed RDF yields a reviewable diff (Section 7).
+- Measure results are a single value (guide §5.1.4): `COMPLETE`/`NOT_COMPLETE`,
+  or one number. Numbers must be serialized without precision loss or
+  non-finite values (guide §5.1.4).
 
 ### 2.1 Layering: reusable algorithms and the BDQ API
 
@@ -275,17 +458,26 @@ set of Java unit cases into deterministic pytest tests. A Java `@Test` often
 contains many independent assertions; split those assertions into explicit
 Python cases rather than counting one ported method as one case.
 
-Create two traceability artifacts in Step 0:
+Create two traceability artifacts in Step 0, **generated by scripts** that
+are kept in the repository and re-runnable, so the ledgers are extracted and
+reviewed rather than hand-typed:
 
-- `tests/manifests/test_coverage.csv`: one row per BDQ Test, with label, BDQ
+- `tests/manifests/test_coverage.csv`: one row per BDQ Test, generated from
+  the pinned RDF and validation CSVs, with label, BDQ
   issue, GUID, version IRI, resource type, upstream Test for a MultiRecord
   Measure, domain, plan step, Python module/function, Java implementation class
-  or behavioral reference, validation-row count, and implementation status.
+  or behavioral reference, validation-row counts (both CSVs), and
+  implementation status. This file is the source of truth for the per-step
+  counts in Section 6; a check fails if the plan's step tables disagree.
 - `tests/manifests/java_case_manifest.csv`: one row per Java test case or
-  assertion group, with Java file/method, case identifier, related BDQ label or
-  helper, Python test node/case ID, and status `ported`, `adapted`, or
+  assertion group. A script parses the Java test sources and enumerates
+  `@Test` methods (including parameterized and helper-called assertions), and
+  it follows calls from annotated BDQ methods into the underlying generic
+  layer to propose the related label or helper. People then review and
+  complete: Python test node/case ID and status `ported`, `adapted`, or
   `excluded`. Every adaptation or exclusion needs a reason. Live-service cases
-  should normally be **adapted** to recorded responses, not excluded.
+  should normally be **adapted** to recorded responses, not excluded; ALA/APNI
+  cases are `excluded: out of scope`.
 
 Use pytest case IDs such as
 `DwCOtherDateDQTestDefinitions.testValidationDateidentifiedStandard.case-03`.
@@ -302,7 +494,8 @@ Relevant Java test inventories are starting points, not coverage targets:
   `DateReferenceSetCol1.txt`, `date_example_data.csv`, and `example_dates.csv`.
 - NAME: `TestDwCSciNameDQ` (22 methods), `DwCSciNameDQ_IT` (18),
   `DwCSciNameDQ_COL_IT` (16), the `edu.harvard.mcz.nametools` comparator tests,
-  and service tests under `sci_name_qc/src/test/java/`. Convert integration
+  and service tests under `sci_name_qc/src/test/java/`, excluding anything
+  that reaches ALA/APNI. Convert integration
   examples to offline fixtures; `TestServiceResilience` provides a useful
   local-server model.
 - SPACE: `DwCGeoRefDQDefinitionsTest` (28), `DwCGeoRefDQDefinitionsIT` (13),
@@ -321,13 +514,17 @@ Relevant Java test inventories are starting points, not coverage targets:
   either Java component.
 
 Default tests must not depend on live services. Use small recorded JSON,
-XML, RDF, HTTP, vocabulary, and geometry fixtures. Put opt-in live tests behind
-a marker such as `live` and never use their availability to hide a missing
-offline case.
+XML, RDF, HTTP, vocabulary, and geometry fixtures with their provenance. Put
+opt-in live tests behind a marker such as `live`, run them on a schedule or on
+request rather than in the default gate, and never use their availability to
+hide a missing offline case.
 
 ### 3.2 Python validation-data gate
 
-Run the same pinned `TG2_test_validation_data.csv` through `bdq-run`. Each step
+Run the same pinned `TG2_test_validation_data.csv` and
+`TG2_test_validation_data_nonprintingchars.csv` through `bdq-run` (the runner
+accepts both, reads them NUL-safely on every supported Python version, and
+reports them separately). Each step
 has a scoped row target and a cumulative target below. For all previously
 implemented Tests, the expected outcome is `pass`; `fail`, `error`,
 `unimplemented`, and `unsupported` are regressions. Rows for later steps may
@@ -345,13 +542,28 @@ Also run the complete CSV after every step to detect cross-domain and shared
 helper regressions. Compare results by `dataID` and `Label` (with `LineNumber`
 as a diagnostic), not by output order.
 
-### 3.3 Java bdqtestrunner differential gate
+### 3.3 Java bdqtestrunner differential gate and the live-service canary
 
 `bdqtestrunner` supplies the reference execution of the Java implementations
 against the validation data. Use the same CSV bytes, authority parameters, and
 BDQ baseline for Java and Python. Its default classes are
 `DwCMetadataDQDefaults`, `DwCGeoRefDQDefaults`, `DwCEventDQDefaults`,
 `DwCOtherDateDQDefaults`, and `DwCSciNameDQDefaults`.
+
+Provider modes, in this priority:
+
+- **Recorded (default).** All routine Python gates run against recorded
+  authority responses checked in with their provenance. This is what CI and
+  the step gates use, because it is fast, offline and deterministic.
+- **Live (opt-in).** The same suite can be pointed at live services. A live
+  run detects that an authority has changed, but it is slower and can also
+  fail from service outages, so a live failure is a triage signal and never
+  by itself a code defect or a gate failure.
+- **Java as the canary.** The Java implementation run live against the
+  validation data is the early warning that source-authority data have
+  changed. When the Java run diverges from the recorded baseline, the
+  recorded fixtures are re-recorded and re-reviewed as a baseline change
+  (Section 7), not patched around in Python.
 
 A full reference run has this form:
 
@@ -384,7 +596,7 @@ Java runner just to support Python.
 Validation rows are synthetic and do not exercise complete records, repeated
 values, relational inputs, amendment ordering, or reporting. The downstream
 `py_bdq_workbench` project should therefore compare itself with Java
-`bdq_workbench` using real records. See Section 8. That acceptance work must
+`bdq_workbench` using real records (its own plan is in its repository; markers are in Section 8). That acceptance work must
 use the public API of this project; it must not require importing private Test
 modules or duplicating Test logic. It is an application integration check, not
 a required Java differential harness for the MultiRecord unit algorithms.
@@ -427,9 +639,13 @@ large downloaded data out of source control.
 
 Use dependency-injected service interfaces for taxonomic authorities,
 vocabularies, Getty TGN, annotations, and any remote gazetteer. Unit and
-validation CI uses recorded or local providers. Production providers can use
+validation CI uses recorded or local providers by default; a live provider is
+selectable with the same interface (Section 3.3). Production providers can use
 HTTP, but must have explicit timeouts, bounded retries, caching rules, and
-service-unavailable responses. Record request/response pairs rather than
+service-unavailable responses. Provide a small recording tool that captures
+request/response pairs from a live run into versioned fixtures, and a replay
+provider that fails loudly on an unrecorded request rather than falling back to
+the network. Record request/response pairs rather than
 unbounded live API snapshots. In particular, distinguish a moving authority
 such as `CatalogOfLife:Latest` from a pinned ChecklistBank dataset; a changed
 answer may require a new fixture baseline rather than a code fix.
@@ -458,7 +674,13 @@ A step is complete only when all of the following are true:
       empty checks use the single shared predicate, including NotEmpty tests
       for null-like string literals.
 - [ ] For scoped SingleRecord Tests, scoped and cumulative validation-data
-      targets pass in Python.
+      targets pass in Python, for both the main and the non-printing
+      conformance files.
+- [ ] No Test raises for a data or service condition: fault-injection tests
+      (provider timeout, malformed answer, internal error) return a structured
+      non-result `Response`. Threaded and process-parallel runs over the scoped
+      Tests give the same responses as a sequential run, and varying
+      undeclared record fields does not change a response.
 - [ ] For scoped SingleRecord Tests, the Java reference run passes and
       normalized Java/Python results agree. Any external-data difference is
       resolved or documented as a baseline change.
@@ -479,90 +701,184 @@ A step is complete only when all of the following are true:
 
 ## 6. Stepwise implementation
 
-Steps 2-17 partition all 110 SingleRecord Tests and all 1151 validation rows.
-Step 18 adds the 144 MultiRecord Measures without inventing validation CSV rows.
-These counts are acceptance checks for the manifest as well as progress
-indicators; the full inventory after Step 18 is 254 Tests.
+Steps 2-17 (with the sub-steps 3a/3b, 13a/13b and 16a/16b) partition all 110
+SingleRecord Tests, all 1151 main validation rows, and all 199 non-printing
+rows. Step 18 adds the 144 MultiRecord Measures without inventing validation
+CSV rows. These counts are acceptance checks for the manifest as well as
+progress indicators; the full inventory after Step 18 is 254 Tests.
+
+Ordering notes:
+
+- After Step 1 the four domains are independent and can proceed in parallel
+  (OTHER, TIME, NAME, SPACE), subject to the shared-helper regression gates.
+  The step order below is a sequential default, not a dependency chain.
+- Step 18 depends only on Step 1, not on any domain Test, because Measures
+  consume `Response` objects. Do it immediately after Step 1 (Step 1d below
+  prepares its metadata) so the companion workbench has complete QA/QC
+  aggregation as soon as any Validation exists. Its number is kept to avoid
+  renumbering.
+- Row targets are written "main + non-printing". A step's non-printing rows
+  are those in the second file for that step's Tests.
+
+Interim releases (0.x) are expected and desirable, with unimplemented Tests
+clearly discoverable (Step 1a), so consumers can adopt early:
+
+| Release | After | Content |
+|---|---|---|
+| 0.1 | Steps 1 and 18 | API alpha, Empty predicate, MultiRecord Measures (144), no SingleRecord Tests |
+| 0.2 | Steps 2-4 | OTHER minus `ISSUE_ANNOTATION_NOTEMPTY` |
+| 0.3 | Steps 5-9 | TIME |
+| 0.4 | Steps 10-12 | NAME |
+| 0.5 | Steps 13a-16b, 17 | SPACE and remaining OTHER: all 110 SingleRecord Tests |
+| 1.0 | Step 19 | Stable API, full conformance evidence |
+
+Releases before 1.0 may change the API with release notes; the compatibility
+promise of Section 1.2 starts at 1.0. A release needs only the gates of the
+steps it contains, plus the packaging checks.
 
 ### Step 0 — Pin baselines and build the coverage ledger
 
 **Work**
 
-- Pin the RDF, validation CSV, Java runner, Java libraries, and service/data
-  versions described in Section 4. Verify that the RDF contains exactly 110
+- Pin the RDF, both validation CSVs, Java runner, Java libraries, and
+  service/data versions described in Section 4. Verify that the RDF contains
+  exactly 110
   SingleRecord Tests and 144 MultiRecord Measures. Generate the 110 SingleRecord
   stubs and inventory the 144 MultiRecord metadata registrations directly from
   RDF; correct generation of their response-typed signatures is Step 1 work.
-- Create both manifests and a consistency test asserting 254 unique labels
-  (110 SingleRecord and 144 MultiRecord), 1151 SingleRecord validation rows,
+- Create both manifests with scripts (Section 3.1) and a consistency test
+  asserting 254 unique labels
+  (110 SingleRecord and 144 MultiRecord), 1151 main and 199 non-printing
+  validation rows,
   one domain and one plan step per Test, no duplicate GUIDs, no unassigned Test,
   and exactly one upstream Validation for each MultiRecord Measure.
-- Inventory Java `@Test` methods and their assertion groups in both annotated
-  BDQ classes and underlying generic evaluation/helper classes. Trace calls
-  between those layers and record relevant helper tests even when they also
+- Script the inventory of Java `@Test` methods and assertion groups in both
+  annotated BDQ classes and underlying generic evaluation/helper classes, with
+  call tracing between the layers; review the proposal rather than hand-typing
+  it. Record relevant helper tests even when they also
   support supplementary Java-only Tests. Do not inventory only the annotated
   class named by `bdqtestrunner`.
-- Run Java `bdqtestrunner` over all 1151 rows and preserve its output. Resolve
-  runner/environment failures before writing Python Tests.
+- Run Java `bdqtestrunner` live over all 1151 + 199 rows and preserve its
+  output. Maintain a **known-discrepancy ledger** for rows where Java
+  disagrees with the CSV or is blocked by a service or environment problem;
+  each entry has a cause and a decision, and nothing is fixed by editing the
+  CSV. Resolve environment failures before writing Python Tests.
+- Confirm from the non-printing file whether U+007F and other characters
+  outside U+0000-U+0020 are expected to be Empty or NotEmpty (Section 2).
 - Add a normalized comparison utility for Java output, Python JSONL, and the
   CSV expectations.
 
 **Gate:** all 254 Tests assigned, including all 144 upstream aggregation links;
-1151 SingleRecord Java reference rows accounted for; zero unexplained Java
-failures; no Python Tests implemented yet.
+all 1151 + 199 SingleRecord Java reference rows accounted for, with every Java
+failure or disagreement either resolved or in the discrepancy ledger; no
+Python Tests implemented yet.
 
-### Step 1 — Establish the supported library API and shared test infrastructure
+### Step 1a — Public API, Empty predicate, and runner
 
 **Work**
 
-- Implement and document the discovery, metadata, execution, and execution
-  context contract in Section 1.1. Publish a minimal example that imports only
-  supported API names, invokes a Test with string data, injects a fake
-  provider, and examines a typed response. Run that example against the
-  installed wheel in a clean environment.
-- Add label filtering, output files, scoped/cumulative summaries, and stable
-  machine-readable diagnostics to `bdq-run`, retaining per-row failure
-  isolation. Keep this CLI explicitly validation-oriented; it is not a
-  general Darwin Core workbench.
-- Add `CompletenessValue`, typed response-collection inputs, strict numeric
-  helpers, and canonical response comparison used by tests. Implement the one
-  shared `bdqval:Empty`/`bdqval:NotEmpty` predicate from Section 2 and use it in
-  every domain; add no alternative null-like-string predicates. Add
-  response-list parsing only as an adapter between validation-data text and the
-  four SingleRecord counting Measures; it is not the public runtime model.
+- Implement and document the discovery and metadata contract in Section 1.1:
+  lookup by label, GUID and version IRI, declared Acted Upon / Consulted /
+  Parameter terms, and a listing of the standard's Tests that have no
+  implementation yet (from a packaged, generated inventory of the 254 labels
+  and GUIDs, so this needs no rdflib at runtime).
+- Implement the one shared `bdqval:Empty`/`bdqval:NotEmpty` predicate
+  (Section 2) in a shared module and use it in every domain. Add no
+  alternative null-like-string predicates.
+- Add to `bdq-run` repeatable label selection, output files, scoped and
+  cumulative summaries, stable machine-readable diagnostics, both conformance
+  files, and NUL-safe CSV reading on Python 3.10-3.13, retaining per-row
+  failure isolation. Keep this CLI validation-oriented; it is not a general
+  Darwin Core workbench.
+- Add strict numeric helpers and canonical response comparison used by tests.
+  Add response-list parsing only as an adapter between validation-data text and
+  the four SingleRecord counting Measures; it is not the public runtime model.
   Shared FFDQ code must remain independent of any one domain implementation.
-- Extend metadata, stub generation, and RDF round-trip export to preserve
-  `bdqffdq:aggregatesResponsesFrom` and MultiRecord response-typed signatures.
-  Generate a pinned, reviewable registration table for the 144 mechanical
-  Measures from RDF, with recognized rule identifiers and upstream GUIDs. Do
-  not make RDF parsing a runtime dependency of the installed implementations.
-- Add HTTP fixture support and authority-provider interfaces without selecting
-  a global mutable service singleton. Specify configuration errors, service
-  failures, cache ownership, and thread-safety in the API documentation.
-- Decide and document dependencies for HTTP, date parsing, and spatial work.
-  Keep optional heavyweight spatial dependencies isolated until Step 13, and
-  test that importing and using non-spatial Tests does not require them.
-- Expose package and BDQ baseline versions and write the initial public API,
-  compatibility, and deprecation policy. Review this API before Step 2,
-  because changing it after 254 implementations and downstream consumers
-  exist would be substantially more expensive.
+- Enforce the no-raise contract of Section 1.1 in the framework: a
+  registration wrapper converts an escaping exception into a structured
+  non-result `Response` with a diagnostic comment, and logs it.
 
 **Java-derived tests:** response-list parser tests from `bdqtestrunner`,
 `NumberUtilsTest` cases that are domain-independent, empty/sentinel handling,
-malformed CSV/response cases, and service timeout/retry/cache cases modeled on
-Java local-server tests. Include a single predicate matrix asserting that
-`None` and `""` are Empty and that `"none"`, `"null"`, `"None"`, `"NULL"`,
-whitespace, `"0"`, and non-printing strings are NotEmpty unless the standard
-specification explicitly distinguishes those values in a later Test operation.
+and malformed CSV/response cases. The predicate matrix asserts, per Section 2,
+that `None`, `""`, `" "`, tab/newline, `"\x00"` and `"\x0e\x0f"` are Empty and
+that `"none"`, `"null"`, `"None"`, `"NULL"`, `"\\N"`, `"0"`, `"a\x00"` and
+other strings with a character outside U+0000-U+0020 are NotEmpty. The
+non-printing conformance file is also used as a fixture.
 
-**Gate:** the external-consumer SingleRecord and response-collection examples
-work without Java or private imports; existing 21 framework tests plus new
-infrastructure/API contract tests pass; 0/254 Tests and 0/1151 SingleRecord
-validation rows claimed complete.
+**Gate:** examples run from the installed wheel in a clean environment using
+only supported imports; the existing 21 framework tests plus new API,
+no-raise and predicate tests pass on Python 3.10-3.13; 0/254 Tests and 0/1350
+SingleRecord rows claimed complete.
+
+### Step 1b — Execution context, providers, and a framework consumer
+
+**Work**
+
+- Design and implement the provider binding of Section 1.1: context object,
+  bound registry whose callables keep the RDF-generated signatures, default and
+  substitute providers, and an authority-provider interface. Specify
+  configuration errors, service failures, cache ownership, and thread safety
+  in the API documentation.
+- Add the recorded-response provider, the recording tool, and the replay
+  provider that fails on an unrecorded request (Section 4), plus HTTP fixture
+  support, timeouts, bounded retries, and the thread-safe LRU cache with single
+  flight (Section 1.3).
+- Prove the design with one external consumer: the first cut of the companion
+  `py_bdq_workbench` (Section 8, marker WB-A), or a minimal in-repo example if it is not
+  yet available, executing a stub Test through a bound registry sequentially,
+  in threads, and in worker processes under `fork` and `spawn`, with and
+  without distinct-tuple aggregation. Fix the API before any domain Test relies
+  on it.
+
+**Java-derived tests:** service timeout, retry and cache cases modeled on the
+Java local-server tests (`TestServiceResilience`, `RemoteServiceClientTest`).
+
+**Gate:** consumer examples work without Java or private imports; cache and
+single-flight tests pass under concurrency; parallel responses equal
+sequential responses; fault injection yields structured responses.
+
+### Step 1c — Dependency decisions, geospatial spike, and baseline benchmark
+
+**Work**
+
+- Decide and document dependencies for HTTP, date parsing, and spatial work.
+  Test that importing and using non-spatial Tests does not require optional
+  dependencies.
+- **Geospatial decision (moved here from Steps 13 and 16).** Inventory what
+  `geo_ref_qc` actually uses: GeoTools shapefile/referencing, proj4j/EPSG
+  data, and the remote gazetteer and Getty services. Prototype the Python
+  equivalent (for example Shapely and pyproj, or a lighter option) on one
+  boundary and one CRS case. For every dataset the Java code or the
+  validation data need (country/state boundaries, land and marine areas,
+  centroids), decide source, version, size, licence and redistribution
+  (package, download script with hash, or user-supplied), and define the `geo`
+  extra. Record the decision and any dataset that cannot be redistributed,
+  since this fixes wheel size and the shape of the spatial providers.
+- Add the 1,000,000-record benchmark of Section 1.3 against a recorded stub
+  provider and record the baseline.
+- Expose package and BDQ baseline versions and write the initial public API,
+  compatibility and deprecation policy for 1.0 (experimental until then).
+  Review the API as a whole before Step 2.
+
+**Gate:** dependency and data decisions recorded and reviewed; spatial
+prototype passes its two cases; benchmark baseline recorded; API review done.
+
+### Step 1d — MultiRecord metadata and typed responses
+
+**Work:** add `CompletenessValue` and typed response-collection inputs, extend
+metadata, stub generation and RDF round-trip export to preserve
+`bdqffdq:aggregatesResponsesFrom` and MultiRecord response-typed signatures,
+and generate the pinned, reviewable registration table for the 144 mechanical
+Measures from RDF, with recognized rule identifiers and upstream GUIDs. Do not
+make RDF parsing a runtime dependency of the installed implementations. The
+generic engine and its full gate are Step 18.
+
+**Gate:** registration table reviewed; round-trip export tests pass.
 
 ### Step 2 — OTHER: empty-value validations and simple Issues
 
-**Tests (7; 51 rows; cumulative 7 Tests, 51 rows)**
+**Tests (7; 51 + 14 non-printing rows; cumulative 7 Tests, 51 + 14 rows)**
 
 - `ISSUE_DATAGENERALIZATIONS_NOTEMPTY`
 - `ISSUE_ESTABLISHMENTMEANS_NOTEMPTY`
@@ -575,14 +891,16 @@ validation rows claimed complete.
 **Implementation and Java-derived tests:** use the shared predicate from Step 1,
 not Python truthiness or a metadata-local empty implementation. Port the
 corresponding cases from `DwCMetadataDQTest`, including `None`, empty,
-whitespace, non-printing, ordinary, and punctuation/numeric-looking strings.
+whitespace-only, control-character-only (including `"\x00"` and
+`"\x0e\x0f"`, all Empty) and ordinary strings, and punctuation/numeric-looking
+strings.
 Add the literal strings `"none"`, `"null"`, `"None"`, and `"NULL"` as NotEmpty
 cases. Verify that Issues return `POTENTIAL_ISSUE`/`NOT_ISSUE`, not validation
 compliance values.
 
-### Step 3 — OTHER: controlled vocabularies and their Amendments
+### Step 3a — OTHER: controlled vocabularies, part 1 (shared resolver)
 
-**Tests (18; 139 rows; cumulative 25 Tests, 190 rows)**
+**Tests (10; 77 + 21 rows; cumulative 17 Tests, 128 + 35 rows)**
 
 Implement these validation/amendment pairs:
 
@@ -592,25 +910,37 @@ Implement these validation/amendment pairs:
   `AMENDMENT_DEGREEOFESTABLISHMENT_STANDARDIZED`
 - `VALIDATION_ESTABLISHMENTMEANS_STANDARD` /
   `AMENDMENT_ESTABLISHMENTMEANS_STANDARDIZED`
-- `VALIDATION_LICENSE_STANDARD` / `AMENDMENT_LICENSE_STANDARDIZED`
 - `VALIDATION_OCCURRENCESTATUS_STANDARD` /
   `AMENDMENT_OCCURRENCESTATUS_STANDARDIZED`
+
+**Implementation and Java-derived tests:** build the common vocabulary
+resolver with exact, alternate-label, case/whitespace, ambiguity, no-match,
+and unavailable-authority behavior. Use local versioned vocabularies where the
+standard defines them and a GBIF vocabulary provider where required (recorded
+by default). Port the corresponding cases from `DwCMetadataDQTest`, including
+local `dc:type` literals, occurrence-status alternatives, and amendment
+`NOT_AMENDED` versus `AMENDED` results. Test that each amendment changes only
+its specified terms.
+
+### Step 3b — OTHER: controlled vocabularies, part 2 (license and others)
+
+**Tests (8; 62 + 16 rows; cumulative 25 Tests, 190 + 51 rows)**
+
+- `VALIDATION_LICENSE_STANDARD` / `AMENDMENT_LICENSE_STANDARDIZED`
 - `VALIDATION_PATHWAY_STANDARD` / `AMENDMENT_PATHWAY_STANDARDIZED`
 - `VALIDATION_SEX_STANDARD` / `AMENDMENT_SEX_STANDARDIZED`
 - `VALIDATION_TYPESTATUS_STANDARD` / `AMENDMENT_TYPESTATUS_STANDARDIZED`
 
-**Implementation and Java-derived tests:** build a common vocabulary resolver
-with exact, alternate-label, case/whitespace, ambiguity, no-match, and
-unavailable-authority behavior. Use local versioned vocabularies where the
-standard defines them and a GBIF vocabulary provider where required. Port all
-core cases from `DwCMetadataDQTest`, especially Creative Commons URL variants,
-language/deed/legalcode paths, malformed URLs, local `dc:type` literals,
-occurrence-status alternatives, and amendment `NOT_AMENDED` versus `AMENDED`
-results. Test that each amendment changes only its specified terms.
+**Implementation and Java-derived tests:** reuse the Step 3a resolver without
+changing its behavior except through a reviewed shared-helper change. Port the
+remaining `DwCMetadataDQTest` cases, especially Creative Commons URL variants,
+language/deed/legalcode paths, and malformed URLs, plus pathway, sex and type
+status alternatives. Test that each amendment changes only its specified
+terms.
 
 ### Step 4 — OTHER: conditional default and response-counting Measures
 
-**Tests (5; 21 rows; cumulative 30 Tests, 211 rows)**
+**Tests (5; 21 + 2 rows; cumulative 30 Tests, 211 + 53 rows)**
 
 - `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`
 - `MEASURE_AMENDMENTS_PROPOSED`
@@ -632,7 +962,7 @@ Java workbench output as reference. `ISSUE_ANNOTATION_NOTEMPTY` remains Step
 
 ### Step 5 — TIME: parsing kernel, presence, and atomic ranges
 
-**Tests (9; 130 rows; cumulative 39 Tests, 341 rows)**
+**Tests (9; 130 + 17 rows; cumulative 39 Tests, 341 + 70 rows)**
 
 - `VALIDATION_EVENTDATE_NOTEMPTY`
 - `VALIDATION_YEAR_NOTEMPTY`
@@ -657,7 +987,7 @@ rejects.
 
 ### Step 6 — TIME: day and month Amendments
 
-**Tests (2; 12 rows; cumulative 41 Tests, 353 rows)**
+**Tests (2; 12 + 4 rows; cumulative 41 Tests, 353 + 74 rows)**
 
 - `AMENDMENT_DAY_STANDARDIZED`
 - `AMENDMENT_MONTH_STANDARDIZED`
@@ -670,7 +1000,7 @@ input terms.
 
 ### Step 7 — TIME: eventDate interpretation, range, standardization, and duration
 
-**Tests (4; 54 rows; cumulative 45 Tests, 407 rows)**
+**Tests (4; 54 + 7 rows; cumulative 45 Tests, 407 + 81 rows)**
 
 - `VALIDATION_EVENTDATE_STANDARD`
 - `VALIDATION_EVENTDATE_INRANGE`
@@ -688,7 +1018,7 @@ unexamined library convention.
 
 ### Step 8 — TIME: construct eventDate and event fields
 
-**Tests (4; 49 rows; cumulative 49 Tests, 456 rows)**
+**Tests (4; 49 + 4 rows; cumulative 49 Tests, 456 + 85 rows)**
 
 - `AMENDMENT_EVENTDATE_FROM_VERBATIM`
 - `AMENDMENT_EVENTDATE_FROM_YEARMONTHDAY`
@@ -704,7 +1034,7 @@ construction, and the exact `FILLED_IN`/`AMENDED`/`NOT_AMENDED` distinction.
 
 ### Step 9 — TIME: cross-field consistency and other dates
 
-**Tests (4; 78 rows; cumulative 53 Tests, 534 rows)**
+**Tests (4; 78 + 7 rows; cumulative 53 Tests, 534 + 92 rows)**
 
 - `VALIDATION_EVENT_CONSISTENT`
 - `VALIDATION_DATEIDENTIFIED_INRANGE`
@@ -726,7 +1056,7 @@ Tests; their associated MultiRecord Measures are registered in Step 18.
 
 ### Step 10 — NAME: local presence, identifier, and polynomial logic
 
-**Tests (9; 79 rows; cumulative 62 Tests, 613 rows)**
+**Tests (9; 79 + 20 rows; cumulative 62 Tests, 613 + 112 rows)**
 
 - `VALIDATION_SCIENTIFICNAME_NOTEMPTY`
 - `VALIDATION_TAXON_NOTEMPTY`
@@ -748,7 +1078,7 @@ explicitly makes the name parser an external prerequisite.
 
 ### Step 11 — NAME: rank standardization and higher-taxon lookup
 
-**Tests (8; 87 rows; cumulative 70 Tests, 700 rows)**
+**Tests (8; 87 + 16 rows; cumulative 70 Tests, 700 + 128 rows)**
 
 - `VALIDATION_TAXONRANK_STANDARD`
 - `AMENDMENT_TAXONRANK_STANDARDIZED`
@@ -770,7 +1100,7 @@ subtribe, or superfamily merely because Java has supplementary methods.
 
 ### Step 12 — NAME: scientific-name resolution, classification, and Amendments
 
-**Tests (5; 92 rows; cumulative 75 Tests, 792 rows)**
+**Tests (5; 92 + 9 rows; cumulative 75 Tests, 792 + 137 rows)**
 
 - `VALIDATION_SCIENTIFICNAME_FOUND`
 - `VALIDATION_TAXON_UNAMBIGUOUS`
@@ -793,9 +1123,9 @@ report live-authority parity separately. This completes the 22 core
 SingleRecord NAME Tests; their associated MultiRecord Measures are registered
 in Step 18.
 
-### Step 13 — SPACE: scalar rules, country codes, and datum handling
+### Step 13a — SPACE: presence, numeric, and pairwise rules
 
-**Tests (20; 193 rows; cumulative 95 Tests, 985 rows)**
+**Tests (16; 155 + 31 rows; cumulative 91 Tests, 947 + 168 rows)**
 
 - Presence: `VALIDATION_LOCATION_NOTEMPTY`, `VALIDATION_COUNTRY_NOTEMPTY`,
   `VALIDATION_COUNTRYCODE_NOTEMPTY`, `VALIDATION_GEODETICDATUM_NOTEMPTY`,
@@ -807,22 +1137,30 @@ in Step 18.
   `VALIDATION_MAXDEPTH_INRANGE`, `VALIDATION_MINDEPTH_LESSTHAN_MAXDEPTH`,
   `VALIDATION_MINELEVATION_INRANGE`, `VALIDATION_MAXELEVATION_INRANGE`,
   `VALIDATION_MINELEVATION_LESSTHAN_MAXELEVATION`.
-- Standards/defaulting: `VALIDATION_COUNTRYCODE_STANDARD`,
-  `VALIDATION_GEODETICDATUM_STANDARD`,
+
+**Implementation and Java-derived tests:** port numeric and pairwise-order
+cases from `DwCGeoRefDQDefinitionsTest`, `GeoUtiltsTest`, and relevant
+integration tests. Include decimal comma versus point, scientific notation,
+NaN/infinity, zero/zero, signed zero, out-of-range coordinates, uncertainty
+bounds, and min/max equality. No spatial dependency is needed in this step.
+
+### Step 13b — SPACE: country codes and datum handling
+
+**Tests (4; 38 + 7 rows; cumulative 95 Tests, 985 + 175 rows)**
+
+- `VALIDATION_COUNTRYCODE_STANDARD`, `VALIDATION_GEODETICDATUM_STANDARD`,
   `AMENDMENT_GEODETICDATUM_STANDARDIZED`,
   `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT`.
 
-**Implementation and Java-derived tests:** port numeric, pairwise-order,
-country-code, datum, and CRS cases from `DwCGeoRefDQDefinitionsTest`,
-`GeoUtiltsTest`, and relevant integration tests. Include decimal comma versus
-point, scientific notation, NaN/infinity, zero/zero, signed zero, out-of-range
-coordinates, uncertainty bounds, min/max equality, unknown and equivalent CRS
-labels, and user-defined `ZZ`/`XZ` country codes. Add datum-standard cases to
-fill the gap explicitly noted in the Java definitions suite.
+**Implementation and Java-derived tests:** port country-code, datum, and CRS
+cases, using the dataset and CRS decisions made in Step 1c. Include unknown and
+equivalent CRS labels and user-defined `ZZ`/`XZ` country codes. Add
+datum-standard cases to fill the gap explicitly noted in the Java definitions
+suite.
 
 ### Step 14 — SPACE: verbatim coordinate, depth, and elevation Amendments
 
-**Tests (3; 43 rows; cumulative 98 Tests, 1028 rows)**
+**Tests (3; 43 + 3 rows; cumulative 98 Tests, 1028 + 178 rows)**
 
 - `AMENDMENT_COORDINATES_FROM_VERBATIM`
 - `AMENDMENT_MINDEPTHMAXDEPTH_FROM_VERBATIM`
@@ -838,7 +1176,7 @@ binary-float artifacts.
 
 ### Step 15 — SPACE: country/state authorities and consistency
 
-**Tests (5; 40 rows; cumulative 103 Tests, 1068 rows)**
+**Tests (5; 40 + 9 rows; cumulative 103 Tests, 1068 + 187 rows)**
 
 - `VALIDATION_COUNTRY_FOUND`
 - `VALIDATION_STATEPROVINCE_FOUND`
@@ -854,26 +1192,34 @@ historical/alternative names, spelling variants, ambiguous states, countries
 with repeated state names, unknown codes, source-authority selection, retries,
 cache behavior, and authority outage.
 
-### Step 16 — SPACE: spatial consistency, center-of-country, and coordinate Amendments
+### Step 16a — SPACE: spatial consistency and center-of-country
 
-**Tests (6; 75 rows; cumulative 109 Tests, 1143 rows)**
+**Tests (4; 51 + 6 rows; cumulative 107 Tests, 1119 + 193 rows)**
 
 - `VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT`
 - `VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT`
 - `VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT`
 - `ISSUE_COORDINATES_CENTEROFCOUNTRY`
+
+**Implementation and Java-derived tests:** port geometry, point-in-polygon,
+distance/buffer, EEZ/land, and centroid cases from the SPACE definition,
+geometry, shapefile, and integration suites. Use the pinned geometries and
+explicit CRS handling decided in Step 1c. Include points exactly on
+boundaries, near-antimeridian and polar points, marine/terrestrial ambiguity,
+invalid datum prerequisites, and multiple candidate countries/states. Compare
+geometries with documented case-specific tolerances.
+
+### Step 16b — SPACE: coordinate Amendments
+
+**Tests (2; 24 + 4 rows; cumulative 109 Tests, 1143 + 197 rows)**
+
 - `AMENDMENT_COUNTRYCODE_FROM_COORDINATES`
 - `AMENDMENT_COORDINATES_TRANSPOSED`
 
-**Implementation and Java-derived tests:** port geometry, point-in-polygon,
-distance/buffer, EEZ/land, centroid, transposition, and coordinate/country
-cases from the SPACE definition, geometry, shapefile, and integration suites.
-Use pinned geometries and `pyproj`/Shapely-style explicit CRS handling if
-those dependencies are selected in Step 1. Include points exactly on
-boundaries, near-antimeridian and polar points, marine/terrestrial ambiguity,
-invalid datum prerequisites, transposed hemispheres, and multiple candidate
-countries/states. Compare geometries with documented case-specific tolerances.
-
+**Implementation and Java-derived tests:** reuse the Step 16a spatial helpers.
+Port transposition and coordinate-to-country amendment cases, including
+transposed hemispheres, existing country codes, and multiple candidate
+countries. Assert exact amendment JSON.
 **Downstream milestone:** run the modified real-world bird-tracking Darwin
 Core dataset, or another pinned dataset with equivalent spatial coverage,
 through Java workbench and the separate Python workbench. Apply the documented
@@ -884,7 +1230,7 @@ in Step 18.
 
 ### Step 17 — OTHER: annotation presence
 
-**Test (1; 8 rows; cumulative 110 Tests, 1151 rows)**
+**Test (1; 8 + 2 rows; cumulative 110 Tests, 1151 + 199 rows)**
 
 - `ISSUE_ANNOTATION_NOTEMPTY`
 
@@ -896,7 +1242,7 @@ GBIF/AnnoSys check opt-in. Do not reduce this Test to a generic HTTP success
 check.
 
 **Completion gate:** all 110 registered SingleRecord Tests pass all 1151
-validation rows, with zero `fail`, `error`, `unimplemented`, or `unsupported`
+main and 199 non-printing validation rows (guide §8.5), with zero `fail`, `error`, `unimplemented`, or `unsupported`
 outcomes. Java reference results pass and agree after normalization. This
 completes the 31 core SingleRecord OTHER Tests and the SingleRecord inventory;
 the MultiRecord Measures follow in Step 18.
@@ -937,7 +1283,7 @@ QA/QC pair per source Validation. No Java execution, `bdqtestrunner`, network,
 Darwin Core ingestion, or workbench is required for this gate.
 
 **Completion gate:** all 254 terms are implemented and registered. The 110
-SingleRecord Tests still pass all 1151 validation rows; all 144 MultiRecord
+SingleRecord Tests still pass all 1151 + 199 validation rows; all 144 MultiRecord
 Measures pass their internal unit and registration tests.
 
 ### Step 19 — Final compatibility, downstream smoke test, and release readiness
@@ -950,7 +1296,7 @@ Measures pass their internal unit and registration tests.
   accidentally counted toward the total.
 - Assert both manifests are complete. Every relevant Java case is ported or
   deliberately adapted; exclusions have reviewed, specification-based reasons.
-- Run all offline unit tests, all 1151 SingleRecord validation rows, the full
+- Run all offline unit tests, all 1151 + 199 SingleRecord validation rows, the full
   SingleRecord Java differential run, and the complete MultiRecord internal
   response-matrix suite. Run optional live integration separately and record
   the authority versions and date.
@@ -970,7 +1316,10 @@ Measures pass their internal unit and registration tests.
 - Attach the SingleRecord validation summary, its Java differential summary,
   MultiRecord unit summary, test counts, provenance manifest, and downstream
   real-record summary to the release candidate. Do not claim complete
-  conformance from the 1151 SingleRecord rows alone.
+  conformance from the 1151 + 199 SingleRecord rows alone. Per guide §3.2 and §3.7, a
+  release must not claim suite compliance for a Use Case unless it includes
+  every SingleRecord Validation, Measure and Amendment Test of that suite, and
+  a bulk or SQL-only execution path must not claim compliance.
 
 ## 7. Updating the baseline after a BDQ release
 
@@ -991,52 +1340,28 @@ step rather than an ordinary implementation detail:
 6. Review every changed expected result. Preserve a written explanation for
    changes caused by a new specification versus a moving external authority.
 
-## 8. Separate `py_bdq_workbench` acceptance track
+## 8. Companion `py_bdq_workbench` track
 
-This section is guidance for a different repository and is deliberately not a
-promise to add workbench functionality here.
+`py_bdq_workbench` is a separate project (own repository and distribution)
+that depends on `py_bdq_qc`, never the reverse. Its full plan, design and
+tests live in its own repository. This plan holds only the availability
+markers: the points at which a workbench with a stated minimum capability
+must exist, because this library's execution-framework contract (guide §6.6,
+6.6.1) cannot be validated without it. Nothing in this section is implemented
+inside `py_bdq_qc`; a marker that is not met blocks the named step's
+completion gate, not the workbench's own schedule.
 
-### W1 — Pipeline parity with a stub Test
+| Marker | Needed by | Minimum workbench capability |
+|---|---|---|
+| WB-A | Step 1b (API review) | Binds a Darwin Core row to a registry-provided signature by Acted Upon and Consulted terms, invokes a stub Test, emits the Response. Friction found is fixed here before Step 2. |
+| WB-B | Step 18 (MultiRecord Measures) | Use Case/Policy selection and QA/QC aggregation of recorded Responses. |
+| WB-C | Release 0.2 onward, per domain release (Steps 4, 9, 12, 16b) | Deterministic single-worker run over the domain's fixture records, covering the phases (§6.4.1) and Amendment order (§6.4.2). |
+| WB-D | Release 0.5 | Real-world relational input and recorded-provider authority runs. |
+| WB-E | Release 1.0 (Step 19) | Parallel and distinct-tuple-deduplicated execution (§6.2, 6.6.1) at the scale of Section 1.3, with responses identical to sequential runs. |
 
-Start from Java workbench's checked-in `src/test/resources/integration/`
-fixture (`dataset.zip`, `bdquc.xml`, and `bdqtest.ttl`) and
-`WorkbenchFacadeIT`. Reproduce ingestion, use-case selection, execution, and
-response output with one stub Test. This proves the downstream pipeline before
-mixing pipeline defects with Test defects.
-
-### W2 — Domain fixtures as `py_bdq_qc` steps complete
-
-Add small, versioned Darwin Core records for OTHER, TIME, NAME, and SPACE at
-the milestones above. Select Tests through use-case policies, not a private
-list of Python functions. Configure one worker and disable distinct-value
-deduplication for the initial deterministic comparison. Exercise
-pre-amendment, amendment, and post-amendment phases and the four SingleRecord
-counting Measures. MultiRecord response aggregation may also be exercised here
-as an application integration check, but its correctness gate remains the
-small internal unit component in this library.
-
-### W3 — Real-world and relational data
-
-Use the documented modified GBIF bird-tracking Darwin Core Data Package and
-its 132-record filter, with an immutable download reference and hash. Preserve
-the dataset view/join policy and identification history. Add malformed and
-boundary records only as a separate derived fixture, leaving the original
-real-world input intact.
-
-### W4 — Authorities and reports
-
-Run authority-backed policies against controlled endpoints or recorded
-providers for the normal gate. Keep live GBIF, Catalogue of Life, Getty TGN,
-and AnnoSys comparisons separate and record their versions and timestamps.
-Compare response records keyed by record, Test, and phase, including status,
-result, parameters, and amendment payload. Check RDF semantics and report
-summaries separately; do not compare HTML, Markdown, XLSX, or Turtle bytes
-without normalization.
-
-Java workbench's execution regression tests, expanded-view tests, and RDF,
-HTML, Markdown, XLSX, and summary exporter tests are the reference inventory
-for that project's own broad unit suite. None of those reporting components
-belongs in `py_bdq_qc`.
+Failures at a marker that trace to a Test depending on an undeclared field,
+or to an API gap, are `py_bdq_qc` defects. Reporting and export components
+are the workbench's responsibility and never belong in this library.
 
 ## 9. Definition of overall success
 
@@ -1044,8 +1369,8 @@ The library is ready for a stable implementation release when:
 
 - all 254 current BDQ Tests are implemented and independently reviewable: 110
   SingleRecord Tests and 144 generically implemented MultiRecord Measures;
-- all 1151 SingleRecord validation rows pass in Python and in Java on the same
-  baseline, with normalized results in agreement;
+- all 1151 main and 199 non-printing SingleRecord validation rows pass in
+  Python and in Java on the same baseline (differences only in the ledger), with normalized results in agreement;
 - all 144 MultiRecord registrations reconcile with RDF and pass the internal
   synthetic-response tests for the three generic rules, without requiring a
   Java or workbench test harness;
