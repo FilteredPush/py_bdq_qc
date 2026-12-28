@@ -4,16 +4,18 @@ Java reference: ``util/GISDataLoader``, ``util/SharedShapefiles`` and the spatia
 ``util/GEOUtil``, which read four shapefiles from the geo_ref_qc jar through GeoTools. The
 Python port reads the same files (pinned by commit and SHA-256) with the in-house reader of
 ``shapefile`` and answers ``ILIKE`` and ``DWITHIN`` queries with Shapely, the optional ``geo``
-extra. Nothing is shipped in the wheel: ``bdq-qc-data fetch`` downloads and verifies the files
-into ``$BDQ_QC_DATA`` (default ``$XDG_DATA_HOME/bdq-qc``, ``~/.local/share/bdq-qc``). A Test
-whose data or Shapely is missing raises ``ServiceUnavailable``, which becomes
-``EXTERNAL_PREREQUISITES_NOT_MET``.
+extra. Nothing is shipped in the wheel, because of the size of the files and to keep their
+provenance and licences apart from the Apache-2.0 code: ``bdq-qc-data fetch`` downloads and
+verifies the files into ``$BDQ_QC_DATA`` (default ``$XDG_DATA_HOME/bdq-qc``,
+``~/.local/share/bdq-qc``). A Test whose data or Shapely is missing raises
+``ServiceUnavailable``, which becomes ``EXTERNAL_PREREQUISITES_NOT_MET``.
 
 Distances are the planar distance in degrees, as Java's: GeoTools ignores the unit of
 ``DWITHIN``, and Java divides kilometres by 111.
 """
 
 import argparse
+import dataclasses
 import hashlib
 import math
 import os
@@ -119,6 +121,43 @@ class CqlError(Exception):
     """Where Java's ECQL parser rejects the query it builds from the inputs."""
 
 
+_BLANKS = "[ \\t\\r\\n\\f]"
+_NUMBER = rf"-?{_BLANKS}*(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+_ECQL_NUMBER = re.compile(rf"{_BLANKS}*({_NUMBER}){_BLANKS}*")
+_ECQL_POINT = re.compile(rf"{_BLANKS}*({_NUMBER}){_BLANKS}+({_NUMBER}){_BLANKS}*")
+
+
+def _value(text: str) -> float:
+    return float(re.sub(_BLANKS, "", text))
+
+
+def ecql_number(text: str | None) -> float:
+    """The number ECQL reads where Java concatenates ``text`` into a ``POINT(x y)`` coordinate.
+
+    A sign must be ``-`` (``+`` is rejected), a ``d``, ``f`` or ``L`` suffix, hexadecimal, ``NaN``
+    and ``Infinity`` are not numbers, and only blanks, tabs and line breaks may surround it.
+    """
+    found = None if text is None else _ECQL_NUMBER.fullmatch(text)  # Java writes "null"
+    if found is None:
+        raise CqlError(f"Not an ECQL number: {text!r}")
+    return _value(found.group(1))
+
+
+def ecql_point(longitude: str | None, latitude: str | None) -> tuple[float, float]:
+    """The ``(x, y)`` ECQL reads from ``POINT(<longitude> <latitude>)`` built from the two texts.
+
+    Java concatenates the texts unchecked, so one text may hold both numbers (``"10 45"`` with an
+    empty other); anything that is not exactly two numbers is an ECQL error.
+    """
+    joined = (
+        f"{'null' if longitude is None else longitude} {'null' if latitude is None else latitude}"
+    )
+    found = _ECQL_POINT.fullmatch(joined)
+    if found is None:
+        raise CqlError(f"Not an ECQL point: POINT({joined})")
+    return _value(found.group(1)), _value(found.group(2))
+
+
 def cql_literal(text: str) -> str:
     """The value of the ECQL string literal Java builds around ``text`` without escaping it.
 
@@ -136,6 +175,7 @@ class Layer:
 
     records: list[dict[str, Any]]
     geometries: list[Any]
+    _tree: Any = dataclasses.field(default=None, repr=False, compare=False)
 
     def matching(self, tests: Sequence[tuple[str, str]]) -> list[int]:
         """Indices of the records for which any ``(field, ILIKE pattern)`` holds.
@@ -188,6 +228,23 @@ class Layer:
             return False
         return bool(shapely.dwithin(geoms, point, degrees).any())
 
+    def containing(self, longitude: float, latitude: float) -> list[int]:
+        """Indices of the records whose geometry contains the point (``CONTAINS``).
+
+        As in Java a point on a boundary is not contained. NaN and infinite ordinates are
+        contained by nothing.
+        """
+        import shapely
+
+        if not all(math.isfinite(value) for value in (longitude, latitude)):
+            return []
+        if self._tree is None:
+            geoms = [g for g in self.geometries if g is not None]
+            shapely.prepare(geoms)
+            self._tree = shapely.STRtree(self.geometries)
+        found = self._tree.query(shapely.Point(longitude, latitude), predicate="within")
+        return sorted(int(index) for index in found)
+
     def everything(self) -> list[int]:
         return list(range(len(self.records)))
 
@@ -238,6 +295,25 @@ def degrees(distance_km: float) -> float:
     return distance_km / KM_PER_DEGREE
 
 
+ATTRIBUTION = """\
+Data licences and credits:
+  Natural Earth (ne_10m_land, ne_10m_admin_1_states_provinces, admin-0 countries): public domain.
+    Credit: Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  Exclusive Economic Zones: World EEZ v11, licensed CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/); the CC BY provisions prevail over the
+    Marine Regions terms of use. Marine Regions kindly requests that its products are not made
+    available for download elsewhere and that marineregions.org is consulted for the latest data.
+    Citation: Flanders Marine Institute (2019). Maritime Boundaries Geodatabase: Maritime
+    Boundaries and Exclusive Economic Zones (200NM), version 11. Available online at
+    https://www.marineregions.org/. https://doi.org/10.14284/386
+  merged_countries_and_eez: a merger of the Natural Earth countries and the World EEZ v11,
+    made by the geo_ref_qc project (FilteredPush); modified from the originals.
+  gbif_pcli_country_centroids: from the Centroids for Country Codes PCLI file compiled by
+    John Waller for GBIF (https://github.com/jhnwllr/catalogue-of-centroids); no licence is
+    stated there, so its licence is unconfirmed.
+"""
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="bdq-qc-data", description="Manage the spatial datasets of the SPACE Tests."
@@ -260,6 +336,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"bdq-qc-data: {error}")
             return 1
         print(f"datasets in {data_dir()}")
+        print(ATTRIBUTION, end="")
     return 0
 
 

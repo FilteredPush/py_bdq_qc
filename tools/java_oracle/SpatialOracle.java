@@ -3,6 +3,7 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import org.datakurator.ffdq.api.DQResponse;
+import org.datakurator.ffdq.api.result.AmendmentValue;
 import org.datakurator.ffdq.api.result.ComplianceValue;
 import org.datakurator.ffdq.api.result.IssueValue;
 import org.filteredpush.qc.georeference.DwCGeoRefDQ;
@@ -19,12 +20,29 @@ import org.json.simple.parser.JSONParser;
  * CENTER (latitude, longitude, countryCode, uncertainty, bufferInMeters, sourceAuthority),
  * TM (latitude, longitude, scientificName, taxonIsMarine, geospatialLand, assumptionOnUnknownBiome,
  * bufferInMeters; asks the live WoRMS service, so it is not part of the stored parity data),
- * and the helpers NEARLAND (longitude, latitude, invert, bufferInMeters; the spatial part of
+ * and, for Step 16b, FROMCOORDINATES (AMENDMENT_COUNTRYCODE_FROM_COORDINATES: latitude, longitude,
+ * countryCode, sourceAuthority) and TRANSPOSED (AMENDMENT_COORDINATES_TRANSPOSED: latitude,
+ * longitude, countryCode, sourceAuthority), which answer [state, {amended terms} or null], and the
+ * helpers COUNTRYFORPOINT (latitude, longitude; GEOUtil.getCountryForPoint, a string or null),
+ * HIGHSEAS (latitude, longitude; GEOUtil.isHighSeas) and NEARCOUNTRY (country code, latitude,
+ * longitude, distance in km; GEOUtil.isPointNearCountryPlusEEZ), and the helpers NEARLAND (longitude, latitude, invert, bufferInMeters; the spatial part of
  * VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT, which needs the WoRMS service for the
  * rest) and KNOWNPRIMARY (name; GEOUtil.isPrimaryAloneKnown). Helpers answer ["BOOLEAN", "true"].
  * Build and run: see tools/java_oracle/README.md.
  */
 public class SpatialOracle {
+    @SuppressWarnings("unchecked")
+    private static void amendment(JSONArray java, DQResponse<AmendmentValue> r) {
+        java.add(r.getResultState() == null ? null : r.getResultState().getLabel());
+        if (r.getValue() == null) {
+            java.add(null);
+        } else {
+            JSONObject object = new JSONObject();
+            object.putAll(r.getValue().getObject());
+            java.add(object);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     public static void main(String[] argv) throws Exception {
         PrintStream out = new PrintStream(System.out, false, "UTF-8");
@@ -69,6 +87,25 @@ public class SpatialOracle {
                         java.add(r.getValue() == null ? null : r.getValue().getLabel());
                         break;
                     }
+                    case "FROMCOORDINATES":
+                        amendment(java, DwCGeoRefDQ.amendmentCountrycodeFromCoordinates(a[0], a[1], a[2], a[3]));
+                        break;
+                    case "TRANSPOSED":
+                        amendment(java, DwCGeoRefDQ.amendmentCoordinatesTransposed(a[0], a[1], a[2], a[3]));
+                        break;
+                    case "COUNTRYFORPOINT":
+                        java.add("STRING");
+                        java.add(GEOUtil.getCountryForPoint(a[0], a[1]));
+                        break;
+                    case "HIGHSEAS":
+                        java.add("BOOLEAN");
+                        java.add(String.valueOf(GEOUtil.isHighSeas(a[0], a[1])));
+                        break;
+                    case "NEARCOUNTRY":
+                        java.add("BOOLEAN");
+                        java.add(String.valueOf(GEOUtil.isPointNearCountryPlusEEZ(a[0],
+                            Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3]))));
+                        break;
                     case "NEARLAND":
                         java.add("BOOLEAN");
                         java.add(String.valueOf(GEOUtil.isOnOrNearLand(Double.parseDouble(a[0]),

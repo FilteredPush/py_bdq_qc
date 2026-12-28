@@ -211,9 +211,12 @@ Tests (`VALIDATION_COUNTRY_FOUND`, `VALIDATION_STATEPROVINCE_FOUND`,
 `VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT`, `VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS` and
 `AMENDMENT_COUNTRYCODE_STANDARDIZED`), and the spatial Tests
 (`VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT`, `VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT`,
-`VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT` and `ISSUE_COORDINATES_CENTEROFCOUNTRY`),
+`VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT` and `ISSUE_COORDINATES_CENTEROFCOUNTRY`) and
+the two coordinate Amendments (`AMENDMENT_COUNTRYCODE_FROM_COORDINATES`,
+`AMENDMENT_COORDINATES_TRANSPOSED`; the authority is chosen inside the Test),
 which need the optional `geo` extra (Shapely) and the datasets fetched by `bdq-qc-data fetch`
-(about 55 MB, not in the wheel; see `docs/dependencies.md`; the terrestrial/marine Test also
+(about 55 MB, not in the wheel for reasons of size and provenance; the licences and credits
+are in `docs/dependencies.md` and printed by `bdq-qc-data fetch`; the terrestrial/marine Test also
 needs the `worms` provider). The first four country and state Tests consult the Getty Thesaurus of Geographic
 Names (provider `getty-tgn`, which the Tests require); the ISO 3166, datahub and Natural Earth
 admin-0 country names are small tables inside the wheel. Numbers are read as Java does
@@ -227,7 +230,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 7 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 1 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

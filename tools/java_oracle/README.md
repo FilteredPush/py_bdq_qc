@@ -69,3 +69,12 @@ which asks the live WoRMS service and so is not in the stored data). Run it with
 `-Duser.language=en`. Compile it against the jar with `-proc:none`, fetch the datasets with
 `bdq-qc-data fetch`, then `python tools/gen_spatial_parity.py JAR OUT [DATA_DIR]` rewrites
 `tests/data/spatial_java_parity.jsonl` (about 4 minutes).
+
+## Coordinate Amendments (Step 16b)
+
+`SpatialOracle.java` also runs `FROMCOORDINATES` (`AMENDMENT_COUNTRYCODE_FROM_COORDINATES`:
+latitude, longitude, countryCode, sourceAuthority) and `TRANSPOSED`
+(`AMENDMENT_COORDINATES_TRANSPOSED`), and the helpers `COUNTRYFORPOINT`, `HIGHSEAS` and
+`NEARCOUNTRY` (code, latitude, longitude, kilometres). `python tools/gen_coordinate_amendment_parity.py
+JAR OUT [DATA_DIR]` rewrites `tests/data/coordinate_amendment_java_parity.jsonl` (24,791 rows,
+about 22 minutes).
