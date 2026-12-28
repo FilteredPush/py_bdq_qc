@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 16a implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a and 18 are implemented: 107 of the 110
-SingleRecord Tests and all 144 MultiRecord Measures are registered (251 of the full 254-Test
-inventory). Step 16b is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 17 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a, 16b, 17 and 18 are implemented: all 110
+SingleRecord Tests and all 144 MultiRecord Measures are registered (254 of the full 254-Test
+inventory). The remaining SingleRecord work is the final inventory step (19). The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -57,6 +57,18 @@ with its own milestones; defaulted all gates to recorded service responses
 with Java as the live-service canary; moved geospatial decisions into Step 1;
 split Steps 1, 3, 13 and 16; added interim 0.x releases and a scale/parallel
 section; and removed ALA/APNI from scope.
+
+Step 17 revision (2026-12-28): `ISSUE_ANNOTATION_NOTEMPTY` is implemented (`bdq_qc.metadata.annotation`)
+with the providers `annosys`, `gbif-occurrences` and `web-annotation` (lazy cached-live by default; a bound
+context is a strict override; `bdq-run --replay-dir` maps `annosys.json`, `gbif_occurrences.json` and
+`web_annotation.json`). The 10 TG2 rows pass by strict replay. `gbif_occurrences.json` is recorded live;
+`annosys.json` is **reconstructed, not recorded**, because annosys.bgbm.fu-berlin.de was unreachable (TCP connect
+timeout) on 2026-12-14 and 2026-12-28; it must be re-recorded with `tools/record_annotation_systems.py` when the
+service returns. Java parity (196 cases, `tools/java_oracle/AnnotationOracle.java`) and ephemeral-server tests
+cover the Web Annotation and AnnoSys logic. Deliberate differences are in the ledger: non-http(s) page IRIs are
+unreadable, triplets keep their codes apart, a non-default alertIf is noted but not applied, version date.
+Open question for the maintainers: Java and Python check service availability (EXTERNAL) before Empty
+(INTERNAL), so with AnnoSys down the INTERNAL rows (dataIDs 73, 74 and nonprinting 75, 78) are EXTERNAL.
 
 Step 16b revision (2026-12-28): the two coordinate Amendments are implemented; the spatial
 data licence text is corrected (Natural Earth public domain; EEZ v11 CC BY 4.0, whose provisions
@@ -895,7 +907,7 @@ ledger entries below.
   2.2.0, event_date_qc 3.2.0): 1341 of 1350 rows pass. The 9 failures are all
   `ISSUE_ANNOTATION_NOTEMPTY`, because AnnoSys is unreachable; they are open in
   the ledger and need a Java rerun when the service is back.
-- **Step 17 question:** Java checks service availability before Empty, so rows
+- **Step 17 question (answered in the implementation, still open for the maintainers):** Java checks service availability before Empty, so rows
   expecting `INTERNAL_PREREQUISITES_NOT_MET` return
   `EXTERNAL_PREREQUISITES_NOT_MET`. The specification's precedence needs
   confirming with the maintainers.
@@ -1380,8 +1392,7 @@ on simulated responses identified by Test GUID, not on arbitrary strings.
 **Downstream milestone:** in the separate workbench project, add OTHER
 validation-data cases exercising vocabulary amendments and post-amendment
 Measures with targeted development recordings, using Java workbench output as
-a reference. `ISSUE_ANNOTATION_NOTEMPTY` remains Step
-17, so this is not yet full-domain completion.
+a reference. `ISSUE_ANNOTATION_NOTEMPTY` was implemented in Step 17.
 
 ### Step 5 — TIME: parsing kernel, presence, and atomic ranges
 
@@ -2084,6 +2095,9 @@ SingleRecord SPACE Tests; their associated MultiRecord Measures are registered
 in Step 18.
 
 ### Step 17 — OTHER: annotation presence
+
+**Status (2026-12-28, branch `step-17-annotation`): implemented.** See the Step 17 revision note; the AnnoSys
+fixture is reconstructed because the service was unreachable.
 
 **Test (1; 8 + 2 rows; cumulative 110 Tests, 1151 + 199 rows)**
 
