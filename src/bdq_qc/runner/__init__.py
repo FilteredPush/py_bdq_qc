@@ -25,7 +25,12 @@ from bdq_qc.ffdq import (
 )
 from bdq_qc.ffdq.compare import text_of
 from bdq_qc.ffdq.registry import arguments, metadata_of
-from bdq_qc.providers import CachedProvider, HttpProvider, ReplayProvider
+from bdq_qc.providers import (
+    HttpProvider,
+    ReplayProvider,
+    standard_context,
+    standard_provider_names,
+)
 
 from .data import read_rows
 
@@ -168,8 +173,10 @@ def _with_providers(registry: Registry, replay: Sequence[str], live: Sequence[st
         if not separator or not name or not path:
             raise ValueError(f"--replay expects NAME=FILE, not {item!r}")
         providers[name] = ReplayProvider.from_file(path)
+    known = set(standard_provider_names())
+    standard = standard_context([n for n in live if n in known]).providers
     for name in live:
-        providers[name] = CachedProvider(HttpProvider(name, "live"))
+        providers[name] = standard[name] if name in standard else HttpProvider(name, "live")
     return registry.bind(Context(providers))
 
 

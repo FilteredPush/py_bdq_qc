@@ -1,0 +1,98 @@
+"""The standard execution context: known cached live providers, by name.
+
+Arbitrary-dataset evaluation uses live source authorities. :func:`standard_context`
+builds a :class:`~bdq_qc.ffdq.Context` of :class:`HttpProvider` objects, each
+owning one bounded single-flight cache (never wrapped in another cache).
+Construction performs no network I/O. Domain steps add their providers with
+:func:`register_standard_provider`. Build one context per worker process.
+
+Development validation uses :func:`replay_context` instead: strict recorded
+responses with no network fallback. It is not an offline mode for datasets.
+"""
+
+import threading
+from collections.abc import Callable, Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+from bdq_qc.ffdq.context import ConfigurationError, Context, Provider
+
+from .http import HttpProvider
+from .recorded import ReplayProvider
+
+GBIF_VOCABULARIES = "gbif-vocabularies"
+
+# A builder receives the provider name and the HttpProvider options given to
+# standard_context (transport, timeout, retries, backoff, sleep, cache).
+ProviderBuilder = Callable[..., Provider]
+
+_lock = threading.Lock()
+_builders: dict[str, ProviderBuilder] = {}
+
+
+def _http_builder(name: str, **options: Any) -> Provider:
+    return HttpProvider(name, "live", **options)
+
+
+def register_standard_provider(
+    name: str, builder: ProviderBuilder | None = None, *, replace: bool = False
+) -> None:
+    """Make ``name`` available to :func:`standard_context`.
+
+    ``builder(name, **options)`` returns a provider and must not contact any
+    service. The default builder makes an :class:`HttpProvider` with dataset
+    ``"live"``. Registering a name twice is an error unless ``replace`` is true.
+    """
+    if not name:
+        raise ValueError("a provider name is required")
+    with _lock:
+        if name in _builders and not replace:
+            raise ValueError(f"standard provider {name!r} is already registered")
+        _builders[name] = builder if builder is not None else _http_builder
+
+
+def standard_provider_names() -> tuple[str, ...]:
+    """The sorted names :func:`standard_context` can build."""
+    with _lock:
+        return tuple(sorted(_builders))
+
+
+def standard_context(
+    providers: Iterable[str] | None = None,
+    *,
+    extra: Mapping[str, Provider] | None = None,
+    **options: Any,
+) -> Context:
+    """A context of cached live providers for arbitrary-dataset execution.
+
+    ``providers`` selects registered names (all of them if omitted); an
+    unknown name raises :class:`ConfigurationError`. ``extra`` adds or
+    overrides providers you built yourself. The remaining keyword options go
+    to each :class:`HttpProvider` (``transport``, ``timeout``, ``retries``,
+    ``backoff``, ``sleep``, ``cache``); pass ``transport=`` a fake in tests.
+    No request is sent here. To check that a set of Tests is covered, use
+    ``Registry.missing_providers(context, labels)``.
+    """
+    with _lock:
+        known = dict(_builders)
+    names = list(known) if providers is None else list(dict.fromkeys(providers))
+    unknown = [n for n in names if n not in known]
+    if unknown:
+        raise ConfigurationError(
+            f"unknown standard provider(s): {', '.join(unknown)} "
+            f"(known: {', '.join(sorted(known)) or 'none'})"
+        )
+    built: dict[str, Provider] = {n: known[n](n, **options) for n in names}
+    built.update(extra or {})
+    return Context(built)
+
+
+def replay_context(fixtures: Mapping[str, str | Path]) -> Context:
+    """A strict replay context for development validation: ``{name: fixture file}``.
+
+    An unrecorded request raises ``UnrecordedRequest``; there is no fallback.
+    """
+    return Context({name: ReplayProvider.from_file(path) for name, path in fixtures.items()})
+
+
+register_standard_provider(GBIF_VOCABULARIES)
