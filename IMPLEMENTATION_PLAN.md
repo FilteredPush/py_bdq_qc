@@ -798,6 +798,27 @@ all 1151 + 199 SingleRecord Java reference rows accounted for, with every Java
 failure or disagreement either resolved or in the discrepancy ledger; no
 Python Tests implemented yet.
 
+**Status (2026-12-28, branch `step-0-baselines`):** done except the open
+ledger entries below.
+
+- Tools: `tools/build_manifests.py`, `tools/pin_baselines.py`,
+  `tools/java_case_inventory.py`, `tools/java_results.py` (each has `--check`
+  or a test). Outputs: `baselines/provenance.json`, `tests/manifests/`
+  (`test_coverage.csv`, `java_case_manifest.csv`, `java_baseline_results.csv`,
+  `discrepancy_ledger.csv`), checked by `tests/test_manifest.py`.
+- Java baseline (bundled sci_name_qc 1.3.1, rec_occur_qc 1.2.1, geo_ref_qc
+  2.2.0, event_date_qc 3.2.0): 1341 of 1350 rows pass. The 9 failures are all
+  `ISSUE_ANNOTATION_NOTEMPTY`, because AnnoSys is unreachable; they are open in
+  the ledger and need a Java rerun when the service is back.
+- **Step 17 question:** Java checks service availability before Empty, so rows
+  expecting `INTERNAL_PREREQUISITES_NOT_MET` return
+  `EXTERNAL_PREREQUISITES_NOT_MET`. The specification's precedence needs
+  confirming with the maintainers.
+- Java case inventory: 480 `@Test` methods, 7650 assertions. Java implements
+  39 Tests that are not in the current 254 (labelled `unlisted:<guid>`).
+  `VALIDATION_YEAR_NOTEMPTY` has no traced Java test. The `python_test` and
+  `disposition` columns are filled in by the domain steps.
+
 ### Step 1a — Public API, Empty predicate, and runner
 
 **Work**

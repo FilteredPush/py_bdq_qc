@@ -1,0 +1,77 @@
+{
+  "bdq": {
+    "repository": "https://github.com/tdwg/bdq",
+    "branch": "master",
+    "commit": "6c8c781ab9db5a322de7096bc52b9c755823f68f",
+    "commit_date": "2026-12-14T20:02:15Z",
+    "files": {
+      "bdqtest_rdf": {
+        "path": "tg2/_review/dist/bdqtest.ttl",
+        "sha256": "e3f84ed025e46612a3ddad4c53b76934069aa7fe5ee2e99c09c24b73beefea96"
+      },
+      "bdqval_rdf": {
+        "path": "tg2/_review/dist/bdqval.ttl",
+        "sha256": "2f39ffa3a9535be0da4ad8cf689372a8ff53a4ea869db61aa18792d81538cc49"
+      },
+      "bdqffdq_rdf": {
+        "path": "tg2/_review/dist/bdqffdq.ttl",
+        "sha256": "eca86d36f6ceace80e3aecc7da5afbf4b8eac30fbbd14e2ee18192b38c9daf23"
+      },
+      "singlerecord_tests": {
+        "path": "tg2/_review/dist/bdqtest_singlerecord_tests_current.csv",
+        "sha256": "280d3db8f17d8c6ab43af2c854b82c822697a21d0f27500be918696e2479dcf8"
+      },
+      "multirecord_tests": {
+        "path": "tg2/_review/dist/bdqtest_multirecord_tests_current.csv",
+        "sha256": "9c6d08e776220233d02f5b518be0d88b49209114c31a827b8a38304004649cae"
+      },
+      "validation_data": {
+        "path": "tg2/_review/docs/guide/implementers/TG2_test_validation_data.csv",
+        "sha256": "78d2ab41ff8a89f8a94a4e01c807d708459810145b8ae10be893d0aeb2cf3711"
+      },
+      "validation_data_nonprinting": {
+        "path": "tg2/_review/docs/guide/implementers/TG2_test_validation_data_nonprintingchars.csv",
+        "sha256": "98bdea2f4fb603bb71ff8f2cc4c58846be094846e853f194dd948c17a8f77b26"
+      },
+      "implementers_guide": {
+        "path": "tg2/_review/docs/guide/implementers/index.md",
+        "sha256": "5458a2ecc976b5ae7d7fe7db7a69ea15f527ba26381a3282983ecca5e48bf9d9"
+      }
+    }
+  },
+  "java_runner": {
+    "repository": "https://github.com/FilteredPush/bdqtestrunner",
+    "jar": "bdqtestrunner-1.1.1-a057d30-executable.jar",
+    "sha256": "21bc9bf5195342ee8092e892cfcf6d6af1bb947cbd20a0c67cb0114db9b6af22",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "bundled_libraries": {
+      "event_date_qc": {
+        "repository": "https://github.com/FilteredPush/event_date_qc",
+        "version": "3.2.0",
+        "tag": "v3.2.0",
+        "commit": "8e1b748ef33f3eb0699814fb2379e4f2b7b467db"
+      },
+      "sci_name_qc": {
+        "repository": "https://github.com/FilteredPush/sci_name_qc",
+        "version": "1.3.1",
+        "tag": "v1.3.1",
+        "commit": "1bd92440c82a69efd41bec165f1e78959a1003f2"
+      },
+      "geo_ref_qc": {
+        "repository": "https://github.com/FilteredPush/geo_ref_qc",
+        "version": "2.2.0",
+        "tag": "v2.2.0",
+        "commit": "72ce7f2c7f552b10e3a6f2d3a743df06dbbb4775"
+      },
+      "rec_occur_qc": {
+        "repository": "https://github.com/FilteredPush/rec_occur_qc",
+        "version": "1.2.1",
+        "tag": "v1.2.1",
+        "commit": "e617c8977b7c1426154cdafbc8dd732ae9da6efc"
+      }
+    }
+  },
+  "authority_data": {
+    "note": "Pinned in Steps 1c and 3 onward; none is needed yet."
+  }
+}
