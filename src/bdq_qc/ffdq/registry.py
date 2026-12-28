@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from importlib.metadata import entry_points
 from inspect import Parameter as SignatureParameter
 from inspect import signature
-from typing import Any, TypeVar, get_args, get_type_hints
+from typing import Annotated, Any, TypeVar, get_args, get_origin, get_type_hints
 
 from rdflib import RDF, RDFS, BNode, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL
@@ -98,9 +98,17 @@ def arguments(func: Callable[..., Any]) -> Iterator[tuple[str, Any]]:
     """Yield (argument name, ActedUpon | Consulted | Parameter) for a test function."""
     hints = get_type_hints(func, include_extras=True)
     for name in signature(func).parameters:
-        for annotation in get_args(hints.get(name)):
-            if isinstance(annotation, ARGUMENT_TYPES):
-                yield name, annotation
+        yield from ((name, annotation) for annotation in _annotations(hints.get(name)))
+
+
+def _annotations(hint: Any) -> Iterator[Any]:
+    # Python 3.10 wraps an Annotated hint in Optional when the default is None,
+    # so the BDQ annotation may sit one level down.
+    for item in get_args(hint):
+        if isinstance(item, ARGUMENT_TYPES):
+            yield item
+        elif get_origin(item) is Annotated:
+            yield from _annotations(item)
 
 
 def _validate(function: Callable[..., Any]) -> TestMetadata:
