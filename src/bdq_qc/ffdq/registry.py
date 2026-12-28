@@ -12,6 +12,7 @@ from typing import Annotated, Any, TypeVar, cast, get_args, get_origin, get_type
 from rdflib import RDF, RDFS, BNode, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL
 
+from .context import ConfigurationError, Context
 from .empty import is_empty
 from .model import DQResponse, ResultState
 from .namespaces import BDQTEST, DEFAULT_RESOURCE_TYPE, FFDQ, PREFIXES, RESOURCE_TYPES
@@ -155,7 +156,8 @@ def _guard(function: F) -> F:
     An unexpected exception is logged and becomes an
     INTERNAL_PREREQUISITES_NOT_MET Response whose comment starts with
     DEFECT_COMMENT, never a plausible scientific result. NotImplementedError
-    is passed on: it marks a stub that has no implementation yet. A call with
+    is passed on: it marks a stub that has no implementation yet; so is
+    ConfigurationError, which must be fixed by the caller. A call with
     arguments that do not fit the signature raises ``TypeError``.
     """
     if getattr(function, "bdq_guarded", False):
@@ -168,7 +170,7 @@ def _guard(function: F) -> F:
         parameters.bind(*args, **kwargs)  # a wrong call is the caller's error, so it raises
         try:
             return function(*args, **kwargs)
-        except NotImplementedError:
+        except (NotImplementedError, ConfigurationError):
             raise
         except Exception as error:
             logger.exception("Unexpected error in BDQ test %s", label)
@@ -211,6 +213,8 @@ class Registry:
     def __init__(self, functions: Iterable[Callable[..., Any]] = ()) -> None:
         self._tests: dict[str, Callable[..., Any]] = {}
         self._index: dict[str, str] = {}  # GUID or version IRI to label
+        self._factories: dict[str, Callable[[Context], Callable[..., Any]]] = {}
+        self.context: Context | None = None
         for function in functions:
             self.register(function)
 
@@ -232,6 +236,53 @@ class Registry:
         self._index[meta.guid] = meta.label
         self._index[meta.version] = meta.label
         return guarded
+
+    def register_factory(self, factory: Callable[[Context], F]) -> Callable[[Context], F]:
+        """Register a Test that needs providers, as a function of a :class:`Context`.
+
+        ``factory(context)`` returns the decorated Test function that uses
+        ``context.provider(...)`` at call time. It is called once with an
+        unbound context to read the metadata (so listing and introspection need
+        no providers), and again by :meth:`bind` with the real one. The factory
+        must be cheap and must not contact any service.
+        """
+        function = factory(Context.unbound())
+        self.register(function)
+        self._factories[metadata_of(function).label] = factory
+        return factory
+
+    def bind(self, context: Context) -> "Registry":
+        """Return a new registry whose provider-dependent Tests use ``context``.
+
+        Signatures are exactly those of the unbound Tests. The result is not
+        changed afterwards and is safe to share between threads; build one per
+        worker process. Tests that need no provider are shared as they are.
+        """
+        bound = Registry()
+        bound.context = context
+        for label, function in self._tests.items():
+            factory = self._factories.get(label)
+            if factory is None:
+                bound.register(function)
+            else:
+                bound.register_factory_bound(factory, context)
+        return bound
+
+    def register_factory_bound(
+        self, factory: Callable[[Context], Callable[..., Any]], context: Context
+    ) -> None:
+        function = factory(context)
+        self.register(function)
+        self._factories[metadata_of(function).label] = factory
+
+    def update(self, other: "Registry") -> None:
+        """Add every Test of another registry, keeping provider factories."""
+        for label, function in other._tests.items():
+            factory = other._factories.get(label)
+            if factory is None:
+                self.register(function)
+            else:
+                self.register_factory(factory)
 
     def __iter__(self) -> Iterator[Callable[..., Any]]:
         return iter(self._tests.values())
@@ -407,6 +458,5 @@ def discover() -> Registry:
                 f"BDQ entry point {entry_point.name!r} must be a Registry, "
                 f"not {type(published).__name__}"
             )
-        for function in published:
-            registry.register(function)
+        registry.update(published)
     return registry
