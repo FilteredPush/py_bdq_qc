@@ -10,10 +10,12 @@ section 6.3 on caching, 6.5.1 and 6.6 on responsibilities).
 def name_known(context: Context):
     @validation(label=..., guid=..., version=..., specification=...)
     def validation_x(name: Annotated[str | None, ActedUpon("dwc:scientificName")]): ...
+
     return validation_x
 
+
 registry = Registry()
-registry.register_factory(name_known)             # metadata needs no providers
+registry.register_factory(name_known)  # metadata needs no providers
 bound = registry.bind(Context({"authority": provider}))
 bound.run_test("VALIDATION_X", {"dwc:scientificName": "Puma concolor"})
 ```

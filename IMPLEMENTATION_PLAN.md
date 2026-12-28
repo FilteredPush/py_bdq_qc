@@ -956,6 +956,32 @@ consumer; marker WB-A stays open until the workbench's first cut replaces it.
 **Gate:** dependency and data decisions recorded and reviewed; spatial
 prototype passes its two cases; benchmark baseline recorded; API review done.
 
+**Status (2026-12-28, branch `step-1c-dependencies-geospatial-benchmark`):**
+implemented.
+
+- Dependencies and datasets: `docs/dependencies.md`. HTTP and date parsing use
+  the standard library; spatial work is the optional `geo` extra (Shapely,
+  pyproj). No dataset goes in the wheel; Natural Earth data is fetched by a
+  pinned-hash script, and World EEZ v11 (CC-BY, not to be redistributed) is
+  user-supplied or downloaded. Step 16a builds the fetch command and the
+  spatial providers. Open: NADCON grids for NAD27, GBIF centroid licence,
+  Natural Earth baseline versions.
+- Spike: `tools/geospatial_spike.py` and `tests/test_geospatial_spike.py`
+  (boundary plus buffer in metres, including at 70N, and a UTM to WGS84
+  transform). Both cases pass; skipped without the `geo` extra.
+- Benchmark: `tools/benchmark.py`, baseline in `benchmarks/baseline-1m.json`
+  (1,000,000 records, 20,000 distinct names with skewed repetition, recorded
+  stub provider, 4 workers, 4 cores, Python 3.13). Per record: sequential
+  about 14,600 records/s (69 s); threads about 9,900/s (the GIL; no gain);
+  processes (fork) about 25,900/s. With distinct-tuple aggregation: 250,000
+  to 350,000 records/s in every mode (3 to 4 s), so aggregation is the large
+  lever, as Section 1.3 expects. Peak memory about 0.4 GB sequential; the
+  2.4 GB peak is the example runner holding 1,000,000 futures, not the library.
+  Later steps must not regress these without an explanation.
+- Versions and policy: `bdq_qc.__version__` and `bdq_qc.BDQ_BASELINE` (checked
+  against `baselines/provenance.json`); `docs/api-policy.md` (experimental
+  until 1.0). API reviewed as a whole; carried items are listed there.
+
 ### Step 1d — MultiRecord metadata and typed responses
 
 **Work:** add `CompletenessValue` and typed response-collection inputs, extend
