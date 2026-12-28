@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 11 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11 and 18 are implemented: 70 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (214 of the full 254-Test
-inventory). Step 12 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 12 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 18 are implemented: 75 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (219 of the full 254-Test
+inventory). Step 13a is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1715,6 +1715,23 @@ method overloads' semantics through the RDF-defined signature, replacement
 policies, pre-existing identifiers, and partial taxon fields. Verify amendment
 JSON exactly and distinguish no match, multiple matches, and service failure.
 
+**Status (2026-12-28, branch `step-12-name-resolution`):** implemented in
+`bdq_qc.sciname.resolution` (Tests), `name_usage` (Catalogue of Life, WoRMS and IRMNG
+usages) and `authorship` (port of the ICZN author-name comparator). Strict replay of both
+TG2 CSVs: 792 + 137 rows pass (the 92 + 9 new rows included), no regression, no row
+unattainable. The recordings (`name_catalogue_of_life.json`, new `name_worms.json` and
+`name_irmng.json`) come from `tools/record_name_authorities.py`; only the Catalogue of
+Life provider is declared required. Discrepancies from Java (also in the ledger): (1) the
+authorship is split from `dwc:scientificName` by a heuristic, Java uses GNI and then the
+GBIF parser; (2) no fuzzy similar-names request (comment only); (3) only the ICZN
+comparator exists, which is all Java ever reaches; (4) a single match whose id differs from
+a non-empty `dwc:taxonID` is COMPLIANT (Java leaves the state unset); (5) the rule that
+skips a synonym of an already matched taxon compares values, Java compares boxed
+Integers with `==`; (6) a WoRMS/IRMNG scientificNameID counts as found only if the
+record exists (Java: any integer); (7) the WoRMS/IRMNG `VALIDATION_SCIENTIFICNAME_FOUND` is a
+plain exact-name-and-authorship check; (8) GBIF and APNI are EXTERNAL_PREREQUISITES_NOT_MET
+in these Tests, and `VALIDATION_CLASSIFICATION_CONSISTENT` supports only Catalogue of Life.
+
 **Downstream milestone:** execute real records containing synonyms, ambiguous
 names, higher classification, and existing identifiers in the separate
 workbench project. These arbitrary real-record runs use cached live
@@ -2034,3 +2051,4 @@ The library is ready for a stable implementation release when:
 
 *2026-12-28: Step 10 implemented (NAME NotEmpty, SCIENTIFICNAMEID_COMPLETE, POLYNOMIAL_CONSISTENT; GBIF name-parser port verified against a Java oracle).*
 *2026-12-28: Step 11 implemented (taxonRank against the GBIF rank vocabulary; kingdom-to-genus lookups in Catalogue of Life, GBIF, WoRMS and IRMNG).*
+*2026-12-28: Step 12 implemented (scientific-name resolution, classification consistency and the scientificNameID/scientificName amendments; Catalogue of Life, WoRMS and IRMNG).*

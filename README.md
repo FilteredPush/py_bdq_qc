@@ -177,7 +177,11 @@ scientific-name `NotEmpty` Tests, `VALIDATION_SCIENTIFICNAMEID_COMPLETE` and
 vocabulary, provider `gbif-rank-vocabulary`); and the six `*_FOUND` Tests for
 kingdom to genus (Catalogue of Life through `catalogue-of-life` by default; GBIF
 checklists, WoRMS and IRMNG through `gbif-species`, `worms` and `irmng` when named
-in `bdqval:sourceAuthority`):
+in `bdqval:sourceAuthority`); and the name-resolution Tests `VALIDATION_SCIENTIFICNAME_FOUND`,
+`VALIDATION_TAXON_UNAMBIGUOUS`, `VALIDATION_CLASSIFICATION_CONSISTENT`,
+`AMENDMENT_SCIENTIFICNAMEID_FROM_TAXON` and `AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID`
+(Catalogue of Life by default, WoRMS and IRMNG when named; the classification Test supports
+Catalogue of Life only):
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
