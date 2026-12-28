@@ -11,9 +11,10 @@ Public means listed here and importable from these modules:
   `ResultState`, `ComplianceValue`, `AmendmentValue`, `IssueValue`,
   `MeasureValue`, the decorators `validation`, `amendment`, `issue`,
   `measure`, the markers `ActedUpon`, `Consulted`, `Parameter`, `Registry`,
-  `discover`, `Context`, `Provider`, `Request`, `Response`,
-  `ConfigurationError`, `ServiceUnavailable`, `UnrecordedRequest`,
-  `is_empty`, `is_not_empty`.
+  `discover`, `Context`, `Provider`, `Request`, `Response`, `SourcedResponse`,
+  `ConfigurationError`, `ResponseCollectionError`, `ServiceUnavailable`,
+  `UnrecordedRequest`, `is_empty`, `is_not_empty`. `Registry.run_measure` is
+  the typed-response execution facade for MultiRecord Measures.
 - `bdq_qc.providers`: `LRUCache`, `HttpProvider`, `CachedProvider`,
   `RecordingProvider`, `ReplayProvider`.
 - The commands `bdq-run` and `bdq-generate`.
@@ -49,7 +50,8 @@ changes are listed in the release notes without that guarantee.
 
 The surface was reviewed against the plan's contract: no global state, purity
 in the declared tuple, string-only Darwin Core input, no-raise Tests,
-configuration errors raised, providers owned by the framework. Carried to
-later steps: typed response collections and `CompletenessValue` (Step 1d), the
-geospatial provider shape (Step 16a), and the check of Amendment metadata
-against the RDF (Step 3).
+configuration errors raised, providers owned by the framework. Step 1d added
+typed response collections and `CompletenessValue`; Step 18 added their
+execution and validation contract. Carried to later steps: the geospatial
+provider shape (Step 16a), and the check of Amendment metadata against the RDF
+(Step 3).
