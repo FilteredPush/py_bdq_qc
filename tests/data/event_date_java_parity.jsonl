@@ -1,0 +1,1136 @@
+{"text": "2020-01-01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01+01", "java": ["ERROR"]}
+{"text": "2020-01-01+0100", "java": ["ERROR"]}
+{"text": "2020-01-01-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01+19:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "offset beyond 18:00 on a date"}
+{"text": "20200101", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "20200101Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "20200101+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "20200101+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "20200101+01:00", "java": ["ERROR"]}
+{"text": "2020-02-30", "java": ["ERROR"]}
+{"text": "2020-02-29", "java": ["OK", "2020-02-29", "2020-02-29"]}
+{"text": "2019-02-29", "java": ["ERROR"]}
+{"text": "2020-366", "java": ["OK", "2020-12-31", "2020-12-31"]}
+{"text": "2019-366", "java": ["ERROR"]}
+{"text": "2019-365", "java": ["OK", "2019-12-31", "2019-12-31"]}
+{"text": "2020-000", "java": ["ERROR"]}
+{"text": "2020-367", "java": ["ERROR"]}
+{"text": "2020-001", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-001Z", "java": ["ERROR"]}
+{"text": "2020-01", "java": ["OK", "2020-01-01", "2020-01-31"]}
+{"text": "2020-01Z", "java": ["ERROR"]}
+{"text": "2020-13", "java": ["ERROR"]}
+{"text": "2020-00", "java": ["ERROR"]}
+{"text": "2020-1-1", "java": ["ERROR"]}
+{"text": "2020-01-1", "java": ["ERROR"]}
+{"text": "+12020-01-01", "java": ["OK", "+12020-01-01", "+12020-01-01"]}
+{"text": "+2020-01-01", "java": ["ERROR"]}
+{"text": "-2020-01-01", "java": ["OK", "-2020-01-01", "-2020-01-01"]}
+{"text": "-0100-01-01", "java": ["OK", "-0100-01-01", "-0100-01-01"]}
+{"text": "-0001-12-31", "java": ["OK", "-0001-12-31", "-0001-12-31"]}
+{"text": "+0100-01-01", "java": ["ERROR"]}
+{"text": "12020-01-01", "java": ["ERROR"]}
+{"text": "+12020-01-01T10:00", "java": ["OK", "+12020-01-01", "+12020-01-01"]}
+{"text": "-0100-01-01T10:00", "java": ["OK", "-0100-01-01", "-0100-01-01"]}
+{"text": "0000-01-01", "java": ["OK", "0000-01-01", "0000-01-01"]}
+{"text": "0000", "java": ["OK", "0000-01-01", "0000-12-31"]}
+{"text": "0000-01", "java": ["OK", "0000-01-01", "0000-01-31"]}
+{"text": "2020-W01", "java": ["ERROR"]}
+{"text": "2020-W01-1", "java": ["ERROR"]}
+{"text": "2020-01-01 ", "java": ["ERROR"]}
+{"text": " 2020-01-01", "java": ["ERROR"]}
+{"text": "2020-01-01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "", "java": ["ERROR"]}
+{"text": "\uff12\uff10\uff12\uff10-01-01", "java": ["ERROR"]}
+{"text": "2020/", "java": ["ERROR"]}
+{"text": "/2020", "java": ["ERROR"]}
+{"text": "2020//2021", "java": ["ERROR"]}
+{"text": "2020/2021/", "java": ["OK", "2020-01-01", "2021-12-31"], "python": ["ERROR"], "note": "trailing slash"}
+{"text": "2020/2021//", "java": ["OK", "2020-01-01", "2021-12-31"], "python": ["ERROR"], "note": "trailing slash"}
+{"text": "2020/2021", "java": ["OK", "2020-01-01", "2021-12-31"]}
+{"text": "2021/2020", "java": ["ERROR"]}
+{"text": "2020-01-01/2020-01-05", "java": ["OK", "2020-01-01", "2020-01-05"]}
+{"text": "2020-01-01/05", "java": ["OK", "2020-01-01", "2020-01-05"]}
+{"text": "2020-01-01/01-05", "java": ["OK", "2020-01-01", "2020-01-05"]}
+{"text": "2020-01/03", "java": ["OK", "2020-01-01", "2020-03-31"]}
+{"text": "2020-01-01/2020-01", "java": ["OK", "2020-01-01", "2020-01-31"]}
+{"text": "2020-01/2020-03-15", "java": ["OK", "2020-01-01", "2020-03-15"]}
+{"text": "2020-01-01/2020", "java": ["OK", "2020-01-01", "2020-12-31"]}
+{"text": "2020-01-31/02", "java": ["ERROR"]}
+{"text": "2020-01-01/32", "java": ["ERROR"]}
+{"text": "2020-01-01/00", "java": ["ERROR"]}
+{"text": "2020-01-01/01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-03-01/02-01", "java": ["ERROR"]}
+{"text": "2020-01-05/2020-01-01", "java": ["ERROR"]}
+{"text": "2020-01-01T10/2020-01-02T11", "java": ["OK", "2020-01-01", "2020-01-02"]}
+{"text": "2020-01-01T10:00/05", "java": ["ERROR"]}
+{"text": "-100", "java": ["OK", "-0100-01-01", "-0100-12-31"]}
+{"text": "-1000", "java": ["OK", "-1000-01-01", "-1000-12-31"]}
+{"text": "-0", "java": ["ERROR"]}
+{"text": "-00", "java": ["ERROR"]}
+{"text": "-10000", "java": ["ERROR"]}
+{"text": "100 BCE", "java": ["OK", "-0100-01-01", "-0100-12-31"]}
+{"text": "1000 BCE", "java": ["OK", "-1000-01-01", "-1000-12-31"]}
+{"text": "0 BCE", "java": ["ERROR"]}
+{"text": "0000 BCE", "java": ["ERROR"]}
+{"text": "00 BCE", "java": ["ERROR"]}
+{"text": "2000 BCE", "java": ["OK", "-2000-01-01", "-2000-12-31"]}
+{"text": "1 BCE", "java": ["ERROR"]}
+{"text": "12345 BCE", "java": ["ERROR"]}
+{"text": "1000 bce", "java": ["ERROR"]}
+{"text": " 1000 BCE", "java": ["ERROR"]}
+{"text": "2000 BCE/1000 BCE", "java": ["OK", "-2000-01-01", "-1000-12-31"]}
+{"text": "1000 BCE/2000 BCE", "java": ["ERROR"]}
+{"text": "-1000/-0500", "java": ["OK", "-1000-01-01", "-0500-12-31"]}
+{"text": "-0500/-1000", "java": ["ERROR"]}
+{"text": "-1000/1000", "java": ["OK", "-1000-01-01", "1000-12-31"]}
+{"text": "2020-01-01T", "java": ["ERROR"]}
+{"text": "2020T10:00", "java": ["ERROR"]}
+{"text": "2020-01T10:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:00T10", "java": ["ERROR"]}
+{"text": "2020-01-01t10:00", "java": ["ERROR"]}
+{"text": "T10:00", "java": ["ERROR"]}
+{"text": "1900-003", "java": ["OK", "1900-01-03", "1900-01-03"]}
+{"text": "1900-003T10:00", "java": ["ERROR"]}
+{"text": "1963-03-08T04", "java": ["OK", "1963-03-08", "1963-03-08"]}
+{"text": "63", "java": ["ERROR"]}
+{"text": "063", "java": ["ERROR"]}
+{"text": "0063", "java": ["OK", "0063-01-01", "0063-12-31"]}
+{"text": "1", "java": ["ERROR"]}
+{"text": "10", "java": ["ERROR"]}
+{"text": "999", "java": ["ERROR"]}
+{"text": "2020-01-01T10:00:00.123456789", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:00:00.1234567890", "java": ["ERROR"]}
+{"text": "999999999-01-01", "java": ["ERROR"]}
+{"text": "+999999999-01-01", "java": ["OK", "+999999999-01-01", "+999999999-01-01"]}
+{"text": "+1000000000-01-01", "java": ["ERROR"]}
+{"text": "-999999999-01-01", "java": ["OK", "-999999999-01-01", "-999999999-01-01"]}
+{"text": "+0000000001-01-01", "java": ["OK", "0001-01-01", "0001-01-01"]}
+{"text": "+00000-01-01", "java": ["OK", "0000-01-01", "0000-01-01"]}
+{"text": "2020-01-01T10", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10z", "java": ["ERROR"]}
+{"text": "2020-01-01T10+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30:15+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30:15.123+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30:15.123+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.123+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.Z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T10:30:15.+01", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.-06:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+18:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15. ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.-00:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "fraction separator without digits"}
+{"text": "2020-01-01T10:30:15.+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T24", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24z", "java": ["ERROR"]}
+{"text": "2020-01-01T24+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T24+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T24+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T24UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T24GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T24[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24 ", "java": ["ERROR"]}
+{"text": "2020-01-01T24Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T24+0", "java": ["ERROR"]}
+{"text": "2020-01-01T24+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+24", "java": ["ERROR"]}
+{"text": "2020-01-01T24+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00z", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00 ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+24", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T24:00+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30Z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30z", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+01", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+0100", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30-0600", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30-06:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+18:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30 ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+0000", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30-00:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+24", "java": ["ERROR"]}
+{"text": "2020-01-01T24:30+1800", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:30+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00Z", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00z", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+01", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+01:00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00-06:00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+01:00:30", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+18:00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00UT", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00 ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+0", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00-00:00", "java": ["ERROR"], "python": ["OK", "2020-01-01", "2020-01-01"], "note": "hour 24 only with zero minutes, seconds and fraction"}
+{"text": "2020-01-01T24:00:00+24", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T24:00:00+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T25", "java": ["ERROR"]}
+{"text": "2020-01-01T25Z", "java": ["ERROR"]}
+{"text": "2020-01-01T25z", "java": ["ERROR"]}
+{"text": "2020-01-01T25+01", "java": ["ERROR"]}
+{"text": "2020-01-01T25+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T25+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T25-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T25+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T25+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25+1", "java": ["ERROR"]}
+{"text": "2020-01-01T25+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T25UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T25GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T25[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T25GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T25GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25UT", "java": ["ERROR"]}
+{"text": "2020-01-01T25Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T25[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T25+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T25 ", "java": ["ERROR"]}
+{"text": "2020-01-01T25Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T25+0", "java": ["ERROR"]}
+{"text": "2020-01-01T25+00", "java": ["ERROR"]}
+{"text": "2020-01-01T25+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T25-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T25+24", "java": ["ERROR"]}
+{"text": "2020-01-01T25+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T25+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00z", "java": ["ERROR"]}
+{"text": "2020-01-01T00+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T00+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T00+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T00UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T00GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00 ", "java": ["ERROR"]}
+{"text": "2020-01-01T00Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T00+0", "java": ["ERROR"]}
+{"text": "2020-01-01T00+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+24", "java": ["ERROR"]}
+{"text": "2020-01-01T00+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+0100", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00-0600", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00UTC", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00GMT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00GMT+01:00", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00UT", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00 ", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+0", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+0000", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+24", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00+1800", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T00:00:00+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00UT", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00 ", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+0", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T00:00:00+24", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T00:00:00+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T1", "java": ["ERROR"]}
+{"text": "2020-01-01T1Z", "java": ["ERROR"]}
+{"text": "2020-01-01T1z", "java": ["ERROR"]}
+{"text": "2020-01-01T1+01", "java": ["ERROR"]}
+{"text": "2020-01-01T1+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T1+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T1-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T1+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T1+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1+1", "java": ["ERROR"]}
+{"text": "2020-01-01T1+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T1UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T1GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T1[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T1GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T1GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1UT", "java": ["ERROR"]}
+{"text": "2020-01-01T1Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T1[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T1+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T1 ", "java": ["ERROR"]}
+{"text": "2020-01-01T1Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T1+0", "java": ["ERROR"]}
+{"text": "2020-01-01T1+00", "java": ["ERROR"]}
+{"text": "2020-01-01T1+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T1-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T1+24", "java": ["ERROR"]}
+{"text": "2020-01-01T1+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T1+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:3+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:60+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:60+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59Z", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59z", "java": ["OK", "2020-01-01", "2020-01-01"], "python": ["ERROR"], "note": "zone names and lower-case z"}
+{"text": "2020-01-01T23:59:59+01", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+01:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59-06:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+01:00:30", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+18:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+1", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59UT", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59 ", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+0", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59-00:00", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T23:59:59+24", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:59+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60Z", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60z", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+01", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+1", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60UT", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60 ", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+0", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+24", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T23:59:60+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15.1234567891+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10.5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10.5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10,5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10,5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30.5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30.5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5", "java": ["OK", "2020-01-01", "2020-01-01"]}
+{"text": "2020-01-01T10:30,5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30,5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:15,5+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T", "java": ["ERROR"]}
+{"text": "2020-01-01TZ", "java": ["ERROR"]}
+{"text": "2020-01-01Tz", "java": ["ERROR"]}
+{"text": "2020-01-01T+01", "java": ["ERROR"]}
+{"text": "2020-01-01T+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T+1", "java": ["ERROR"]}
+{"text": "2020-01-01T+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01TUTC", "java": ["ERROR"]}
+{"text": "2020-01-01TGMT", "java": ["ERROR"]}
+{"text": "2020-01-01T[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01TGMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01TGMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01TUT", "java": ["ERROR"]}
+{"text": "2020-01-01TEurope/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T ", "java": ["ERROR"]}
+{"text": "2020-01-01TZ ", "java": ["ERROR"]}
+{"text": "2020-01-01T+0", "java": ["ERROR"]}
+{"text": "2020-01-01T+00", "java": ["ERROR"]}
+{"text": "2020-01-01T+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T+24", "java": ["ERROR"]}
+{"text": "2020-01-01T+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:", "java": ["ERROR"]}
+{"text": "2020-01-01T10:Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10: ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:z", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+01", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30: ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+0", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+24", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10:30:+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T-1", "java": ["ERROR"]}
+{"text": "2020-01-01T-1Z", "java": ["ERROR"]}
+{"text": "2020-01-01T-1z", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+01", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T-1-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+1", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T-1UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T-1GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T-1[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T-1GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T-1GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1UT", "java": ["ERROR"]}
+{"text": "2020-01-01T-1Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T-1[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T-1 ", "java": ["ERROR"]}
+{"text": "2020-01-01T-1Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+0", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T-1-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+24", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T-1+1801", "java": ["ERROR"]}
+{"text": "2020-01-01T10 ", "java": ["ERROR"]}
+{"text": "2020-01-01T10 Z", "java": ["ERROR"]}
+{"text": "2020-01-01T10 z", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +01", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +0100", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 -0600", "java": ["ERROR"]}
+{"text": "2020-01-01T10 -06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +010030", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +1", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T10 UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T10 GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T10 [UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T10 GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T10 GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 UT", "java": ["ERROR"]}
+{"text": "2020-01-01T10 Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T10 [Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T10  ", "java": ["ERROR"]}
+{"text": "2020-01-01T10 Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +0", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +0000", "java": ["ERROR"]}
+{"text": "2020-01-01T10 -00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +24", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +1800", "java": ["ERROR"]}
+{"text": "2020-01-01T10 +1801", "java": ["ERROR"]}
+{"text": "2020-01-01T 10", "java": ["ERROR"]}
+{"text": "2020-01-01T 10Z", "java": ["ERROR"]}
+{"text": "2020-01-01T 10z", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+01", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+0100", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10-0600", "java": ["ERROR"]}
+{"text": "2020-01-01T 10-06:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+01:00:30", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+010030", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+18:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+19:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+1", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+01:0", "java": ["ERROR"]}
+{"text": "2020-01-01T 10UTC", "java": ["ERROR"]}
+{"text": "2020-01-01T 10GMT", "java": ["ERROR"]}
+{"text": "2020-01-01T 10[UTC]", "java": ["ERROR"]}
+{"text": "2020-01-01T 10GMT+1", "java": ["ERROR"]}
+{"text": "2020-01-01T 10GMT+01:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10UT", "java": ["ERROR"]}
+{"text": "2020-01-01T 10Europe/Paris", "java": ["ERROR"]}
+{"text": "2020-01-01T 10[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+01:00[Europe/Paris]", "java": ["ERROR"]}
+{"text": "2020-01-01T 10 ", "java": ["ERROR"]}
+{"text": "2020-01-01T 10Z ", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+0", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+0000", "java": ["ERROR"]}
+{"text": "2020-01-01T 10-00:00", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+24", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+1800", "java": ["ERROR"]}
+{"text": "2020-01-01T 10+1801", "java": ["ERROR"]}

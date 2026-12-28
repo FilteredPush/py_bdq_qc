@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after the Step 4 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4 and 18 are implemented: 30 of the 110 SingleRecord Tests
-and all 144 MultiRecord Measures are registered (174 of the full 254-Test
-inventory). Step 5 is the next SingleRecord implementation step. The companion
+Status: active, revised 2026-12-28 after the Step 5 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5 and 18 are implemented: 39 of the 110 SingleRecord Tests
+and all 144 MultiRecord Measures are registered (183 of the full 254-Test
+inventory). Step 6 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1316,6 +1316,55 @@ a reference. `ISSUE_ANNOTATION_NOTEMPTY` remains Step
 17, so this is not yet full-domain completion.
 
 ### Step 5 — TIME: parsing kernel, presence, and atomic ranges
+
+**Status (2026-12-28, branch `step-5-time-kernel`): done.** All 9 Tests are
+implemented and all 147 validation rows (130 main, 17 non-printing) pass; with
+the earlier steps the validation data gives 341 + 70 passing rows, and no row
+that passed before changed. Decisions:
+
+- `date/integers.py`: `parse_int32` wraps the strict `ffdq.parse_int` (optional
+  sign, whitespace up to U+0020, integer-valued decimal or scientific notation
+  such as `29.0` and `1E2`) and limits values to 32 bits as Java does.
+- `date/civil.py`: `CivilDate`, a proleptic Gregorian day with astronomical
+  years (year 0 is 1 BCE, up to 999,999,999 as in Java), leap years and
+  ordinals; `datetime.date` is not used because it cannot hold these years.
+- `date/interval.py`: `DateInterval.parse` reads an `eventDate` into an
+  inclusive day range (ISO dates, `yyyy-mm`, `yyyy`, ordinal `yyyy-ddd`, basic
+  `yyyymmdd`, signed long years, `NNN BCE` and `-NNN`, time of day and offset
+  validated and discarded, ranges with `/` including `yyyy-mm-dd/dd`,
+  `/mm-dd` and `yyyy-mm/mm`). It raises `EmptyDateError`, `DateParseError` or
+  `DateOrderError`. The intervals also give `contains`, `overlaps`,
+  `duration_days` and `to_string`; Step 7 builds on them.
+- `date/temporal.py`: the nine Tests. A day, month or year that is not an
+  integer is NOT_COMPLIANT for `*_STANDARD` and `STARTDAYOFYEAR`/`ENDDAYOFYEAR`
+  (but IPNM when empty), IPNM for `DAY_INRANGE` and `YEAR_INRANGE`, as the
+  specification and the data say. `bdqval:latestValidDate` defaults to the
+  current year (injectable clock for tests). `NULL`, `none` etc. are data.
+  Roman and name months and day/month transposition are Step 6 concerns; here
+  they are just not integers.
+- Tests: `test_date_numeric.py`, `test_date_interval.py`,
+  `test_date_temporal.py` port the Java cases (NumberUtilsTest,
+  LocalDateIntervalTest, DwcEventDQTest) and replay two recorded Java 3.2.1
+  tables (`tests/data/time_java_parity.jsonl`, 3,130 rows of the nine Tests;
+  `event_date_java_parity.jsonl`, 1,136 event date texts). In each table a
+  row marked `python` records an intentional difference with its reason; the
+  Python tests do not need Java.
+- Discrepancies, for the maintainers (none changed here): (1) `DAY_INRANGE`:
+  the specification gives IPNM for day 29 to 31 with a month that is not an
+  integer from 1 to 12, but Java returns NOT_COMPLIANT for an integer such as 13
+  or 0; the specification is followed (no data row covers it). (2)
+  `STARTDAYOFYEAR_INRANGE`/`ENDDAYOFYEAR_INRANGE` with 366: Java builds a
+  four-digit year string, so a leap year before 1000, after 9999 or
+  non-positive (`0800`, `-0004`, `2000 BCE`) is NOT_COMPLIANT; the
+  specification (leap year gives COMPLIANT) is followed. (3) Java accepts a
+  trailing `/` in a range (`2020/2021/`), time zone names (`UTC`, `GMT`),
+  lower-case `z`, hour 24 with minutes, a fraction separator without digits
+  (`T10:30:15.`) and a date offset beyond 18:00; Python rejects them. (4) Java's
+  number parsing goes through `Double` and accepts forms such as `1.0d`,
+  hexadecimal floats and non-ASCII digits (`٣`); Python accepts ASCII
+  notation only. (5) Java's `LocalDateInterval.toString` prints BCE years off by
+  one (`2001` for -2000) and `2020/2021` for whole-year ranges; `to_string`
+  uses signed ISO years and full dates.
 
 **Tests (9; 130 + 17 rows; cumulative 39 Tests, 341 + 70 rows)**
 
