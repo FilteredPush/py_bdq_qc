@@ -1,0 +1,103 @@
+{"op": "STD", "args": ["14 July, 1913"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 23'' 1915"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": [" 1815-145/1815-200 "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 11, 1875"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["18 Oct., 1924"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Aug. 20 1940"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["July 4 1900"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["35\tpurchased Dec 1997\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1997-12\t1997\t12\t\t\t"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-01-01T10:30:15.+01:00:30"], "java": ["RUN_HAS_RESULT", "COMPLIANT"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "time-zone form the Java reader accepts and the Python kernel rejects (Step 5)"}
+{"op": "STD", "args": ["Aug. 29th. 1912"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["4th.Sept.1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June. 1870"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept 20"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["July 21, 1874"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["24 June 1909"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 2, 1897"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-01-01T00:00UTC"], "java": ["RUN_HAS_RESULT", "COMPLIANT"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "time-zone form the Java reader accepts and the Python kernel rejects (Step 5)"}
+{"op": "STD", "args": ["16 SEP 2000"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 1, 1903"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 24, 1939"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["July 15, 1898"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["JAN. 1st. 1882"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 19 1937"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Oct. 31, 1892"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["July 5-1898"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["August 15 1916"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 8. 1900"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["August 18 1905"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 6 1952"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["17 June, 1902"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-01-01T24:30+01:00[Europe/Paris]"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 23, 1923"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["sic."], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2nd-may-1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["17 Aug.,1908"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["January/4th/1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Feb. 2nd. 1882"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 29, 1917"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 10 1947"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 2, 1883"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1894"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "STD", "args": [" 1805-13 "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["August 7 1904"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["August 1896"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["3 Aug. 1947"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": [" 1900 to 1985 "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1805-145/1805-200"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "STD", "args": ["2 July 1929"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["17 Aug., 1942"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 13. 1890"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 15, 1974"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["13 Aug.,1909"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 29'' 1895"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": [" 1983-March "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Jan-1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 18/1893"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["January, 4th, 1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 25, 1891"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["20 July 1941"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["8/29, 1931"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Aug. 3, 7"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June, 1904"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 3, 1943"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["July 27 1901"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["20 August 1930"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1920-08-16"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "STD", "args": ["MAY.1st.1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["JAN. 28. 1882"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 18, 1955"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["21 June 1980"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["9 Aug., 1921"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["August 26, 1907"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["10-12,1994"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Monday 1st Jan 2001."], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1882 JAN 5"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["January 05 1882"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1949-01-15T00"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "STD", "args": ["May 9, 1949"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1906; Aug. 19"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["September 15, 1937"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["19 Aug. 1944"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["December 10, 1901"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 5 1897"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["4 Aug., 1952"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["28 July 1968"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept. 10 1908"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June. 2nd. 1882"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["May 30th 1901"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["Sept 23 1954"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["June 6, 1853"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": [null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "STD", "args": [""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "STD", "args": ["  "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "STD", "args": ["2020-31-05"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-25-03"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-13-12"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-31-12"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-31-02"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020/25/03"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-31-5"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["1/2/2020"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "STD", "args": ["2020-03-05T10:30"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "STD", "args": ["2020-02-30"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
