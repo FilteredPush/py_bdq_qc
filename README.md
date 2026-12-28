@@ -140,6 +140,17 @@ provider with timeouts and bounded retries, a thread-safe LRU cache with
 single flight, and a recording tool and replay provider for recorded
 service responses. `examples/` holds a minimal Test and execution framework.
 
+## Dependencies, versions and benchmark
+
+Core use needs only Jinja2 and rdflib. Spatial Tests will need the optional
+`geo` extra (`pip install 'py-bdq-qc[geo]'`); see
+[docs/dependencies.md](docs/dependencies.md) for dependency and dataset
+decisions. `bdq_qc.__version__` and `bdq_qc.BDQ_BASELINE` give the package and
+BDQ baseline versions, and [docs/api-policy.md](docs/api-policy.md) states the
+API and compatibility policy (experimental until 1.0).
+`python tools/benchmark.py` reproduces the 1,000,000-record baseline in
+`benchmarks/baseline-1m.json`.
+
 ## Development
 
 ```sh

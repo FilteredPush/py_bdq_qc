@@ -67,7 +67,15 @@ def run(
         with ProcessPoolExecutor(
             workers, mp_context=context, initializer=_init_worker, initargs=(spec, argument)
         ) as pool:
-            answers = list(pool.map(_work, [label] * len(work), work, [terms] * len(work)))
+            answers = list(
+                pool.map(
+                    _work,
+                    [label] * len(work),
+                    work,
+                    [terms] * len(work),
+                    chunksize=max(1, len(work) // (workers * 8)),
+                )
+            )
     else:
         raise ValueError(f"unknown mode {mode!r}")
 
