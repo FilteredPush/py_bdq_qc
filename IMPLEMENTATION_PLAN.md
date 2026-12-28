@@ -618,22 +618,27 @@ wrong resource types, and invalid mixed response collections. Define empty-set
 behavior from the specification and review it explicitly rather than relying
 accidentally on Python's `all([])` behavior.
 
-**Tentative conclusion (empty set, QA Measures; needs more thought):** an
-empty response collection means the Measure's source Validation was never run
-over the data, most likely because the Use Case or framework selected the
-MultiRecord Measure but not its corresponding SingleRecord Validation (for
-example `MULTIRECORD_MEASURE_QA_ENDDAYOFYEAR_INRANGE` selected without
-`VALIDATION_ENDDAYOFYEAR_INRANGE`). That is a Test-selection error in the
-framework, not a property of the data. Provisionally the QA Measure returns
-`NOT_COMPLETE`, with an explanatory `Response.comment`, so the problem is
-raised rather than hidden behind a vacuous `COMPLETE`; the QC Measure
-returns a count of 0. The distinction from a genuinely empty dataset (no
-records at all) and from a Validation that ran and returned only
-`INTERNAL_PREREQUISITES_NOT_MET` responses is still to be worked out. This
-is to be confirmed against the specifications and with the BDQ maintainers
-before Step 18, and the registry could also warn at selection time (an
-execution-framework responsibility, guide §6.6) when a Measure is selected
-without its source Validation.
+**Empty-set semantics (QA Measures):** a definition of the form "COMPLETE if
+every Validation Response is COMPLIANT…" is a universal statement, and a
+universal statement over an empty set is vacuously true. The specifications
+as written therefore give `COMPLETE` for an empty response collection, which
+is also what Python's `all([])` returns. An empty collection most likely
+means the Measure's source Validation was never run over the data, because
+the framework selected the MultiRecord Measure but not its corresponding
+SingleRecord Validation (for example
+`MULTIRECORD_MEASURE_QA_ENDDAYOFYEAR_INRANGE` without
+`VALIDATION_ENDDAYOFYEAR_INRANGE`), so a vacuous `COMPLETE` would be
+misleading.
+
+The BDQ TG2 task group is discussing adding `INTERNAL_PREREQUISITES_NOT_MET`
+to these definitions, for an empty input set and possibly for a set in which
+no Response carries a result. Until that is decided, implement the
+definitions as written, with the behavior isolated in the one shared
+generic implementation so it can change in a single place, test the empty
+set explicitly, and record the vacuous-truth result and the pending
+decision in the discrepancy ledger. The QC Measure returns a count of 0 on
+an empty set. A framework should warn when a Measure is selected without its
+source Validation (an execution-framework responsibility, guide §6.6).
 
 A separate registration test reads the pinned RDF during development and
 checks all 144 labels, GUIDs, versions, rule variants, and upstream links: 44
