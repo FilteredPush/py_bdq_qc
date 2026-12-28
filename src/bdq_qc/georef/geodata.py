@@ -4,10 +4,11 @@ Java reference: ``util/GISDataLoader``, ``util/SharedShapefiles`` and the spatia
 ``util/GEOUtil``, which read four shapefiles from the geo_ref_qc jar through GeoTools. The
 Python port reads the same files (pinned by commit and SHA-256) with the in-house reader of
 ``shapefile`` and answers ``ILIKE`` and ``DWITHIN`` queries with Shapely, the optional ``geo``
-extra. Nothing is shipped in the wheel: ``bdq-qc-data fetch`` downloads and verifies the files
-into ``$BDQ_QC_DATA`` (default ``$XDG_DATA_HOME/bdq-qc``, ``~/.local/share/bdq-qc``). A Test
-whose data or Shapely is missing raises ``ServiceUnavailable``, which becomes
-``EXTERNAL_PREREQUISITES_NOT_MET``.
+extra. Nothing is shipped in the wheel, because of the size of the files and to keep their
+provenance and licences apart from the Apache-2.0 code: ``bdq-qc-data fetch`` downloads and
+verifies the files into ``$BDQ_QC_DATA`` (default ``$XDG_DATA_HOME/bdq-qc``,
+``~/.local/share/bdq-qc``). A Test whose data or Shapely is missing raises
+``ServiceUnavailable``, which becomes ``EXTERNAL_PREREQUISITES_NOT_MET``.
 
 Distances are the planar distance in degrees, as Java's: GeoTools ignores the unit of
 ``DWITHIN``, and Java divides kilometres by 111.
@@ -294,6 +295,25 @@ def degrees(distance_km: float) -> float:
     return distance_km / KM_PER_DEGREE
 
 
+ATTRIBUTION = """\
+Data licences and credits:
+  Natural Earth (ne_10m_land, ne_10m_admin_1_states_provinces, admin-0 countries): public domain.
+    Credit: Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  Exclusive Economic Zones: World EEZ v11, licensed CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/); the CC BY provisions prevail over the
+    Marine Regions terms of use. Marine Regions kindly requests that its products are not made
+    available for download elsewhere and that marineregions.org is consulted for the latest data.
+    Citation: Flanders Marine Institute (2019). Maritime Boundaries Geodatabase: Maritime
+    Boundaries and Exclusive Economic Zones (200NM), version 11. Available online at
+    https://www.marineregions.org/. https://doi.org/10.14284/386
+  merged_countries_and_eez: a merger of the Natural Earth countries and the World EEZ v11,
+    made by the geo_ref_qc project (FilteredPush); modified from the originals.
+  gbif_pcli_country_centroids: from the Centroids for Country Codes PCLI file compiled by
+    John Waller for GBIF (https://github.com/jhnwllr/catalogue-of-centroids); no licence is
+    stated there, so its licence is unconfirmed.
+"""
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="bdq-qc-data", description="Manage the spatial datasets of the SPACE Tests."
@@ -316,6 +336,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"bdq-qc-data: {error}")
             return 1
         print(f"datasets in {data_dir()}")
+        print(ATTRIBUTION, end="")
     return 0
 
 

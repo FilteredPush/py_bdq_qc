@@ -58,6 +58,11 @@ with Java as the live-service canary; moved geospatial decisions into Step 1;
 split Steps 1, 3, 13 and 16; added interim 0.x releases and a scale/parallel
 section; and removed ALA/APNI from scope.
 
+Step 16b revision (2026-12-28): the two coordinate Amendments are implemented; the spatial
+data licence text is corrected (Natural Earth public domain; EEZ v11 CC BY 4.0, whose provisions
+prevail, with only a kind request from Marine Regions; centroid licence unconfirmed; download-only
+for size and provenance).
+
 Step 16a revision (2026-12-28): the spatial Tests use optional Shapely and downloaded,
 checksummed datasets rather than datasets in the wheel; the merged countries-and-EEZ source
 is the pinned Java resource, not marineregions.org.
@@ -1046,9 +1051,10 @@ implemented.
 - Dependencies and datasets: `docs/dependencies.md`. HTTP and date parsing use
   the standard library; spatial work is the optional `geo` extra (Shapely,
   pyproj). No dataset goes in the wheel; Natural Earth data is fetched by a
-  pinned-hash script, and World EEZ v11 (CC-BY, not to be redistributed) is
-  user-supplied or downloaded. Step 16a builds the fetch command and the
-  spatial providers. Open: NADCON grids for NAD27, GBIF centroid licence,
+  pinned-hash script, and World EEZ v11 (CC BY 4.0; Marine Regions kindly asks
+  that it not be made available elsewhere) is downloaded, by choice of size and
+  provenance. Step 16a builds the fetch command and the
+  spatial providers. Open: NADCON grids for NAD27, GBIF centroid licence (unconfirmed),
   Natural Earth baseline versions.
 - Spike: `tools/geospatial_spike.py` and `tests/test_geospatial_spike.py`
   (boundary plus buffer in metres, including at 70N, and a UTM to WGS84
@@ -1304,9 +1310,9 @@ the tdwg/bdq checkout exists):
 | WoRMS (terrestrial/marine Test) | `worms`; ISO 3166, EPSG and Natural Earth are local data |
 
 Every Test that has a default authority and is implemented reaches a client.
-**Gap (ledger):** `AMENDMENT_COUNTRYCODE_FROM_COORDINATES` (default: 10m-admin-1
-boundaries) is not implemented yet, so its `invalidservice` row is unsupported;
-Step 16b implements it, and the audit test's `GAPS` entry is then removed.
+**Gap (ledger, closed in Step 16b):** `AMENDMENT_COUNTRYCODE_FROM_COORDINATES` (default: 10m-admin-1
+boundaries) had no implementation, so its `invalidservice` row was unsupported;
+Step 16b implemented it and the audit test's `GAPS` entry is removed (resolved; dataID 549 passes as EXTERNAL_PREREQUISITES_NOT_MET from the Test itself, with no request).
 A live check of a bare `bdq-run` (33 rows covering CoL Latest and its pin,
 WoRMS, IRMNG, GBIF vocabularies, the rank vocabulary, Getty and the
 WoRMS-based terrestrial/marine Test) passed with no flags; strict replay of both
@@ -2012,10 +2018,14 @@ the files the Java oracle reads, which makes parity exact. Without Shapely or th
 returns EXTERNAL_PREREQUISITES_NOT_MET. **Plan correction:** Step 1c said to download the merged
 countries-and-EEZ file from marineregions.org, but that merged product is derived by the Java
 project and is not published there; the Java resource is the source. Licences: Natural Earth
-is public domain; EEZ v11 is CC-BY 4.0 (Flanders Marine Institute, doi 10.14284/386) with a
-request not to redistribute, hence download only; the GBIF centroid file's licence is
-unconfirmed (its sources include GPL-3 CoordinateCleaner, GeoNames and TGN), hence also
-download only. `SpatialOracle.java` and `tools/gen_spatial_parity.py` record 14,111 Java
+is public domain; EEZ v11 is CC BY 4.0 (Flanders Marine Institute, doi 10.14284/386), whose provisions prevail;
+Marine Regions only kindly requests that its products are not made available elsewhere. The
+merged files are mergers made by geo_ref_qc. The GBIF centroids come from John Waller's
+catalogue-of-centroids PCLI file and the licence is unconfirmed (its QGIS metadata names only
+the rights holders). The data stay download-only, with checksums, for size and provenance, not
+because a licence forbids shipping them (**licence correction, Step 16b**: the earlier text
+called the Marine Regions request a prohibition and cited GPL-3 sources for the centroids); the
+small Natural Earth data could ship in the wheel, recorded as an option in `docs/dependencies.md`. `SpatialOracle.java` and `tools/gen_spatial_parity.py` record 14,111 Java
 outcomes (`tests/data/spatial_java_parity.jsonl`, 1.7 MB) from boundary-straddling points,
 buffers, odd numbers and text; the parity tests skip without data (CI fetches and caches it).
 `tools/record_name_authorities.py` also recorded the WoRMS rows. Strict replay of both TG2 CSVs:
@@ -2045,6 +2055,26 @@ countries-and-EEZ file is not obtainable from Marine Regions.
 Port transposition and coordinate-to-country amendment cases, including
 transposed hemispheres, existing country codes, and multiple candidate
 countries. Assert exact amendment JSON.
+
+**Status (2026-12-28): implemented** in `bdq_qc.georef.space_amendments` (issue #45, PR #46).
+`SpatialOracle.java` gained `FROMCOORDINATES`, `TRANSPOSED` and helper ops;
+`tests/data/coordinate_amendment_java_parity.jsonl` holds 24,791 Java outcomes (11,924 transposed,
+5,210 from-coordinates, 3,510 country-for-point, 2,713 high-seas, 1,434 near-country; exact
+amendment JSON compared). The point-in-polygon step reads the raw texts as ECQL does
+(`geodata.ecql_point`), and `Layer.containing` uses a prepared STRtree. Strict replay of both TG2
+CSVs: 1143 + 197 rows pass, no regression (8 + 2 unsupported remain). Discrepancies are in
+`tests/manifests/discrepancy_ledger.csv`: (1) Java accepts any valid source authority for both
+Tests (TRANSPOSED then requires ADM1_UNION_EEZ and reports anything else as
+EXTERNAL_PREREQUISITES_NOT_MET); (2) the coordinates go as raw text into an ECQL `POINT(lon lat)`,
+so `5d`, `+10`, `0x10` or NaN give NOT_AMENDED, and one text may hold both numbers; (3) a lone
+feature with ISO_SOV1 `-99` uses the alpha-3 of SOVEREIGNT, several features must agree on
+ISO_SOV1 with every ISO_SOV2 empty, and any ISO_SOV2 gives no country; (4) no containing feature
+and parseable in-range coordinates give `XZ` (high seas), which the specification does not say;
+(5) comments are joined with a pipe; (6) the `^[A-Z]$` country code check is a bug (a single
+capital letter is used as the code and matches nothing); (7) the country test is an ILIKE plus a
+planar DWITHIN of km/111 degrees (3 km), called with swapped arguments, and the candidates are
+tried swapped (only for longitude <= 90), -lat, -lng, both, only the first when the original
+point is not near.
 **Downstream milestone:** run the modified real-world bird-tracking Darwin
 Core dataset, or another pinned dataset with equivalent spatial coverage,
 through Java workbench and the separate Python workbench. Apply the documented
