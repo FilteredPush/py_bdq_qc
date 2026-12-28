@@ -1,0 +1,558 @@
+{"op": "CONS", "args": ["2020", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, null, "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, null, "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, null, null, "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, null, null, "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2021", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2021", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2021", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "2", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "2", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2021", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "2", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "2", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", "2", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", "2020", "1", "1", "1", "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, null, "32", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, null, "33", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, null, null, "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, null, null, "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2021", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "3", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", "32", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2021", "2", "1", "32", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "3", "1", "32", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "2", "32", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", "33", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", "32", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2021", "2", "1", "32", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "3", "1", "32", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "2", "32", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", "33", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", "2020", "2", "1", "32", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, "29", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, null, "60", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, null, "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, null, null, "60"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, null, null, "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2021", "2", "29", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "3", "29", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", "60", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2021", "2", "29", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "3", "29", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "30", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", "60", "60"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2021", "2", "29", "60", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "3", "29", "60", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "30", "60", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", "61", "60"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", "2020", "2", "29", "60", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02-29", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-29", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, null, "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, null, "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, null, null, "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, null, null, "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2021", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "3", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2021", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "3", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "6", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2021", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "3", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "6", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", "37", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", "2020", "2", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02-05", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, "12", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, "13", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, "31", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, null, "364", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, null, "365", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, null, null, "2"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, null, null, "3"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2020", "12", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "13", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2020", "12", "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "13", "30", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "31", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", "364", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2020", "12", "30", "364", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "13", "30", "364", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "31", "364", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", "365", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", "364", "2"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2020", "12", "30", "364", "2"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "13", "30", "364", "2"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "31", "364", "2"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", "365", "2"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "2019", "12", "30", "364", "3"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-12-30/2020-01-02", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, null, "1", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, null, "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, null, null, "366"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, null, null, "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2021", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2021", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2021", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "2", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "2", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2021", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "2", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "2", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", "2", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "2020", "1", "1", "1", "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-12-31", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, "4", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, null, "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, null, "62", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, null, null, "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, null, null, "122"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2021", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "4", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2021", "3", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "4", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2021", "3", "1", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "4", "1", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "2", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", "62", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", "61", "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2021", "3", "1", "61", "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "4", "1", "61", "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "2", "61", "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", "62", "121"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", "2020", "3", "1", "61", "122"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-03/2020-04", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-03/2020-04", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, null, "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, null, "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, null, null, "37"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, null, null, "38"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2021", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "3", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2021", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "3", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "6", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2021", "2", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "3", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "6", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", "37", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "2020", "2", "5", "36", "38"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05/2020-02-06", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, null, "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, null, "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, null, null, "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, null, null, "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2021", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "3", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2021", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "3", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "6", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2021", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "3", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "6", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", "37", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "2020", "2", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02-05T10:30", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:30", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, "6", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, null, "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java reports INTERNAL_PREREQUISITES_NOT_MET for a same-day time range with a startDayOfYear/endDayOfYear; Python compares the day of year"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, null, "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java reports INTERNAL_PREREQUISITES_NOT_MET for a same-day time range with a startDayOfYear/endDayOfYear; Python compares the day of year"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, null, null, "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, null, null, "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2021", "2", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "3", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "6", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2021", "2", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "3", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "6", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", "37", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", "36", "36"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2021", "2", "5", "36", "36"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "3", "5", "36", "36"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "6", "36", "36"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", "37", "36"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "2020", "2", "5", "36", "37"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", "x", "02", "5", "", " "], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-02-05T10:00/2020-02-05T12:00", " 2020 ", "02", "05", "36.0", ""], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, null, "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, null, "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, null, null, "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, null, null, "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2021", "2", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "3", "5", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "6", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2021", "2", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "3", "5", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "6", "36", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2021", "2", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "3", "5", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "6", "36", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", "37", "36"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", "2020", "2", "5", "36", "37"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-036", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, "6", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, null, "36", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, null, "37", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, null, null, "40"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, null, null, "41"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2021", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2021", "2", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "3", "5", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "6", null, null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2021", "2", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "3", "5", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "6", "36", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", "37", null], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", "36", "40"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2021", "2", "5", "36", "40"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "3", "5", "36", "40"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "6", "36", "40"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", "37", "40"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", "2020", "2", "5", "36", "41"], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-036/2020-040", "x", "02", "5", "", " "], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["2020-036/2020-040", " 2020 ", "02", "05", "36.0", ""], "java": ["EXC", "NullPointerException"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java throws on a non-integer or out-of-range day or an ordinal/time range (extractDate null); Python reports the specification outcome"}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "401", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, null, "1", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, null, "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, null, null, "366"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, null, null, "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "401", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "401", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "401", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "2", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "2", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "401", "1", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "2", "1", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "2", "1", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", "2", "366"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "400", "1", "1", "1", "367"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["0400-01-01/0400-12-31", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, "4", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, null, "60", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, null, "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, null, null, "61"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, null, null, "62"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2020", "3", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "4", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2020", "3", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "4", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2020", "3", "1", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "4", "1", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "2", "60", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", "61", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", "60", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2020", "3", "1", "60", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "4", "1", "60", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "2", "60", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", "61", "61"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "2019", "3", "1", "60", "62"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2019-03-01/2020-03-01", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", null, null, null, null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2021", null, null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, null, "1", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, null, "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, null, null, "32"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, null, null, "33"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2021", "1", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "2", null, null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2021", "1", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "2", "1", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "2", null, null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2021", "1", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "2", "1", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "2", "1", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", "2", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", "1", "32"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2021", "1", "1", "1", "32"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "2", "1", "1", "32"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "2", "1", "32"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", "2", "32"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "2020", "1", "1", "1", "33"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", "x", "02", "5", "", " "], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["2020-01-01/2020-02-01", " 2020 ", "02", "05", "36.0", ""], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "CONS", "args": ["abc", "2020", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2021", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, null, "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, null, "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, null, null, "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, null, null, "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2021", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2021", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "3", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2021", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "3", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "6", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2021", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "3", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "6", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", "37", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "2020", "2", "5", "36", "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", "x", "02", "5", "", " "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["abc", " 2020 ", "02", "05", "36.0", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2021", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, null, "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, null, "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, null, null, "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, null, null, "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2021", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2021", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "3", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2021", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "3", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "6", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2021", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "3", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "6", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", "37", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "2020", "2", "5", "36", "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, "x", "02", "5", "", " "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": [null, " 2020 ", "02", "05", "36.0", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2021", null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, null, "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, null, "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, null, null, "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, null, null, "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2021", "2", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "3", null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2021", "2", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "3", "5", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "6", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2021", "2", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "3", "5", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "6", "36", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", "37", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2021", "2", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "3", "5", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "6", "36", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", "37", "36"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "2020", "2", "5", "36", "37"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", null, null, null, null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", "x", "02", "5", "", " "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "CONS", "args": ["", " 2020 ", "02", "05", "36.0", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}

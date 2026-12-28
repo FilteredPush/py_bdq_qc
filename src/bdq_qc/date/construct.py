@@ -292,9 +292,9 @@ def amendment_event_from_eventdate(
             or (interval.start.month == interval.end.month and interval.duration_days <= 31)
         ):
             values["dwc:month"] = str(interval.start.month)
-        if is_empty(year) and (single_day or _within_a_year(interval)):
+        if is_empty(year) and (single_day or within_a_year(interval)):
             values["dwc:year"] = str(interval.start.year)
-    if _has_resolution_day_or_finer(event_date):
+    if has_resolution_day_or_finer(event_date):
         if is_empty(start_day_of_year):
             values["dwc:startDayOfYear"] = str(interval.start.day_of_year)
         if is_empty(end_day_of_year):
@@ -312,7 +312,7 @@ def amendment_event_from_eventdate(
     )
 
 
-def _within_a_year(interval: DateInterval) -> bool:
+def within_a_year(interval: DateInterval) -> bool:
     """Java ``specificToYearScale``: 365 days, 366 when the range includes a leap day."""
     allowed = 366 if _includes_leap_day(interval) else 365
     return interval.duration_days <= allowed
@@ -339,13 +339,13 @@ _DAY_FORMS = (
 )
 
 
-def _has_resolution_day_or_finer(event_date: str) -> bool:
+def has_resolution_day_or_finer(event_date: str) -> bool:
     """Java ``hasResolutionDayOrFiner``: every ``/`` part is a day, finer or a day of year."""
     if "/" in event_date:
         bits = event_date.split("/")
         while bits and bits[-1] == "":
             bits.pop()
-        return all(_has_resolution_day_or_finer(bit) for bit in bits)
+        return all(has_resolution_day_or_finer(bit) for bit in bits)
     if "T" in event_date:
         event_date = re.sub(r"T.*$", "", event_date).strip("".join(map(chr, range(0x21))))
     return any(form.fullmatch(event_date) for form in _DAY_FORMS)

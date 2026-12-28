@@ -1,0 +1,283 @@
+{"op": "RNG", "args": ["1700", null, "1900", "2000-06-15", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", null, "1900", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "", "1900", "x", "maybe"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1700", "1900-05-06", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "1900-05-06", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "2000-06-15", "2000-01-01", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1700", "2000-06-15", "2000-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "2000-01-01/2000-12-31", "x", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1700", "2000-01-01/2000-12-31", "x", "2100", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1700", "1899", "1753-01-01", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "1899", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "2030", "1753-01-01", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "2030", "1900", "2000-12-31", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "abc", "2000-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1700", "abc", "1753-01-01", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1700", "2000-06", "1900", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1700", "2000-06", "1900", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1753-01-01", null, "1900", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", null, "x", "2000-12-31", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1753-01-01", "", "1753-01-01", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "1900-05-06", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "2000-06-15", "1753-01-01", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1753-01-01", "2000-06-15", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "2000-01-01/2000-12-31", "1900", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "2000-01-01/2000-12-31", "1900", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "1899", "x", "2100", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1753-01-01", "1899", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "2030", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "2030", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1753-01-01", "abc", "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1753-01-01", "abc", "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1753-01-01", "2000-06", "1753-01-01", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1753-01-01", "2000-06", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900", null, "1753-01-01", "x", "true"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900", null, "1900", "x", "TRUE"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900", "", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "1900-05-06", "2000-01-01", "2000-12-31", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "1900-05-06", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "2000-06-15", "2000-01-01", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900", "2000-06-15", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "2000-01-01/2000-12-31", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "2000-01-01/2000-12-31", "1753-01-01", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "1899", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "1899", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "2030", "2000-01-01", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900", "2030", "1753-01-01", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "abc", "1753-01-01", "2000-06-15", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900", "2000-06", "2000-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900", "2000-06", "1753-01-01", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06", null, "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", null, "1753-01-01", "x", "true"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900-05-06", "", "1753-01-01", "x", "maybe"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900-05-06", "", "1753-01-01", "x", "TRUE"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900-05-06", "1900-05-06", "1900", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "1900-05-06", "1900", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2000-06-15", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2000-06-15", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2000-01-01/2000-12-31", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2000-01-01/2000-12-31", "1900", "2000-12-31", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "1899", "1753-01-01", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06", "1899", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2030", "2000-01-01", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06", "2030", "2000-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "abc", "1753-01-01", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900-05-06", "abc", "1753-01-01", "2000-12-31", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900-05-06", "2000-06", "1900", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06", "2000-06", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", null, "1753-01-01", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java tests overlap with the bounds when the event is not compared; the specification says between the bounds inclusive"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", null, "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "", "x", "x", "maybe"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "1900-05-06", "2000-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "1900-05-06", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-06-15", "1753-01-01", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-06-15", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-01-01/2000-12-31", "x", "2100", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-01-01/2000-12-31", "1753-01-01", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "1899", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "1899", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2030", "1753-01-01", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2030", "x", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "abc", "1753-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "abc", "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-06", "1900", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000-01-01/2000-12-31", "2000-06", "2000-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", null, "x", "2100", "TRUE"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000/2001", null, "2000-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "", "x", "2100", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000/2001", "1900-05-06", "1900", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2000/2001", "1900-05-06", "1900", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2000/2001", "2000-06-15", "1900", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2000-06-15", "2000-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2000-01-01/2000-12-31", "2000-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2000-01-01/2000-12-31", "2000-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "1899", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "1899", "1900", "2000-06-15", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2030", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2030", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "abc", "1753-01-01", "2000-06-15", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2000/2001", "abc", "1753-01-01", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2000/2001", "2000-06", "1900", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2000/2001", "2000-06", "1900", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", null, "1753-01-01", "x", "TRUE"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", null, "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "", "1753-01-01", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "1900-05-06", "1900", "2000-12-31", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "1900-05-06", "x", "2100", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-06-15", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-06-15", "1900", "2000-12-31", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-01-01/2000-12-31", "1900", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-01-01/2000-12-31", "1900", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "1899", "x", "2000-06-15", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "1899", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2030", "1753-01-01", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2030", "x", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "abc", "2000-01-01", "2000-12-31", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"], "python": ["RUN_HAS_RESULT", "NOT_COMPLIANT"], "note": "Java tests overlap with the bounds when the event is not compared; the specification says between the bounds inclusive"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "abc", "x", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-06", "x", "2100", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1999-12-31/2000-01-01", "2000-06", "1900", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", null, "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", null, "1753-01-01", "x", null], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2024-02-29", "", "1900", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "", "x", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2024-02-29", "1900-05-06", "1753-01-01", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2024-02-29", "1900-05-06", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "2000-06-15", "1753-01-01", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2024-02-29", "2000-06-15", "1900", "2000-06-15", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "2000-01-01/2000-12-31", "1753-01-01", "2100", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "2000-01-01/2000-12-31", "1753-01-01", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "1899", "2000-01-01", "2000-06-15", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "1899", "1900", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2024-02-29", "2030", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2024-02-29", "abc", "1753-01-01", "x", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2024-02-29", "abc", "1900", "2000-06-15", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2024-02-29", "2000-06", "x", "2000-06-15", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2024-02-29", "2000-06", "1900", "2000-12-31", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2023-02-29", null, "1753-01-01", "x", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", null, "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "", "1753-01-01", "2000-12-31", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "", "1753-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "1900-05-06", "1753-01-01", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "1900-05-06", "1753-01-01", "2100", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-06-15", "2000-01-01", "2100", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-06-15", "1900", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-01-01/2000-12-31", "1753-01-01", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-01-01/2000-12-31", "1753-01-01", "2000-06-15", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "1899", "x", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "1899", "1753-01-01", "2000-06-15", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2030", "x", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2030", "1900", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "abc", "1753-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "abc", "2000-01-01", "2000-12-31", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-06", "x", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2023-02-29", "2000-06", "2000-01-01", "2000-06-15", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", null, "1753-01-01", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", null, "2000-01-01", "2100", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "", "1753-01-01", "2000-06-15", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "", "1753-01-01", "2000-06-15", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "1900-05-06", "1753-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "1900-05-06", "1753-01-01", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-06-15", "2000-01-01", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-06-15", "2000-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-01-01/2000-12-31", "1900", "2000-06-15", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-01-01/2000-12-31", "1753-01-01", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "1899", "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "1899", "2000-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2030", "1900", "2000-12-31", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2030", "1900", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "abc", "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "abc", "2000-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-06", "1753-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["abc", "2000-06", "1753-01-01", "2000-12-31", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2030", null, "x", "2100", null], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2030", null, "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "", "1753-01-01", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2030", "1900-05-06", "1753-01-01", "2000-06-15", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "1900-05-06", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "2000-06-15", "1753-01-01", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "2000-06-15", "1753-01-01", "x", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2030", "2000-01-01/2000-12-31", "x", "2000-06-15", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2030", "2000-01-01/2000-12-31", "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "1899", "2000-01-01", "2000-06-15", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "1899", "2000-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "2030", "x", "2100", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2030", "2030", "1753-01-01", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "abc", "2000-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2030", "abc", "x", "x", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2030", "2000-06", "1753-01-01", "2000-12-31", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2030", "2000-06", "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", null, "1753-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", null, "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "", "1900", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "1900-05-06", "x", "2100", "true"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2100", "1900-05-06", "1900", "x", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2100", "2000-06-15", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "2000-06-15", "x", "2000-12-31", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["2100", "2000-01-01/2000-12-31", "1753-01-01", "x", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2100", "2000-01-01/2000-12-31", "x", "2000-12-31", "maybe"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2100", "1899", "x", "2100", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["2100", "1899", "1900", "2100", null], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "2030", "1753-01-01", "2000-06-15", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "2030", "2000-01-01", "2000-06-15", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "abc", "1753-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["2100", "2000-06", "1753-01-01", "2000-12-31", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["2100", "2000-06", "2000-01-01", "2100", "true"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["", null, "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", null, "1753-01-01", "2000-12-31", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "", "1900", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "", "1753-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "1900-05-06", "2000-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "1900-05-06", "x", "x", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-06-15", "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-06-15", "1900", "2000-12-31", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-01-01/2000-12-31", "1900", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-01-01/2000-12-31", "1753-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "1899", "1753-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "1899", "x", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2030", "2000-01-01", "2000-06-15", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2030", "2000-01-01", "2000-06-15", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "abc", "1753-01-01", "2000-12-31", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "abc", "x", "x", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-06", "1900", "2100", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["", "2000-06", "2000-01-01", "x", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", null, "1900", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", null, "1753-01-01", "x", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "", "1753-01-01", "2000-12-31", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "", "1900", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "1900-05-06", "1753-01-01", "x", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "1900-05-06", "1753-01-01", "2100", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-06-15", "x", "2000-12-31", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-06-15", "1753-01-01", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-01-01/2000-12-31", "2000-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-01-01/2000-12-31", "1753-01-01", "2100", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "1899", "1900", "x", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "1899", "x", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2030", "2000-01-01", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2030", "2000-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "abc", "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "abc", "2000-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-06", "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["  ", "2000-06", "1753-01-01", "2000-12-31", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, null, "1753-01-01", "2000-12-31", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, null, "2000-01-01", "2000-06-15", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "", "2000-01-01", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "", "x", "2100", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "1900-05-06", "2000-01-01", "2000-06-15", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "1900-05-06", "1900", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-06-15", "1900", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-06-15", "2000-01-01", "2000-06-15", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-01-01/2000-12-31", "1753-01-01", "2100", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-01-01/2000-12-31", "1900", "2000-12-31", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "1899", "1900", "2000-06-15", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "1899", "1753-01-01", "2000-06-15", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2030", "1900", "x", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2030", "2000-01-01", "2000-12-31", "false"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "abc", "1753-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "abc", "2000-01-01", "2100", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-06", "1900", "x", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": [null, "2000-06", "1753-01-01", "2000-12-31", "TRUE"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900-05-06T10:30", null, "1753-01-01", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", null, "1753-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "", "x", "2100", "false"], "java": ["EXC", "NullPointerException"], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java throws NullPointerException on unparseable bounds when the event is not compared; Python reports INTERNAL_PREREQUISITES_NOT_MET"}
+{"op": "RNG", "args": ["1900-05-06T10:30", "", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "1900-05-06", "1753-01-01", "x", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06T10:30", "1900-05-06", "1753-01-01", "2100", "maybe"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-06-15", "x", "2100", null], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-06-15", "2000-01-01", "2100", "TRUE"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-01-01/2000-12-31", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-01-01/2000-12-31", "1753-01-01", "2000-06-15", "true"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "1899", "1753-01-01", "2000-12-31", "TRUE"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "1899", "1753-01-01", "x", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2030", "1900", "2000-06-15", "false"], "java": ["RUN_HAS_RESULT", "COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2030", "x", "2000-06-15", "TRUE"], "java": ["EXTERNAL_PREREQUISITES_NOT_MET", null], "python": ["INTERNAL_PREREQUISITES_NOT_MET", null], "note": "Java reports EXTERNAL_PREREQUISITES_NOT_MET for unparseable bounds; Python INTERNAL_PREREQUISITES_NOT_MET (Step 7 convention)"}
+{"op": "RNG", "args": ["1900-05-06T10:30", "abc", "1753-01-01", "x", "maybe"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "abc", "1753-01-01", "2000-12-31", "true"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-06", "1753-01-01", "2100", null], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
+{"op": "RNG", "args": ["1900-05-06T10:30", "2000-06", "2000-01-01", "2000-12-31", "maybe"], "java": ["RUN_HAS_RESULT", "NOT_COMPLIANT"]}
