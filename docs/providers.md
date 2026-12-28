@@ -57,7 +57,7 @@ minimal Test and execution framework (sequential, threads, processes under
 `Context` of `HttpProvider` objects (each with its own single-flight cache;
 no extra wrapping) for the names in the factory registry
 (`standard_provider_names()`, `gbif-vocabularies`, `gbif-rank-vocabulary`, `catalogue-of-life`, `gbif-species`,
-`worms`, `irmng`); domain steps add
+`worms`, `irmng`, `getty-tgn`); domain steps add
 names with `register_standard_provider(name, builder)`. Nothing is fetched at
 construction, and each worker process builds its own. `replay_context` is the
 strict, development-only counterpart.
@@ -106,6 +106,17 @@ non-200 status after retries, a timeout, or an unreadable or unexpected answer i
 EXTERNAL_PREREQUISITES_NOT_MET, never a scientific NOT_COMPLIANT. Only the first 100
 results of a request are examined.
 
+Step 15 (country and state Tests): `getty-tgn` (`http://vocabsservices.getty.edu/TGNService.asmx/`:
+`TGNGetTermMatch`, `TGNGetParents`, `TGNGetSubject`) is required by `VALIDATION_COUNTRY_FOUND`,
+`VALIDATION_STATEPROVINCE_FOUND`, `VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT` and
+`VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS`, behind the `Gazetteer` interface in
+`bdq_qc.georef.gazetteer` (`TgnGazetteer`). It is a cached live provider whose standard builder
+spaces requests 0.1 s apart, as Java's client does. A non-200 answer, an outage or a non-TGN
+document is EXTERNAL_PREREQUISITES_NOT_MET. The ISO 3166, datahub and Natural Earth admin-0 sources
+are local. `tools/record_getty_tgn.py tests/fixtures TG2.csv TG2_nonprinting.csv` records
+`getty_tgn.json` (only the requests the 41 rows cause; recorded 2026-12-28); the product itself
+never records.
+
 Record the validation-data fixtures (development only, needs the network) with
 `tools/record_name_authorities.py tests/fixtures TG2.csv TG2_nonprinting.csv`; it writes
 `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`, `name_worms.json` and `name_irmng.json` (recorded 2026-12-28 from
@@ -113,8 +124,8 @@ rs.gbif.org and ChecklistBank dataset 3LR, the then-latest Catalogue of Life rel
 Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...
 --replay worms=... --replay irmng=...`, or all at once with `bdq-run --replay-dir tests/fixtures`
 (it maps `gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
-`name_worms.json` and `name_irmng.json` to `gbif-vocabularies`, `gbif-rank-vocabulary`,
-`catalogue-of-life`, `worms` and `irmng`; strict, no network fallback; `--replay` and `--live`
+`name_worms.json`, `name_irmng.json` and `getty_tgn.json` to `gbif-vocabularies`,
+`gbif-rank-vocabulary`, `catalogue-of-life`, `worms`, `irmng` and `getty-tgn`; strict, no network fallback; `--replay` and `--live`
 take precedence). Without a provider a row is reported `unconfigured`, not run.
 The Catalogue of Life changes with each release, so a refreshed fixture can change the
 expected TG2 rows; the diff shows it.

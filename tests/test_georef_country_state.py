@@ -6,11 +6,18 @@ transport behind a real provider, and the validation rows by strict replay of th
 fixture.
 """
 
+import csv
 import json
 import re
 from pathlib import Path
 
+import pytest
+
+from bdq_qc.ffdq import Response, ServiceUnavailable
 from bdq_qc.georef import country_state, countrylookup, registry
+from bdq_qc.georef.gazetteer import nation_from_parentage, parse_match, remove_place_type
+from bdq_qc.providers import GETTY_TGN, replay_context, standard_context
+from bdq_qc.runner import bind, run_row
 
 _DATA = Path(__file__).parent / "data" / "country_java_parity.jsonl"
 _ALPHA_2 = re.compile(r"[A-Z][A-Z]")
@@ -94,3 +101,211 @@ def test_amendment_cases():
 
 def test_registered():
     assert "AMENDMENT_COUNTRYCODE_STANDARDIZED" in registry.labels()
+
+
+# --- Getty TGN ---
+
+TG2 = Path(__file__).resolve().parents[2] / "bdq/tg2/_review/docs/guide/implementers"
+LABELS = {
+    "VALIDATION_COUNTRY_FOUND",
+    "VALIDATION_STATEPROVINCE_FOUND",
+    "VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT",
+    "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS",
+}
+
+
+def _subject(sid, term, parent="", terms=()):
+    extra = "".join(f"<Term>{t}</Term>" for t in terms)
+    return (
+        f"<Subject><Preferred_Term>{term}</Preferred_Term>"
+        f"<Preferred_Parent>{parent}</Preferred_Parent><Subject_ID>{sid}</Subject_ID>{extra}"
+        "</Subject>"
+    )
+
+
+def _vocabulary(*subjects, count=None):
+    n = len(subjects) if count is None else count
+    return f"<Vocabulary><Count>{n}</Count>{''.join(subjects)}</Vocabulary>"
+
+
+class Getty:
+    """A fake TGN: term-match answers keyed by (place type, name), counting the requests."""
+
+    def __init__(self, answers, parents=None, fail=False):
+        self.answers, self.parents, self.fail, self.requests = answers, parents or {}, fail, []
+
+    def __call__(self, request, timeout):
+        self.requests.append(request.url.rsplit("/", 1)[-1])
+        if self.fail:
+            return Response(503, "")
+        params = dict(request.params)
+        if "TGNGetTermMatch" in request.url:
+            return Response(
+                200, self.answers.get((params["placetypeid"], params["name"]), _vocabulary())
+            )
+        if "TGNGetParents" in request.url:
+            sid = self.parents.get(params["subjectID"])
+            body = f"<Vocabulary><Parent_Subject_ID>{sid}</Parent_Subject_ID></Vocabulary>"
+            return Response(200, body if sid else _vocabulary())
+        return Response(
+            200, f"<Vocabulary><Term_Text>{params['subjectID']} name</Term_Text></Vocabulary>"
+        )
+
+
+def _bound(getty):
+    return registry.bind(standard_context(transport=getty, retries=0, sleep=lambda s: None))
+
+
+def _call(bound, label, **row):
+    function = bound.lookup(label)
+    kwargs, _ = bind(function, row)
+    return function(**kwargs)
+
+
+def _run(getty, label, **row):
+    return _call(_bound(getty), label, **row)
+
+
+def _state(response):
+    return [response.status.value, getattr(response.result, "value", response.result)]
+
+
+AUSTRALIA = _subject("7000490", "Australia (nation)", "World (facet) [1000000]", ("Commonwealth",))
+VICTORIA_AU = _subject("7001", "Victoria (state)", "Australia (nation) [7000490]")
+VICTORIA_CA = _subject("7002", "Victoria (state)", "Canada (nation) [7005685]")
+
+
+def test_country_found_asks_getty_once_and_caches():
+    getty = Getty({("81011", "Australia"): _vocabulary(AUSTRALIA)})
+    bound = _bound(getty)
+    for _ in range(2):
+        out = _call(bound, "VALIDATION_COUNTRY_FOUND", **{"dwc:country": "Australia"})
+        assert _state(out) == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert getty.requests == ["TGNGetTermMatch"]
+    out = _call(bound, "VALIDATION_COUNTRY_FOUND", **{"dwc:country": "Tasmania"})
+    assert _state(out) == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+
+
+def test_authorities_and_empty_inputs_need_no_request():
+    getty = Getty({})
+    run = lambda **row: _state(_run(getty, "VALIDATION_COUNTRY_FOUND", **row))  # noqa: E731
+    assert run(**{"dwc:country": ""}) == ["INTERNAL_PREREQUISITES_NOT_MET", None]
+    bad = run(**{"dwc:country": "Australia", "bdqval:sourceAuthority": "https://invalid/x"})
+    assert bad == ["EXTERNAL_PREREQUISITES_NOT_MET", None]
+    bad_and_empty = run(**{"dwc:country": "", "bdqval:sourceAuthority": "https://invalid/x"})
+    assert bad_and_empty == ["EXTERNAL_PREREQUISITES_NOT_MET", None]
+    ne = run(**{"dwc:country": "Australia", "bdqval:sourceAuthority": "NaturalEarth Admin 0"})
+    assert ne[0] in {"RUN_HAS_RESULT", "EXTERNAL_PREREQUISITES_NOT_MET"}
+    assert getty.requests == []
+
+
+def test_outage_is_external():
+    getty = Getty({}, fail=True)
+    for label, row in {
+        "VALIDATION_COUNTRY_FOUND": {"dwc:country": "Australia"},
+        "VALIDATION_STATEPROVINCE_FOUND": {"dwc:stateProvince": "Victoria"},
+        "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS": {
+            "dwc:country": "Australia",
+            "dwc:stateProvince": "Victoria",
+        },
+        "VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT": {
+            "dwc:country": "Aussie",
+            "dwc:countryCode": "AU",
+        },
+    }.items():
+        assert _state(_run(getty, label, **row))[0] == "EXTERNAL_PREREQUISITES_NOT_MET", label
+
+
+def test_consistent_local_rules():
+    getty = Getty({})
+    run = lambda c, code: _state(  # noqa: E731
+        _run(
+            getty,
+            "VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT",
+            **{"dwc:country": c, "dwc:countryCode": code},
+        )
+    )
+    assert run("Australia", "AU") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert run("Australia ", "AU") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("Australia\xa0", "AU")[1] == "NOT_COMPLIANT"
+    assert getty.requests == ["TGNGetTermMatch"]
+    assert run("High Seas", "XZ") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("Australia", "ZZZ") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("", "AU")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+    assert run("Australia", "")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+
+
+def test_java_strip_is_not_python_strip():
+    assert country_state._java_strip("\x1fa\x1c") == "a"
+    assert country_state._java_strip("\xa0a\x85") == "\xa0a\x85"
+    assert country_state._java_strip("\u2003a\u3000") == "a"
+
+
+def test_unambiguous_uses_the_parentage_of_each_subdivision():
+    answers = {
+        ("81011", "Australia"): _vocabulary(AUSTRALIA),
+        ("81100", '"Victoria"'): _vocabulary(VICTORIA_AU, VICTORIA_CA),
+        ("81100", '"Tasmania"'): _vocabulary(
+            _subject("7003", "Tasmania (state)", "Australia (nation)")
+        ),
+    }
+    run = lambda c, s: _state(  # noqa: E731
+        _run(
+            Getty(answers),
+            "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS",
+            **{"dwc:country": c, "dwc:stateProvince": s},
+        )
+    )
+    assert run("Australia", "Victoria") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert run("Australia", "Tasmania") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert run("Australia", "Nowhere") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("Fred", "Victoria") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("", "Victoria") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert run("", "Tasmania") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert run("Australia", "") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    assert run("", "")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+
+
+def test_missing_parentage_comes_from_the_parent_services():
+    answers = {
+        ("81011", "Australia"): _vocabulary(AUSTRALIA),
+        ("81100", '"Victoria"'): _vocabulary(_subject("7001", "Victoria (state)", "")),
+    }
+    getty = Getty(answers, parents={"7001": "7000490"})
+    out = _run(
+        getty,
+        "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS",
+        **{"dwc:country": "Australia", "dwc:stateProvince": "Victoria"},
+    )
+    assert _state(out) == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    assert "TGNGetParents" in getty.requests and "TGNGetSubject" in getty.requests
+
+
+def test_xml_helpers():
+    match = parse_match(_vocabulary(AUSTRALIA))
+    assert match.count == 1 and match.subjects[0].subject_id == "7000490"
+    assert match.subjects[0].terms == ("Commonwealth",)
+    assert remove_place_type("Victoria (state) [7001]") == "Victoria"
+    assert nation_from_parentage("Swaziland (nation) [7000001], Africa (continent)") == "Swaziland"
+    assert nation_from_parentage("Africa (continent)") is None
+    with pytest.raises(ServiceUnavailable):
+        parse_match("<html>not tgn</html>")
+
+
+@pytest.mark.skipif(not TG2.exists(), reason="tdwg/bdq checkout not available")
+def test_recorded_rows_pass():
+    fixture = Path(__file__).parent / "fixtures" / "getty_tgn.json"
+    bound = registry.bind(replay_context({GETTY_TGN: fixture}))
+    outcomes = []
+    for name in ("TG2_test_validation_data.csv", "TG2_test_validation_data_nonprintingchars.csv"):
+        with open(TG2 / name, encoding="utf-8-sig", newline="") as handle:
+            outcomes += [
+                run_row(r, bound)["outcome"] for r in csv.DictReader(handle) if r["Label"] in LABELS
+            ]
+    assert len(outcomes) == 41
+    assert set(outcomes) == {"pass"}
+
+
+def test_registered_with_getty_requirement():
+    for label in LABELS:
+        assert registry.info(label).providers == (GETTY_TGN,)

@@ -44,6 +44,7 @@ REPLAY_FIXTURES = {
     "name_catalogue_of_life.json": "catalogue-of-life",
     "name_worms.json": "worms",
     "name_irmng.json": "irmng",
+    "getty_tgn.json": "getty-tgn",
 }
 
 
