@@ -15,3 +15,8 @@ Operations: `ID` (VALIDATION_SCIENTIFICNAMEID_COMPLETE, one argument), `POLY`
 (VALIDATION_POLYNOMIAL_CONSISTENT, four arguments) and `PARSE` (the name-parser
 fields the Polynomial Test consults: genus, specificEpithet, infraspecificEpithet,
 uninomial, rank, or `UNPARSABLE`). Output rows are `{"op", "args", "java"}`.
+
+`DumpParserPatterns.java` and `DumpParserTables.java` dump the name parser's regexes
+and tables by reflection; `tools/gen_gbif_data.py` turns the dumps into
+`src/bdq_qc/sciname/_gbif_data.py`. Run both dumpers with the same classpath as above and
+see the docstring of the generator for the file arguments.

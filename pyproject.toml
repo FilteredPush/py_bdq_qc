@@ -66,6 +66,7 @@ select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/bdq_qc/generator.py" = ["E501"]  # Jinja template lines
+"src/bdq_qc/sciname/_gbif_data.py" = ["E501"]  # generated regular expressions
 
 [tool.mypy]
 python_version = "3.10"
