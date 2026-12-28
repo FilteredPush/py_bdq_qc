@@ -17,6 +17,7 @@ import re
 from dataclasses import dataclass
 
 from bdq_qc.date.civil import MAX_YEAR, CivilDate, is_leap_year
+from bdq_qc.date.javafmt import year_of_era_text
 from bdq_qc.ffdq import is_empty
 
 
@@ -200,17 +201,29 @@ class DateInterval:
     def overlaps(self, other: "DateInterval") -> bool:
         return self.start <= other.end and other.start <= self.end
 
-    def to_string(self) -> str:
-        """A whole year as ``yyyy``, a whole month as ``yyyy-MM``, else dates or ``start/end``."""
+    def to_string(self, year_of_era: bool = False) -> str:
+        """A whole year ``yyyy`` (``yyyy/yyyy`` over several), a whole month, else dates.
+
+        ``year_of_era`` prints years as Java's ``yyyy`` does (year 0 as ``0001``,
+        2000 BCE as ``2001``), as ``LocalDateInterval.toString`` does.
+        """
         if self.is_single_day:
             return self.start.iso()
-        same_month = (self.start.year, self.start.month) == (self.end.year, self.end.month)
-        if same_month and self.start.day == 1 and self.end == self.start.last_of_month():
-            return self.start.iso()[:-3]
-        whole_year = self.start.month == 1 and self.start.day == 1
-        if whole_year and self.end == self.start.last_of_year():
-            return self.start.iso()[:-6]
-        return f"{self.start.iso()}/{self.end.iso()}"
+        start, end = self.start, self.end
+
+        def year_text(year: int) -> str:
+            return year_of_era_text(year) if year_of_era else CivilDate(year, 1, 1).iso()[:-6]
+
+        if start.month == 1 and start.day == 1 and end.month == 12 and end.day == 31:
+            if start.year == end.year:
+                return year_text(start.year)
+            if year_of_era:
+                return f"{year_text(start.year)}/{year_text(end.year)}"
+        elif (start.year, start.month) == (end.year, end.month) and (
+            start.day == 1 and end == start.last_of_month()
+        ):
+            return f"{year_text(start.year)}-{start.month:02d}"
+        return f"{start.iso()}/{end.iso()}"
 
     def start_year_is_leap(self) -> bool:
         return is_leap_year(self.start.year)
