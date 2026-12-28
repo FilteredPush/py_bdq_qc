@@ -10,6 +10,7 @@ from bdq_qc.georef import (
     verbatim_coordinates,
     verbatim_range,
 )
+from bdq_qc.providers import GETTY_TGN
 
 registry = Registry()
 for _function in (
@@ -40,3 +41,11 @@ for _function in (
 ):
     registry.register(_function)
 del _function
+for _factory in (
+    country_state.country_found,
+    country_state.stateprovince_found,
+    country_state.countrycountrycode_consistent,
+    country_state.countrystateprovince_unambiguous,
+):
+    registry.register_factory(_factory, requires=(GETTY_TGN,))
+del _factory
