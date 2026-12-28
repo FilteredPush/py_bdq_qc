@@ -1,0 +1,181 @@
+@prefix bdqcrit: <https://rs.tdwg.org/bdqcrit/terms/> .
+@prefix bdqdim: <https://rs.tdwg.org/bdqdim/terms/> .
+@prefix bdqenh: <https://rs.tdwg.org/bdqenh/terms/> .
+@prefix bdqffdq: <https://rs.tdwg.org/bdqffdq/terms/> .
+@prefix bdqtest: <https://rs.tdwg.org/bdqtest/terms/> .
+@prefix bdqval: <https://rs.tdwg.org/bdqval/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://rs.tdwg.org/bdqtest/method/0836e914-75d8-4cda-a39f-f21a08382732> a bdqffdq:AmendmentMethod ;
+    rdfs:label "AmendmentMethod: AMENDMENT_DATEIDENTIFIED_STANDARDIZED with Specification: Specification for: AMENDMENT_DATEIDENTIFIED_STANDARDIZED" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/0836e914-75d8-4cda-a39f-f21a08382732-2026-11-20> ;
+    dcterms:modified "2026-11-20"^^xsd:date ;
+    owl:sameAs <urn:uuid:0836e914-75d8-4cda-a39f-f21a08382732> ;
+    skos:historyNote "Source: Kurator" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/event_date_qc/blob/v3.0.5/src/main/java/org/filteredpush/qc/date/DwCOtherDateDQ.java#L300",
+        "Example Implementations: Kurator/FilteredPush event_date_qc Library (Morris, Lowery & Johaadien 2026)",
+        "TG2 Amendment TIME CODED Test Conformance ISO/DCMI STANDARD CORE" ;
+    skos:prefLabel "AmendmentMethod: AMENDMENT_DATEIDENTIFIED_STANDARDIZED with Specification: Specification for: AMENDMENT_DATEIDENTIFIED_STANDARDIZED" ;
+    bdqffdq:forAmendment bdqtest:39bb2280-1215-447b-9221-fd13bc990641 ;
+    bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/16e40618-e9bd-479a-b1e8-8aee3467109f> .
+
+<https://rs.tdwg.org/bdqtest/method/9cc301b1-e303-4abb-9d24-d31506de9436> a bdqffdq:ValidationMethod ;
+    rdfs:label "ValidationMethod: VALIDATION_MINDEPTH_INRANGE with Specification: Specification for: VALIDATION_MINDEPTH_INRANGE" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/9cc301b1-e303-4abb-9d24-d31506de9436-2026-11-21> ;
+    dcterms:modified "2026-11-21"^^xsd:date ;
+    owl:sameAs <urn:uuid:9cc301b1-e303-4abb-9d24-d31506de9436> ;
+    skos:historyNote "Source: ALA, GBIF" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/geo_ref_qc/blob/v2.0.1/src/main/java/org/filteredpush/qc/georeference/DwCGeoRefDQ.java#L2421",
+        "Example Implementations: Kurator/FilteredPush geo_ref_qc Library (Morris, Lowery & Wieczorek 2026)",
+        "TG2 Validation SPACE CODED Test Conformance Parameterized CORE" ;
+    skos:prefLabel "ValidationMethod: VALIDATION_MINDEPTH_INRANGE with Specification: Specification for: VALIDATION_MINDEPTH_INRANGE" ;
+    bdqffdq:forValidation bdqtest:04b2c8f3-c71b-4e95-8e43-f70374c5fb92 ;
+    bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/f3e03531-7ee5-4721-aae2-f554389e0544> .
+
+<https://rs.tdwg.org/bdqtest/method/bb630881-2a79-4750-ae0f-36d0df2191f7> a bdqffdq:ValidationMethod ;
+    rdfs:label "ValidationMethod: VALIDATION_MONTH_STANDARD with Specification: Specification for: VALIDATION_MONTH_STANDARD" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/bb630881-2a79-4750-ae0f-36d0df2191f7-2026-11-20> ;
+    dcterms:modified "2026-11-20"^^xsd:date ;
+    owl:sameAs <urn:uuid:bb630881-2a79-4750-ae0f-36d0df2191f7> ;
+    skos:historyNote "Source: TG2-Gainesville (MONTH_INVALID/MONTH_IN_RANGE previously in spreadsheet, from ALA?)" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/event_date_qc/blob/v3.0.5/src/main/java/org/filteredpush/qc/date/DwCEventDQ.java#L690 Unit test in [DwcEventDQTest]{https://github.com/FilteredPush/event_date_qc/blob/v3.0.0/src/test/java/org/filteredpush/qc/date/DwcEventDQTest.java#L242)",
+        "Example Implementations: Kurator/FilteredPush event_date_qc Library (Morris, Lowery & Johaadien 2026)",
+        "TG2 Validation TIME CODED Test Conformance CORE" ;
+    skos:prefLabel "ValidationMethod: VALIDATION_MONTH_STANDARD with Specification: Specification for: VALIDATION_MONTH_STANDARD" ;
+    bdqffdq:forValidation bdqtest:01c6dafa-0886-4b7e-9881-2c3018c98bdc ;
+    bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/2c5dbdbb-feab-474c-bcca-bf6d1b90ae66> .
+
+<https://rs.tdwg.org/bdqtest/argument/9f12e2c3-17ac-42c0-91f4-c40a02d3f133> a bdqffdq:Argument ;
+    rdfs:label "Default value for bdqval:maximumValidDepthInMeters:\"11000\"" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/argument/version/9f12e2c3-17ac-42c0-91f4-c40a02d3f133-2023-09-18> ;
+    dcterms:modified "2023-09-18"^^xsd:date ;
+    owl:sameAs <urn:uuid:9f12e2c3-17ac-42c0-91f4-c40a02d3f133> ;
+    bdqffdq:hasArgumentValue "11000" ;
+    bdqffdq:hasParameter bdqval:maximumValidDepthInMeters .
+
+<https://rs.tdwg.org/bdqtest/argument/d23e61b3-07b6-4326-bac2-1457b030efef> a bdqffdq:Argument ;
+    rdfs:label "Default value for bdqval:minimumValidDepthInMeters:\"0\"" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/argument/version/d23e61b3-07b6-4326-bac2-1457b030efef-2023-09-18> ;
+    dcterms:modified "2023-09-18"^^xsd:date ;
+    owl:sameAs <urn:uuid:d23e61b3-07b6-4326-bac2-1457b030efef> ;
+    bdqffdq:hasArgumentValue "0" ;
+    bdqffdq:hasParameter bdqval:minimumValidDepthInMeters .
+
+<https://rs.tdwg.org/bdqtest/informationelement/a16e8cb6-dbf5-44a9-becc-8bef83a37456> a bdqffdq:ActedUpon ;
+    rdfs:label "Information Element ActedUpon dwc:month" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/informationelement/version/a16e8cb6-dbf5-44a9-becc-8bef83a37456-2023-09-18> ;
+    dcterms:modified "2023-09-18"^^xsd:date ;
+    owl:sameAs <urn:uuid:a16e8cb6-dbf5-44a9-becc-8bef83a37456> ;
+    skos:prefLabel "Information Element ActedUpon dwc:month" ;
+    bdqffdq:composedOf dwc:month .
+
+<https://rs.tdwg.org/bdqtest/informationelement/e4f1fc86-c84d-4e92-9cf2-5250f243b371> a bdqffdq:ActedUpon ;
+    rdfs:label "Information Element ActedUpon dwc:dateIdentified" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/informationelement/version/e4f1fc86-c84d-4e92-9cf2-5250f243b371-2024-09-16> ;
+    dcterms:modified "2024-09-16"^^xsd:date ;
+    owl:sameAs <urn:uuid:e4f1fc86-c84d-4e92-9cf2-5250f243b371> ;
+    skos:prefLabel "Information Element ActedUpon dwc:dateIdentified" ;
+    bdqffdq:composedOf dwc:dateIdentified .
+
+<https://rs.tdwg.org/bdqtest/informationelement/fc3cb031-4e35-4b08-b9b8-b7ca7d5efd27> a bdqffdq:ActedUpon ;
+    rdfs:label "Information Element ActedUpon dwc:minimumDepthInMeters" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/informationelement/version/fc3cb031-4e35-4b08-b9b8-b7ca7d5efd27-2023-09-18> ;
+    dcterms:modified "2023-09-18"^^xsd:date ;
+    owl:sameAs <urn:uuid:fc3cb031-4e35-4b08-b9b8-b7ca7d5efd27> ;
+    skos:prefLabel "Information Element ActedUpon dwc:minimumDepthInMeters" ;
+    bdqffdq:composedOf dwc:minimumDepthInMeters .
+
+<https://rs.tdwg.org/bdqtest/specification/16e40618-e9bd-479a-b1e8-8aee3467109f> a bdqffdq:Specification ;
+    rdfs:label "Specification for: AMENDMENT_DATEIDENTIFIED_STANDARDIZED" ;
+    dcterms:description "INTERNAL_PREREQUISITES_NOT_MET if dwc:dateIdentified is bdqval:Empty; AMENDED if the value of dwc:dateIdentified is not a properly formatted ISO 8601 date but is unambiguous and altered to be a valid ISO 8601 date; otherwise NOT_AMENDED." ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/specification/version/16e40618-e9bd-479a-b1e8-8aee3467109f-2024-09-16> ;
+    dcterms:modified "2024-09-16"^^xsd:date ;
+    owl:sameAs <urn:uuid:16e40618-e9bd-479a-b1e8-8aee3467109f> ;
+    skos:example "dwc:dateIdentified=\"2021-28-10\": Response.status=AMENDED, Response.result=dwc:dateIdentified=\"2021-10-28\", Response.comment=\"dwc:dateIdentified assuming dwc:year, dwc:day and dwc:month\"",
+        "dwc:dateIdentified=\"21-10-28\": Response.status=NOT_AMENDED, Response.result=, Response.comment=\"dwc:dateIdentified contains ambiguous values. It could be dd-mm-yy or yy-mm-dd\"" ;
+    bdqffdq:hasAuthoritiesDefaults "" ;
+    bdqffdq:hasExpectedResponse "INTERNAL_PREREQUISITES_NOT_MET if dwc:dateIdentified is bdqval:Empty; AMENDED if the value of dwc:dateIdentified is not a properly formatted ISO 8601 date but is unambiguous and altered to be a valid ISO 8601 date; otherwise NOT_AMENDED." .
+
+<https://rs.tdwg.org/bdqtest/specification/2c5dbdbb-feab-474c-bcca-bf6d1b90ae66> a bdqffdq:Specification ;
+    rdfs:label "Specification for: VALIDATION_MONTH_STANDARD" ;
+    dcterms:description "INTERNAL_PREREQUISITES_NOT_MET if dwc:month is bdqval:Empty; COMPLIANT if the value of dwc:month is interpretable as an integer between 1 and 12 inclusive; otherwise NOT_COMPLIANT" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/specification/version/2c5dbdbb-feab-474c-bcca-bf6d1b90ae66-2023-09-18> ;
+    dcterms:modified "2023-09-18"^^xsd:date ;
+    owl:sameAs <urn:uuid:2c5dbdbb-feab-474c-bcca-bf6d1b90ae66> ;
+    skos:example "dwc:month=\"10\": Response.status=RUN_HAS_RESULT, Response.result=COMPLIANT, Response.comment=\"dwc:month is in range\"",
+        "dwc:month=\"v\": Response.status=RUN_HAS_RESULT, Response.result=NOT_COMPLIANT, Response.comment=\"dwc:month is ambiguous as \"v\" or \"5\"\"" ;
+    bdqffdq:hasAuthoritiesDefaults "" ;
+    bdqffdq:hasExpectedResponse "INTERNAL_PREREQUISITES_NOT_MET if dwc:month is bdqval:Empty; COMPLIANT if the value of dwc:month is interpretable as an integer between 1 and 12 inclusive; otherwise NOT_COMPLIANT" .
+
+<https://rs.tdwg.org/bdqtest/specification/f3e03531-7ee5-4721-aae2-f554389e0544> a bdqffdq:Specification ;
+    rdfs:label "Specification for: VALIDATION_MINDEPTH_INRANGE" ;
+    dcterms:description "INTERNAL_PREREQUISITES_NOT_MET if dwc:minimumDepthInMeters is bdqval:Empty, or the value is not interpretable as number greater than or equal to zero; COMPLIANT if the value of dwc:minimumDepthInMeters is within the range of bdqval:minimumValidDepthInMeters to bdqval:maximumValidDepthInMeters inclusive; otherwise NOT_COMPLIANT bdqval:minimumValidDepthInMeters default = \"0\",bdqval:maximumValidDepthInMeters default = \"11000\"" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/specification/version/f3e03531-7ee5-4721-aae2-f554389e0544-2026-11-21> ;
+    dcterms:modified "2026-11-21"^^xsd:date ;
+    owl:sameAs <urn:uuid:f3e03531-7ee5-4721-aae2-f554389e0544> ;
+    skos:example "dwc:minimumDepthInMeters=\"1\": Response.status=RUN_HAS_RESULT, Response.result=COMPLIANT, Response.comment=\"dwc:minimumDepthInMeters is in range\"",
+        "dwc:minimumDepthInMeters=\"12000\": Response.status=RUN_HAS_RESULT, Response.result=NOT_COMPLIANT, Response.comment=\"dwc:minimumDepthInMeters is not in range\"" ;
+    bdqffdq:hasArgument <https://rs.tdwg.org/bdqtest/argument/9f12e2c3-17ac-42c0-91f4-c40a02d3f133>,
+        <https://rs.tdwg.org/bdqtest/argument/d23e61b3-07b6-4326-bac2-1457b030efef> ;
+    bdqffdq:hasAuthoritiesDefaults "bdqval:minimumValidDepthInMeters default = \"0\",bdqval:maximumValidDepthInMeters default = \"11000\"" ;
+    bdqffdq:hasExpectedResponse "INTERNAL_PREREQUISITES_NOT_MET if dwc:minimumDepthInMeters is bdqval:Empty, or the value is not interpretable as number greater than or equal to zero; COMPLIANT if the value of dwc:minimumDepthInMeters is within the range of bdqval:minimumValidDepthInMeters to bdqval:maximumValidDepthInMeters inclusive; otherwise NOT_COMPLIANT" .
+
+bdqtest:01c6dafa-0886-4b7e-9881-2c3018c98bdc a bdqffdq:Validation ;
+    rdfs:label "VALIDATION_MONTH_STANDARD" ;
+    dcterms:description "Is the value of dwc:month interpretable as an integer between 1 and 12 inclusive?" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/01c6dafa-0886-4b7e-9881-2c3018c98bdc-2026-11-20> ;
+    dcterms:modified "2026-11-20"^^xsd:date ;
+    owl:sameAs <urn:uuid:01c6dafa-0886-4b7e-9881-2c3018c98bdc> ;
+    skos:historyNote "https://github.com/tdwg/bdq/issues/126" ;
+    skos:note "" ;
+    skos:prefLabel "Validation dwc:month Standard for SingleRecord" ;
+    bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/a16e8cb6-dbf5-44a9-becc-8bef83a37456> ;
+    bdqffdq:hasCriterion bdqcrit:Standard ;
+    bdqffdq:hasDataQualityDimension bdqdim:Conformance ;
+    bdqffdq:hasDateLastUpdated "2023-09-18"^^xsd:date ;
+    bdqffdq:hasResourceType bdqffdq:SingleRecord .
+
+bdqtest:04b2c8f3-c71b-4e95-8e43-f70374c5fb92 a bdqffdq:Validation ;
+    rdfs:label "VALIDATION_MINDEPTH_INRANGE" ;
+    dcterms:description "Is the value of dwc:minimumDepthInMeters within the Parameter range?" ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/04b2c8f3-c71b-4e95-8e43-f70374c5fb92-2026-11-21> ;
+    dcterms:modified "2026-11-21"^^xsd:date ;
+    dcterms:references <https://doi.org/10.15468/doc-gg7h-s853>,
+        <https://en.wikipedia.org/wiki/Extreme_points_of_Earth> ;
+    owl:sameAs <urn:uuid:04b2c8f3-c71b-4e95-8e43-f70374c5fb92> ;
+    skos:historyNote "https://github.com/tdwg/bdq/issues/107" ;
+    skos:note "The Challenger Deep in the Mariana Trench is the deepest known point in Earth's oceans at 10,994 meters below sea level. We have rounded up bdqval:maximumValidDepthInMeters." ;
+    skos:prefLabel "Validation dwc:minimumDepthInMeters In Range for SingleRecord" ;
+    bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/fc3cb031-4e35-4b08-b9b8-b7ca7d5efd27> ;
+    bdqffdq:hasCriterion bdqcrit:InRange ;
+    bdqffdq:hasDataQualityDimension bdqdim:Conformance ;
+    bdqffdq:hasDateLastUpdated "2023-09-18"^^xsd:date ;
+    bdqffdq:hasResourceType bdqffdq:SingleRecord .
+
+bdqtest:39bb2280-1215-447b-9221-fd13bc990641 a bdqffdq:Amendment ;
+    rdfs:label "AMENDMENT_DATEIDENTIFIED_STANDARDIZED" ;
+    dcterms:description "Proposes an amendment to the value of dwc:dateIdentified to a valid ISO date." ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/39bb2280-1215-447b-9221-fd13bc990641-2026-11-20> ;
+    dcterms:modified "2026-11-20"^^xsd:date ;
+    dcterms:references <https://en.wikipedia.org/wiki/ISO_8601>,
+        <https://www.iso.org/obp/ui/>,
+        <https://www.loc.gov/standards/datetime/> ;
+    owl:sameAs <urn:uuid:39bb2280-1215-447b-9221-fd13bc990641> ;
+    skos:historyNote "https://github.com/tdwg/bdq/issues/26" ;
+    skos:note "We reference Wikipedia for the ISO standard because the standard documents are not free." ;
+    skos:prefLabel "Amendment dwc:dateIdentified Standard for SingleRecord" ;
+    bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/e4f1fc86-c84d-4e92-9cf2-5250f243b371> ;
+    bdqffdq:hasDataQualityDimension bdqdim:Conformance ;
+    bdqffdq:hasDateLastUpdated "2024-09-16"^^xsd:date ;
+    bdqffdq:hasEnhancement bdqenh:Standardized ;
+    bdqffdq:hasResourceType bdqffdq:SingleRecord .
+
+bdqval:maximumValidDepthInMeters a bdqffdq:Parameter .
+
+bdqval:minimumValidDepthInMeters a bdqffdq:Parameter .
+
