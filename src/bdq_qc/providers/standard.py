@@ -6,12 +6,17 @@ owning one bounded single-flight cache (never wrapped in another cache).
 Construction performs no network I/O. Domain steps add their providers with
 :func:`register_standard_provider`. Build one context per worker process.
 
+A Test that is not bound to a context needs none of this: it calls
+:func:`default_provider`, which builds the named provider on first use and
+shares it for the life of the process. No request is sent until a Test needs one.
+
 Development validation uses :func:`replay_context` instead: strict recorded
 responses with no network fallback. It is not an offline mode for datasets.
 """
 
+import contextlib
 import threading
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -103,6 +108,50 @@ def standard_context(
     built: dict[str, Provider] = {n: known[n](n, **options) for n in names}
     built.update(extra or {})
     return Context(built)
+
+
+_defaults: dict[str, Provider] = {}
+_default_options: dict[str, Any] = {}
+
+
+def default_provider(name: str) -> Provider:
+    """The process-wide cached live provider ``name`` (built on first use, no I/O).
+
+    This is what a Test not bound to a context consults. It raises
+    :class:`ConfigurationError` only for a name with no registered client.
+    """
+    with _lock:
+        found = _defaults.get(name)
+        if found is not None:
+            return found
+        builder = _builders.get(name)
+        if builder is None:
+            known = ", ".join(sorted(_builders)) or "none"
+            raise ConfigurationError(
+                f"no client for provider {name!r} in this library (known: {known})"
+            )
+        built = _defaults[name] = builder(name, **_default_options)
+        return built
+
+
+@contextlib.contextmanager
+def default_providers_override(**options: Any) -> Iterator[None]:
+    """Build the default providers with ``options`` (such as ``transport=``) inside the block.
+
+    For tests that exercise the unbound path without a network; the default
+    providers are discarded on entry and exit. Not for production use.
+    """
+    global _default_options
+    with _lock:
+        saved = _default_options
+        _default_options = dict(options)
+        _defaults.clear()
+    try:
+        yield
+    finally:
+        with _lock:
+            _default_options = saved
+            _defaults.clear()
 
 
 def replay_context(fixtures: Mapping[str, str | Path]) -> Context:

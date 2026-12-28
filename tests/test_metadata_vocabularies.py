@@ -7,7 +7,6 @@ import pytest
 
 from bdq_qc.ffdq import (
     ComplianceValue,
-    ConfigurationError,
     Context,
     Request,
     ResultState,
@@ -330,9 +329,33 @@ def test_authority_must_apply_to_the_term(bound, label, value):
         )
 
 
-def test_unbound_registry_reports_missing_provider():
-    with pytest.raises(ConfigurationError):
-        registry.get("VALIDATION_ESTABLISHMENTMEANS_STANDARD")("native")
+def test_unbound_test_resolves_its_own_provider():
+    from bdq_qc.providers import default_providers_override
+
+    replay = ReplayProvider.from_file(FIXTURE)
+    sent = []
+
+    def transport(request, timeout):
+        sent.append(request)
+        return replay.fetch(request)
+
+    with default_providers_override(transport=transport):
+        assert sent == []  # nothing is requested until a Test needs it
+        response = registry.get("VALIDATION_ESTABLISHMENTMEANS_STANDARD")("native")
+    assert response.result == ComplianceValue.COMPLIANT
+    assert sent
+
+
+def test_unbound_test_reports_a_service_failure_as_a_response():
+    from bdq_qc.providers import default_providers_override
+
+    def transport(request, timeout):
+        raise OSError("offline")
+
+    with default_providers_override(transport=transport, retries=0):
+        # a vocabulary no other test loads through the shared unbound registry
+        response = registry.get("VALIDATION_SEX_STANDARD")("male")
+    assert response.status == ResultState.EXTERNAL_PREREQUISITES_NOT_MET
 
 
 def test_parallel_equals_sequential(bound):
@@ -403,13 +426,29 @@ def test_runner_reports_unconfigured_providers(tmp_path, capsys):
     from bdq_qc.runner import main
 
     out = tmp_path / "o.jsonl"
-    assert main([str(_establishment_data(tmp_path)), "-o", str(out)], registry) == 1
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    args = [str(_establishment_data(tmp_path)), "-o", str(out), "--replay-dir", str(empty)]
+    assert main(args, registry) == 1  # a bound context is strict, with no fallback
     row = json.loads(out.read_text())
     assert (row["outcome"], row["code"]) == ("unconfigured", "provider_unconfigured")
     assert row["providers"] == ["gbif-vocabularies"]
-    assert "--replay-dir" in row["message"]
+    assert "--replay" in row["message"]
     err = capsys.readouterr().err
     assert "1 unconfigured" in err and "gbif-vocabularies" in err
+
+
+def test_runner_needs_no_provider_flags(tmp_path):
+    import json
+
+    from bdq_qc.providers import default_providers_override
+    from bdq_qc.runner import main
+
+    replay = ReplayProvider.from_file(FIXTURE)
+    out = tmp_path / "o.jsonl"
+    with default_providers_override(transport=lambda request, timeout: replay.fetch(request)):
+        assert main([str(_establishment_data(tmp_path)), "-o", str(out)], registry) == 0
+    assert json.loads(out.read_text())["outcome"] == "pass"
 
 
 def test_runner_replay_dir(tmp_path):

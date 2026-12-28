@@ -136,7 +136,13 @@ unchanged, because the Test itself evaluates `bdqval:Empty`), and leaves a
 Parameter at its default. Strings such as `[null]` are ordinary values; `bdq:`
 and `bdqval:` parameter prefixes are equivalent.
 
-Options: `-l LABEL` (repeatable) runs only those Tests' rows;
+A bare `bdq-run FILE` needs no provider options: each Test picks its source authority
+from its own `bdqval:sourceAuthority` parameter (the Test's default when the cell is empty:
+`CatalogOfLife:Latest`, `GBIF Vocabulary: Taxonomic Rank`, Getty TGN and so on) and asks
+the live, cached service itself.
+
+Options: `-l LABEL` (repeatable) runs only those Tests' rows. The next four options are
+strict development overrides, not needed for normal runs:
 `--replay NAME=FILE` answers provider `NAME` (for example `gbif-vocabularies`,
 `gbif-rank-vocabulary` or `catalogue-of-life`) from a recorded fixture such as
 `tests/fixtures/gbif_vocabularies.json` (one fixture per provider, strict: an
@@ -149,10 +155,10 @@ strict as `--replay` (no network fallback), and `--replay` and `--live` take pre
 `--summary FILE` writes cumulative, per-file and per-label counts as JSON;
 with several files the per-file counts are also printed to stderr.
 
-A Test whose providers are not configured is not run: its row is `unconfigured`
-(code `provider_unconfigured`, with the missing provider names in `providers`), counted
-separately in the summary, and a hint naming the options is printed to stderr. Configure the
-providers with `--replay`, `--replay-dir` or `--live`.
+A Test is `unconfigured` (code `provider_unconfigured`, the missing names in
+`providers`, counted separately in the summary, with a hint on stderr) only when the
+library has no client for a provider it needs, or when a replay/`--live` override was given
+and did not supply it: an override binds a strict context with no fallback to the network.
 
 A required argument with no column, a malformed response (not a `DQResponse`,
 or a result of the wrong shape), or an unexpected exception in a Test is
@@ -247,14 +253,28 @@ provider with timeouts and bounded retries, a thread-safe LRU cache with
 single flight, and a recording tool and replay provider for recorded
 service responses. `examples/` holds a minimal Test and execution framework.
 
-For arbitrary datasets, build a cached live context and check it before running:
+Source authority and transport are separate. The **source authority** is a parameter
+value (`bdqval:sourceAuthority`) that the Test itself interprets, falling back to its
+default when it is absent or empty; callers never choose it. The **transport** is how
+requests are made. A Test that is not bound to a context resolves its own cached live
+client on first use (no network at import or discovery), so a library user simply calls
+the Test:
 
 ```python
 from bdq_qc.ffdq import discover
+
+registry = discover()  # unbound: each Test uses its own cached live providers
+registry.run_test("VALIDATION_KINGDOM_FOUND", {"dwc:kingdom": "Animalia"})
+```
+
+Binding a context is a strict override for development and embedding (recorded replay,
+fake transports, pooled workers); with a bound context there is no fallback to the live
+services:
+
+```python
 from bdq_qc.providers import standard_context
 
-registry = discover()  # unbound: metadata only, no I/O
-context = standard_context()  # per process; no network at construction
+context = standard_context(transport=fake)  # per process; no network at construction
 registry.check_providers(context)  # ConfigurationError names missing providers
 bound = registry.bind(context)
 ```
@@ -264,6 +284,7 @@ labels)` report provider names without running a Test; `registry.info(label)
 .providers` gives one Test's. `register_standard_provider(name, builder)` adds
 a provider to the factory, and `standard_context(transport=...)` accepts a fake
 transport. `replay_context({name: fixture})` is strict development-only replay.
+`requires=` metadata is informational: the providers a Test may touch.
 
 ## Dependencies, versions and benchmark
 
