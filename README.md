@@ -2,7 +2,7 @@
 
 A Python implementation of the BDQ quality Tests, reimplementing the
 FilteredPush event date, scientific name, georeferencing, and
-record/occurrence quality libraries. The registry currently contains 95
+record/occurrence quality libraries. The registry currently contains 98
 SingleRecord Tests and all 144 MultiRecord Measures; later implementation
 steps cover the remaining SingleRecord Tests.
 
@@ -171,7 +171,7 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Ninety-five SingleRecord Tests are implemented so far. The nine TIME Validations,
+Ninety-eight SingleRecord Tests are implemented so far. The nine TIME Validations,
 the two Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`
 and the four `dwc:eventDate` Tests (standard, in range, standardized, duration in
 seconds), the four `dwc:eventDate` construction Amendments, `VALIDATION_EVENT_CONSISTENT` and the three `dwc:dateIdentified` Tests (standard, in range, standardized) (`bdq_qc.date`) cover presence, day, month, year, day-of-year, eventDate and dateIdentified. In the
@@ -197,7 +197,10 @@ latitude, longitude, uncertainty, depth and elevation range Tests, `VALIDATION_C
 the min-less-than-max depth and elevation Tests, `VALIDATION_COUNTRYCODE_STANDARD` and the
 geodetic datum Tests (`VALIDATION_GEODETICDATUM_STANDARD`,
 `AMENDMENT_GEODETICDATUM_STANDARDIZED`, `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT`, with the
-EPSG tables bundled as data). Numbers are read as Java does
+EPSG tables bundled as data) and the three Amendments from verbatim values
+(`AMENDMENT_COORDINATES_FROM_VERBATIM`, `AMENDMENT_MINDEPTHMAXDEPTH_FROM_VERBATIM`,
+`AMENDMENT_MINELEVATIONMAXELEVATION_FROM_VERBATIM`; their numbers are written as Java's
+`Double.toString` does, and Java's thousands separators are not copied). Numbers are read as Java does
 (ASCII digits, `.` and `-` only):
 
 ```python
@@ -208,7 +211,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 15 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 12 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the
