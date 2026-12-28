@@ -1,0 +1,245 @@
+{"test": "DAY", "arg": null, "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "DAY", "arg": "", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "DAY", "arg": "  ", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "DAY", "arg": "\u0000", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "DAY", "arg": "\u000e\u000f", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "DAY", "arg": "1", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "01", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "001", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "9", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "09", "java": "AMENDED {\"dwc:day\": \"9\"}"}
+{"test": "DAY", "arg": "10", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "28", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "29", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "31", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "32", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "0", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "00", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "-1", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "+5", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "-0", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "12", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "13", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "99", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "100", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1.0", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "29.0", "java": "AMENDED {\"dwc:day\": \"29\"}"}
+{"test": "DAY", "arg": "31.0", "java": "AMENDED {\"dwc:day\": \"31\"}"}
+{"test": "DAY", "arg": "31.5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1.5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1E1", "java": "AMENDED {\"dwc:day\": \"10\"}"}
+{"test": "DAY", "arg": "1e1", "java": "AMENDED {\"dwc:day\": \"10\"}"}
+{"test": "DAY", "arg": "1E2", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "3.0E0", "java": "AMENDED {\"dwc:day\": \"3\"}"}
+{"test": "DAY", "arg": " 5 ", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "5 ", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "\t7", "java": "AMENDED {\"dwc:day\": \"7\"}"}
+{"test": "DAY", "arg": "7\n", "java": "AMENDED {\"dwc:day\": \"7\"}"}
+{"test": "DAY", "arg": "2147483647", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "2147483648", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "-2147483648", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "99999999999", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "\u0663", "java": "AMENDED {\"dwc:day\": \"3\"}", "python": "NOT_AMENDED", "note": "non-ASCII digits are not an integer"}
+{"test": "DAY", "arg": "\uff13", "java": "AMENDED {\"dwc:day\": \"3\"}", "python": "NOT_AMENDED", "note": "non-ASCII digits are not an integer"}
+{"test": "DAY", "arg": "1st", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "2nd", "java": "AMENDED {\"dwc:day\": \"2\"}"}
+{"test": "DAY", "arg": "2nd.", "java": "AMENDED {\"dwc:day\": \"2\"}"}
+{"test": "DAY", "arg": "3rd", "java": "AMENDED {\"dwc:day\": \"3\"}"}
+{"test": "DAY", "arg": "4th", "java": "AMENDED {\"dwc:day\": \"4\"}"}
+{"test": "DAY", "arg": "11th", "java": "AMENDED {\"dwc:day\": \"11\"}"}
+{"test": "DAY", "arg": "12th", "java": "AMENDED {\"dwc:day\": \"12\"}"}
+{"test": "DAY", "arg": "21st", "java": "AMENDED {\"dwc:day\": \"21\"}"}
+{"test": "DAY", "arg": "23rd", "java": "AMENDED {\"dwc:day\": \"23\"}"}
+{"test": "DAY", "arg": "31st", "java": "AMENDED {\"dwc:day\": \"31\"}"}
+{"test": "DAY", "arg": "32nd", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "0th", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "99th", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "5th Friday", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "5th Fri.", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "23rd Friday", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1st of May", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "1st May", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "12 January", "java": "AMENDED {\"dwc:day\": \"12\"}"}
+{"test": "DAY", "arg": "3.", "java": "AMENDED {\"dwc:day\": \"3\"}"}
+{"test": "DAY", "arg": "5,", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "5)", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "(5)", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "#5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "day 5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "day5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "5day", "java": "AMENDED {\"dwc:day\": \"5\"}"}
+{"test": "DAY", "arg": "IV", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "X", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "?", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "x", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "o1", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "O1", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "Feb.", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "one", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "One", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "ONE", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": " one ", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "twenty one", "java": "AMENDED {\"dwc:day\": \"21\"}"}
+{"test": "DAY", "arg": "Twenty-one", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "twentyone", "java": "AMENDED {\"dwc:day\": \"21\"}"}
+{"test": "DAY", "arg": "twentyfirst", "java": "AMENDED {\"dwc:day\": \"21\"}"}
+{"test": "DAY", "arg": "first", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "First", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "twelfth", "java": "AMENDED {\"dwc:day\": \"12\"}"}
+{"test": "DAY", "arg": "eleventh", "java": "AMENDED {\"dwc:day\": \"11\"}"}
+{"test": "DAY", "arg": "thirtyfirst", "java": "AMENDED {\"dwc:day\": \"31\"}"}
+{"test": "DAY", "arg": "thirtysecond", "java": "AMENDED {\"dwc:day\": \"32\"}", "python": "NOT_AMENDED", "note": "the specification limits the day to 1 to 31"}
+{"test": "DAY", "arg": "thirtytwo", "java": "AMENDED {\"dwc:day\": \"32\"}", "python": "NOT_AMENDED", "note": "the specification limits the day to 1 to 31"}
+{"test": "DAY", "arg": "thirtyeth", "java": "AMENDED {\"dwc:day\": \"30\"}"}
+{"test": "DAY", "arg": "twenteth", "java": "AMENDED {\"dwc:day\": \"21\"}", "python": "NOT_AMENDED", "note": "a misspelling that Java maps to 21 is not unambiguous"}
+{"test": "DAY", "arg": "twentieth", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "thirtieth", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "ten", "java": "AMENDED {\"dwc:day\": \"10\"}"}
+{"test": "DAY", "arg": "zero", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "null", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "NULL", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "none", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "-", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1-2", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1/2", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1 2", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1.2.3", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "12th.", "java": "AMENDED {\"dwc:day\": \"12\"}"}
+{"test": "DAY", "arg": "12th,", "java": "AMENDED {\"dwc:day\": \"12\"}"}
+{"test": "DAY", "arg": "1,5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1_000", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "0x1F", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1d", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "1f", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "DAY", "arg": "NaN", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "Infinity", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "\u0130", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "3rd\n", "java": "AMENDED {\"dwc:day\": \"3\"}"}
+{"test": "DAY", "arg": "1st.5", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "th", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "st1", "java": "NOT_AMENDED"}
+{"test": "DAY", "arg": "1stst", "java": "AMENDED {\"dwc:day\": \"1\"}"}
+{"test": "MONTH", "arg": null, "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "MONTH", "arg": "", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "MONTH", "arg": "  ", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "MONTH", "arg": "\u0000", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "MONTH", "arg": "\u000e\u000f", "java": "INTERNAL_PREREQUISITES_NOT_MET"}
+{"test": "MONTH", "arg": "1", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "01", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "001", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "9", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "09", "java": "AMENDED {\"dwc:month\": \"9\"}"}
+{"test": "MONTH", "arg": "10", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "12", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "13", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "0", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "00", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "-1", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "+5", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "100", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "1414", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "1.0", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "12.0", "java": "AMENDED {\"dwc:month\": \"12\"}"}
+{"test": "MONTH", "arg": "4.0E0", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "1.5", "java": "AMENDED {\"dwc:month\": \"15\"}", "python": "NOT_AMENDED", "note": "Java removes every period and comma (1.5 becomes 15, 4,5 becomes 45, 1.0. becomes 10); only trailing ones are removed here"}
+{"test": "MONTH", "arg": " 5 ", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "5 ", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "\t7", "java": "AMENDED {\"dwc:month\": \"7\"}"}
+{"test": "MONTH", "arg": "7\n", "java": "AMENDED {\"dwc:month\": \"7\"}"}
+{"test": "MONTH", "arg": "2147483648", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "\u0663", "java": "AMENDED {\"dwc:month\": \"3\"}", "python": "NOT_AMENDED", "note": "non-ASCII digits are not an integer"}
+{"test": "MONTH", "arg": "\uff14", "java": "AMENDED {\"dwc:month\": \"4\"}", "python": "NOT_AMENDED", "note": "non-ASCII digits are not an integer"}
+{"test": "MONTH", "arg": "I", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "II", "java": "AMENDED {\"dwc:month\": \"2\"}"}
+{"test": "MONTH", "arg": "III", "java": "AMENDED {\"dwc:month\": \"3\"}"}
+{"test": "MONTH", "arg": "IV", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "V", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "VI", "java": "AMENDED {\"dwc:month\": \"6\"}"}
+{"test": "MONTH", "arg": "VII", "java": "AMENDED {\"dwc:month\": \"7\"}"}
+{"test": "MONTH", "arg": "VIII", "java": "AMENDED {\"dwc:month\": \"8\"}"}
+{"test": "MONTH", "arg": "IX", "java": "AMENDED {\"dwc:month\": \"9\"}"}
+{"test": "MONTH", "arg": "X", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "XI", "java": "AMENDED {\"dwc:month\": \"11\"}"}
+{"test": "MONTH", "arg": "XII", "java": "AMENDED {\"dwc:month\": \"12\"}"}
+{"test": "MONTH", "arg": "XIII", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "i", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "iv", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "Iv", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "ix", "java": "AMENDED {\"dwc:month\": \"9\"}"}
+{"test": "MONTH", "arg": "xi", "java": "AMENDED {\"dwc:month\": \"11\"}"}
+{"test": "MONTH", "arg": "xii", "java": "AMENDED {\"dwc:month\": \"12\"}"}
+{"test": "MONTH", "arg": "IV.", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "iv.", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "I,", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "V ", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "  X", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "XIV", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "IIII", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "VV", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "one", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "One", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "two", "java": "AMENDED {\"dwc:month\": \"2\"}"}
+{"test": "MONTH", "arg": "three", "java": "AMENDED {\"dwc:month\": \"3\"}"}
+{"test": "MONTH", "arg": "four", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "five", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "six", "java": "AMENDED {\"dwc:month\": \"6\"}"}
+{"test": "MONTH", "arg": "seven", "java": "AMENDED {\"dwc:month\": \"7\"}"}
+{"test": "MONTH", "arg": "eight", "java": "AMENDED {\"dwc:month\": \"8\"}"}
+{"test": "MONTH", "arg": "nine", "java": "AMENDED {\"dwc:month\": \"9\"}"}
+{"test": "MONTH", "arg": "ten", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "eleven", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "twelve", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Ten", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "TEN", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "1st", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Jan", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Jan.", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "January", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "JAn.", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Feb.", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "F\u00e9vrier", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Fevrier", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Ma", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "March", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Mar", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "May", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Sept", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "Dec", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "sept.", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "5\u6708", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "\u67085", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "\u5341", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "\u5341\u4e00", "java": "AMENDED {\"dwc:month\": \"11\"}"}
+{"test": "MONTH", "arg": "\u5341\u4e8c", "java": "AMENDED {\"dwc:month\": \"12\"}"}
+{"test": "MONTH", "arg": "\u5341\u4e09", "java": "AMENDED {\"dwc:month\": \"103\"}", "python": "NOT_AMENDED", "note": "Java skips the range check: the specification requires a month from 1 to 12"}
+{"test": "MONTH", "arg": "\u4e09", "java": "AMENDED {\"dwc:month\": \"3\"}"}
+{"test": "MONTH", "arg": "\u56db", "java": "AMENDED {\"dwc:month\": \"4\"}"}
+{"test": "MONTH", "arg": "\u4e00", "java": "AMENDED {\"dwc:month\": \"1\"}"}
+{"test": "MONTH", "arg": "\u4e8c", "java": "AMENDED {\"dwc:month\": \"2\"}"}
+{"test": "MONTH", "arg": "\u4e94", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "\u516d", "java": "AMENDED {\"dwc:month\": \"6\"}"}
+{"test": "MONTH", "arg": "\u4e03", "java": "AMENDED {\"dwc:month\": \"7\"}"}
+{"test": "MONTH", "arg": "\u516b", "java": "AMENDED {\"dwc:month\": \"8\"}"}
+{"test": "MONTH", "arg": "\u4e5d", "java": "AMENDED {\"dwc:month\": \"9\"}"}
+{"test": "MONTH", "arg": "\u4e94\u6708", "java": "AMENDED {\"dwc:month\": \"5\"}"}
+{"test": "MONTH", "arg": "\u5341\u6708", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "\u5341\u4e00\u6708", "java": "AMENDED {\"dwc:month\": \"11\"}"}
+{"test": "MONTH", "arg": "\u5341\u4e8c\u6708", "java": "AMENDED {\"dwc:month\": \"12\"}"}
+{"test": "MONTH", "arg": "0\u6708", "java": "AMENDED {\"dwc:month\": \"0\"}", "python": "NOT_AMENDED", "note": "Java skips the range check: the specification requires a month from 1 to 12"}
+{"test": "MONTH", "arg": "13\u6708", "java": "AMENDED {\"dwc:month\": \"13\"}", "python": "NOT_AMENDED", "note": "Java skips the range check: the specification requires a month from 1 to 12"}
+{"test": "MONTH", "arg": "?", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "x", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "null", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "NULL", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "1-2", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "4/5", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "4,5", "java": "AMENDED {\"dwc:month\": \"45\"}", "python": "NOT_AMENDED", "note": "Java removes every period and comma (1.5 becomes 15, 4,5 becomes 45, 1.0. becomes 10); only trailing ones are removed here"}
+{"test": "MONTH", "arg": "1.0.", "java": "AMENDED {\"dwc:month\": \"10\"}", "python": "AMENDED {\"dwc:month\": \"1\"}", "note": "Java removes every period and comma (1.5 becomes 15, 4,5 becomes 45, 1.0. becomes 10); only trailing ones are removed here"}
+{"test": "MONTH", "arg": "X.", "java": "AMENDED {\"dwc:month\": \"10\"}"}
+{"test": "MONTH", "arg": "4.5", "java": "AMENDED {\"dwc:month\": \"45\"}", "python": "NOT_AMENDED", "note": "Java removes every period and comma (1.5 becomes 15, 4,5 becomes 45, 1.0. becomes 10); only trailing ones are removed here"}
+{"test": "MONTH", "arg": "5th", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "V\u6708", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "\u2173", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "\u2163", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "\u0130", "java": "NOT_AMENDED"}
+{"test": "MONTH", "arg": "\u0131v", "java": "AMENDED {\"dwc:month\": \"4\"}"}
