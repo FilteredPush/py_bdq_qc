@@ -38,6 +38,13 @@ from .data import read_rows
 
 REQUIRED_COLUMNS = ("Label", "Response.status", "Response.result")
 IDENTIFYING_COLUMNS = ("LineNumber", "dataID")
+REPLAY_FIXTURES = {
+    "gbif_vocabularies.json": "gbif-vocabularies",
+    "gbif_rank_vocabulary.json": "gbif-rank-vocabulary",
+    "name_catalogue_of_life.json": "catalogue-of-life",
+    "name_worms.json": "worms",
+    "name_irmng.json": "irmng",
+}
 
 
 def _column(row: Mapping[str, str], term: str) -> str | None:
@@ -134,9 +141,11 @@ def _problem(record: dict[str, str], outcome: str, code: str, message: str = "")
 def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
     """Run one validation-data row; failures of the implementation are reported, not raised.
 
-    The outcome is pass, fail, unsupported, unimplemented or error. Every
+    The outcome is pass, fail, unsupported, unimplemented, unconfigured or error. Every
     outcome other than pass and fail has a stable ``code``: no_implementation,
-    not_implemented, missing_column, malformed_input, exception, malformed_response or defect.
+    not_implemented, provider_unconfigured, missing_column, malformed_input, exception,
+    malformed_response or defect. An unconfigured row names the missing providers in
+    ``providers``; the Test is not run.
     """
     for column in ("Response.status", "Response.result"):
         if column not in row:
@@ -145,6 +154,17 @@ def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
     function = registry.get(row["Label"])
     if function is None:
         return _problem(record, "unsupported", "no_implementation")
+    absent = registry.missing_providers(labels=[row["Label"]])
+    if absent:
+        result = _problem(
+            record,
+            "unconfigured",
+            "provider_unconfigured",
+            f"requires provider(s) {', '.join(absent)}; supply with --replay NAME=FILE, "
+            "--replay-dir DIR or --live NAME",
+        )
+        result["providers"] = list(absent)
+        return result
     try:
         kwargs, missing = bind(function, row)
     except ValueError as error:
@@ -180,11 +200,37 @@ def _summary_line(counts: Mapping[str, int]) -> str:
     return ", ".join(f"{count} {name}" for name, count in sorted(counts.items()))
 
 
-def _with_providers(registry: Registry, replay: Sequence[str], live: Sequence[str]) -> Registry:
-    """Bind the registry to recorded or live providers named on the command line."""
-    if not replay and not live:
+def _replay_dir(directory: str) -> dict[str, str]:
+    """Map provider names to the standard fixture files present in ``directory``."""
+    folder = Path(directory)
+    if not folder.is_dir():
+        raise ValueError(f"--replay-dir {directory!r} is not a directory")
+    return {
+        name: str(folder / file)
+        for file, name in REPLAY_FIXTURES.items()
+        if (folder / file).is_file()
+    }
+
+
+def _with_providers(
+    registry: Registry,
+    replay: Sequence[str],
+    live: Sequence[str],
+    replay_dir: str | None = None,
+) -> Registry:
+    """Bind the registry to recorded or live providers named on the command line.
+
+    Replay is strict: a request that was not recorded fails and never reaches the
+    network. ``--replay`` and ``--live`` take precedence over ``--replay-dir``.
+    """
+    if not replay and not live and not replay_dir:
         return registry
     providers: dict[str, Provider] = {}
+    if replay_dir:
+        explicit = {item.partition("=")[0] for item in (*replay, *live)}
+        for name, path in _replay_dir(replay_dir).items():
+            if name not in explicit:
+                providers[name] = ReplayProvider.from_file(path)
     for item in replay:
         name, separator, path = item.partition("=")
         if not separator or not name or not path:
@@ -217,6 +263,13 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         help="answer provider NAME from a recorded fixture; repeatable (the default for tests)",
     )
     parser.add_argument(
+        "--replay-dir",
+        metavar="DIR",
+        help="answer each provider from its standard fixture file in DIR ("
+        + ", ".join(f"{f} for {n}" for f, n in REPLAY_FIXTURES.items())
+        + "); strict like --replay; --replay and --live take precedence",
+    )
+    parser.add_argument(
         "--live",
         action="append",
         default=[],
@@ -226,7 +279,7 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
     args = parser.parse_args(argv)
     try:
         registry = registry if registry is not None else discover()
-        registry = _with_providers(registry, args.replay, args.live)
+        registry = _with_providers(registry, args.replay, args.live, args.replay_dir)
         known = {test.label for test in standard_tests()} | set(registry.labels())
         unknown = sorted(set(args.label) - known)
         if unknown:
@@ -235,6 +288,7 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         total: Counter[str] = Counter()
         by_file: dict[str, Counter[str]] = {}
         by_label: dict[str, Counter[str]] = {}
+        unconfigured: set[str] = set()
         with contextlib.ExitStack() as stack:
             output = (
                 stack.enter_context(open(args.output, "w", encoding="utf-8"))
@@ -253,6 +307,7 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
                         by_label.setdefault(row["Label"], Counter()),
                     ):
                         counts[result["outcome"]] += 1
+                    unconfigured.update(result.get("providers", ()))
                     output.write(json.dumps(result) + "\n")
         if selected and not total:
             raise ValueError("no rows for the selected label(s) in " + ", ".join(args.csv))
@@ -276,6 +331,13 @@ def main(argv: Sequence[str] | None = None, registry: Registry | None = None) ->
         for name, counts in by_file.items():
             print(f"bdq-run: {name}: {_summary_line(counts)}", file=sys.stderr)
     print("bdq-run: " + _summary_line(total), file=sys.stderr)
+    if unconfigured:
+        print(
+            "bdq-run: unconfigured rows need provider(s) "
+            + ", ".join(sorted(unconfigured))
+            + "; supply them with --replay NAME=FILE, --replay-dir DIR or --live NAME",
+            file=sys.stderr,
+        )
     return int(set(total) != {"pass"})
 
 
