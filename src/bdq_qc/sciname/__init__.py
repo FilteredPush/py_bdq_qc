@@ -1,7 +1,7 @@
 """Scientific-name quality checks."""
 
 from bdq_qc.ffdq import Registry
-from bdq_qc.sciname import identifier, notempty
+from bdq_qc.sciname import identifier, notempty, polynomial
 
 registry = Registry()
 for _function in (
@@ -13,6 +13,7 @@ for _function in (
     notempty.validation_scientificnameid_notempty,
     notempty.validation_taxon_notempty,
     notempty.validation_taxonrank_notempty,
+    polynomial.validation_polynomial_consistent,
 ):
     registry.register(_function)
 del _function
