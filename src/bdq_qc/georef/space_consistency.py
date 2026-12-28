@@ -1,0 +1,456 @@
+"""The spatial consistency Tests of the SPACE domain (Step 16a).
+
+Java reference: ``DwCGeoRefDQ`` (``validationCoordinatesCountrycodeConsistent``,
+``validationCoordinatesStateprovinceConsistent``, ``validationCoordinatesTerrestrialmarine``,
+``issueCoordinatesCenterofcountry``) over ``util/GEOUtil`` and ``util/GISDataLoader``. The
+datasets and their queries are in ``geodata``; they are downloaded, not shipped. Where the Java
+code differs from the Tests' text, see the discrepancies recorded in ``IMPLEMENTATION_PLAN.md``
+(Step 16a).
+"""
+
+from collections.abc import Callable
+from typing import Annotated, Any
+
+from bdq_qc.ffdq import (
+    ActedUpon,
+    ComplianceValue,
+    Consulted,
+    Context,
+    DQResponse,
+    IssueValue,
+    Parameter,
+    ResultState,
+    ServiceUnavailable,
+    is_empty,
+    issue,
+    validation,
+)
+from bdq_qc.georef import countrylookup, geodata
+from bdq_qc.georef.geodata import CqlError
+from bdq_qc.georef.javanum import parse_double
+from bdq_qc.georef.source_authority import Authority, parse_authority
+from bdq_qc.georef.worms_habitat import habitat_of
+from bdq_qc.sciname.authority import UnsupportedAuthority, parse_source
+from bdq_qc.sciname.resolution import split_name_authorship
+
+_VERSION = "https://rs.tdwg.org/bdqtest/terms/version/{guid}-{date}"
+_EXTERNAL = ResultState.EXTERNAL_PREREQUISITES_NOT_MET
+_INTERNAL = ResultState.INTERNAL_PREREQUISITES_NOT_MET
+_RESULT = ResultState.RUN_HAS_RESULT
+_COUNTRY_AUTHORITY = "10m-admin-1 boundaries UNION with Exclusive Economic Zones"
+_STATE_AUTHORITY = "10m-admin-1 boundaries"
+_CENTROID_AUTHORITY = "GBIF Catalogue of Country Centroides"
+_DEFAULT_BUFFER = "3000"
+_STATE_FIELDS = ("name", "name_alt", "name_local", "gn_name", "gns_name")
+_STATE_PREFIX_FIELDS = ("woe_label", "woe_name")
+
+
+def _external(comment: str) -> DQResponse[Any]:
+    return DQResponse(_EXTERNAL, None, comment)
+
+
+def _internal(comment: str) -> DQResponse[Any]:
+    return DQResponse(_INTERNAL, None, comment)
+
+
+def _compliant(compliant: bool, comment: str) -> DQResponse[ComplianceValue]:
+    value = ComplianceValue.COMPLIANT if compliant else ComplianceValue.NOT_COMPLIANT
+    return DQResponse(_RESULT, value, comment)
+
+
+def _authority(text: str | None, default: str) -> Authority | None:
+    return parse_authority(default if text is None or is_empty(text) else text)
+
+
+def _buffer_km(text: str | None) -> float:
+    """Java's buffer in kilometres: the parsed metres / 1000, 3 km where unreadable."""
+    try:
+        return parse_double(_DEFAULT_BUFFER if text is None or is_empty(text) else text) / 1000.0
+    except ValueError:
+        return 3.0
+
+
+def _unavailable(error: ServiceUnavailable) -> DQResponse[Any]:
+    return _external(f"Spatial data not available: {error}")
+
+
+@validation(
+    label="VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT",
+    guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9",
+    version=_VERSION.format(guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9", date="2026-11-20"),
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
+    "INTERNAL_PREREQUISITES_NOT_MET if one or more of dwc:decimalLatitude, "
+    "dwc:decimalLongitude, or dwc:countryCode are bdqval:Empty or invalid; COMPLIANT "
+    "if the geographic coordinates fall on or within the boundary defined by the union "
+    "of the boundary of the country from dwc:countryCode plus it's Exclusive Economic "
+    "Zone as found in the bdqval:sourceAuthority, if any, plus an exterior buffer "
+    "given by bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT "
+    'bdqval:sourceAuthority default = "10m-admin-1 boundaries UNION with Exclusive '
+    'Economic Zones" '
+    "{[https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/] "
+    "spatial UNION "
+    "[https://www.marineregions.org/downloads.php#marbound]},bdqval:spatialBufferInMeters "
+    'default = "3000"',
+)
+def validation_coordinatescountrycode_consistent(
+    decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
+    decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
+    country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
+    spatial_buffer_in_meters: Annotated[
+        str | None, Parameter("bdqval:spatialBufferInMeters")
+    ] = None,
+    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+) -> DQResponse[ComplianceValue]:
+    authority = _authority(source_authority, _COUNTRY_AUTHORITY)
+    if authority is None:
+        return _external("Invalid bdqval:sourceAuthority.")
+    buffer_km = _buffer_km(spatial_buffer_in_meters)
+    if is_empty(decimal_latitude):
+        return _internal("dwc:decimalLatitude is empty.")
+    if is_empty(decimal_longitude):
+        return _internal("dwc:decimalLongitude is empty.")
+    if country_code is None or is_empty(country_code):
+        return _internal("dwc:countryCode is empty.")
+    if authority is not Authority.ADM1_UNION_EEZ:
+        return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
+    code3 = countrylookup.lookup_code3(country_code)
+    if code3 is None:
+        return _internal(f"Unable to look up a country from dwc:countryCode [{country_code}].")
+    try:
+        latitude = parse_double(decimal_latitude or "")
+        longitude = parse_double(decimal_longitude or "")
+    except ValueError:
+        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
+    try:
+        layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
+    except ServiceUnavailable as error:
+        return _unavailable(error)
+    try:
+        among = layer.matching([("ISO_SOV1", code3)])
+        near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
+    except CqlError:
+        near = False
+    except ValueError as error:
+        return _external(f"The spatial query failed: {error}")
+    if near:
+        return _compliant(
+            True, "The coordinates lie within the country plus its exclusive economic zone."
+        )
+    return _compliant(
+        False,
+        f"The coordinates [{decimal_latitude}, {decimal_longitude}] lie outside the country "
+        f"[{country_code}] plus its exclusive economic zone.",
+    )
+
+
+@validation(
+    label="VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT",
+    guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c",
+    version=_VERSION.format(guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c", date="2026-11-20"),
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
+    "INTERNAL_PREREQUISITES_NOT_MET if the values of dwc:decimalLatitude or "
+    "dwc:decimalLongitude are bdqval:Empty or invalid, or dwc:stateProvince is "
+    "bdqval:Empty or not found in the bdqval:sourceAuthority; COMPLIANT if the "
+    "geographic coordinates fall on or within the boundary in the "
+    "bdqval:sourceAuthority for the given dwc:stateProvince (after coordinate "
+    "reference system transformations, if any, have been accounted for), or within the "
+    "distance given by bdqval:spatialBufferInMeters outside that boundary; otherwise "
+    'NOT_COMPLIANT. bdqval:sourceAuthority default = "10m-admin-1 boundaries" '
+    "{[https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/]},bdqval:spatialBufferInMeters "
+    'default = "3000"',
+)
+def validation_coordinatesstateprovince_consistent(
+    decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
+    decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
+    state_province: Annotated[str | None, ActedUpon("dwc:stateProvince")],
+    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    spatial_buffer_in_meters: Annotated[
+        str | None, Parameter("bdqval:spatialBufferInMeters")
+    ] = None,
+) -> DQResponse[ComplianceValue]:
+    if _authority(source_authority, _STATE_AUTHORITY) is None:
+        return _external("Invalid bdqval:sourceAuthority.")
+    buffer_km = _buffer_km(spatial_buffer_in_meters)
+    if is_empty(decimal_latitude):
+        return _internal("dwc:decimalLatitude is empty.")
+    if is_empty(decimal_longitude):
+        return _internal("dwc:decimalLongitude is empty.")
+    if state_province is None or is_empty(state_province):
+        return _internal("dwc:stateProvince is empty.")
+    try:
+        layer = geodata.layer(geodata.ADMIN_1)
+        tests = [(field, state_province) for field in _STATE_FIELDS]
+        tests += [(field, state_province + "%") for field in _STATE_PREFIX_FIELDS]
+        among = layer.matching(tests)
+    except ServiceUnavailable as error:
+        return _unavailable(error)
+    except ValueError as error:
+        return _external(f"The spatial query failed: {error}")
+    if not among:
+        return _internal(
+            f"dwc:stateProvince [{state_province}] is not a primary division in the "
+            "bdqval:sourceAuthority."
+        )
+    try:
+        latitude = parse_double(decimal_latitude or "")
+        longitude = parse_double(decimal_longitude or "")
+    except ValueError:
+        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
+    try:
+        near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
+    except CqlError:
+        near = False
+    return _compliant(
+        near,
+        f"The coordinates [{decimal_latitude}, {decimal_longitude}] lie "
+        f"{'within' if near else 'outside'} the bounds of dwc:stateProvince "
+        f"[{state_province}] plus the spatial buffer.",
+    )
+
+
+@issue(
+    label="ISSUE_COORDINATES_CENTEROFCOUNTRY",
+    guid="256e51b3-1e08-4349-bb7e-5186631c3f8e",
+    version=_VERSION.format(guid="256e51b3-1e08-4349-bb7e-5186631c3f8e", date="2026-11-20"),
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
+    "INTERNAL_PREREQUISITES_NOT_MET if any of dwc:countryCode, dwc:decimalLatitude, "
+    "dwc:decimalLongitude are bdqval:Empty; POTENTIAL_ISSUE if (1) the geographic "
+    "coordinates are within the distance given by bdqval:spatialBufferInMeters from "
+    "the center of the supplied dwc:countryCode as represented in the "
+    "bdqval:sourceAuthority (or one of the centers, if the bdqval:sourceAuthority "
+    "provides more than one per country code) and (2) the "
+    "dwc:coordinateUncertaintyInMeters is bdqval:Empty or less than half the square "
+    "root of the area of the country; otherwise NOT_ISSUE. "
+    'bdqval:spatialBufferInMeters default = "5000",bdqval:sourceAuthority default = '
+    '"GBIF Catalogue of Country Centroides" '
+    "{[https://raw.githubusercontent.com/jhnwllr/catalogue-of-centroids/master/PCLI.tsv]}",
+)
+def issue_coordinates_centerofcountry(
+    decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
+    decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
+    country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
+    coordinate_uncertainty_in_meters: Annotated[
+        str | None, Consulted("dwc:coordinateUncertaintyInMeters")
+    ] = None,
+    spatial_buffer_in_meters: Annotated[
+        str | None, Parameter("bdqval:spatialBufferInMeters")
+    ] = None,
+    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+) -> DQResponse[IssueValue]:
+    authority = _authority(source_authority, _CENTROID_AUTHORITY)
+    if authority is None:
+        return _external("Invalid bdqval:sourceAuthority.")
+    buffer_km = _buffer_km(spatial_buffer_in_meters)
+    if is_empty(decimal_latitude):
+        return _internal("dwc:decimalLatitude is empty.")
+    if is_empty(decimal_longitude):
+        return _internal("dwc:decimalLongitude is empty.")
+    if country_code is None or is_empty(country_code):
+        return _internal("dwc:countryCode is empty.")
+    try:
+        layer = geodata.layer(geodata.CENTROIDS)
+    except ServiceUnavailable as error:
+        return _unavailable(error)
+    try:
+        result = _center_of_country(
+            layer,
+            decimal_latitude or "",
+            decimal_longitude or "",
+            country_code,
+            coordinate_uncertainty_in_meters,
+            buffer_km,
+        )
+    except CqlError as error:
+        return _external(f"Error querying the country centroids: {error}")
+    except ValueError as error:
+        return _external(f"The spatial query failed: {error}")
+    if authority is not Authority.GBIF_CENTROIDS:
+        return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
+    return result
+
+
+def _center_of_country(
+    layer: geodata.Layer,
+    latitude_text: str,
+    longitude_text: str,
+    country_code: str,
+    uncertainty_text: str | None,
+    buffer_km: float,
+) -> DQResponse[IssueValue]:
+    comment = ""
+    if uncertainty_text is not None and not is_empty(uncertainty_text):
+        try:
+            uncertainty = parse_double(uncertainty_text)
+        except ValueError:
+            comment = f"Unable to read dwc:coordinateUncertaintyInMeters [{uncertainty_text}]. "
+        else:
+            area = _area_of_country(layer, country_code)
+            if area is not None and (area**0.5 / 2.0) * 1000.0 <= uncertainty:
+                return DQResponse(
+                    _RESULT,
+                    IssueValue.NOT_ISSUE,
+                    "The coordinate uncertainty is large relative to the size of the country.",
+                )
+    try:
+        latitude = parse_double(latitude_text)
+        longitude = parse_double(longitude_text)
+    except ValueError:
+        return _internal(comment + "Unable to read the coordinates as numbers.")
+    pattern = geodata.cql_literal(country_code)
+    among = layer.matching([("iso2", pattern)])
+    if layer.near(longitude, latitude, geodata.degrees(buffer_km), among):
+        return DQResponse(
+            _RESULT,
+            IssueValue.POTENTIAL_ISSUE,
+            comment + "The coordinates are within the buffer of the centroid of the country, "
+            "and may reflect a georeference for the entire country.",
+        )
+    return DQResponse(
+        _RESULT,
+        IssueValue.NOT_ISSUE,
+        comment + "The coordinates are not near the centroid of the country.",
+    )
+
+
+def _area_of_country(layer: geodata.Layer, country_code: str) -> float | None:
+    """The ``area_sqkm`` of the first centroid of the country; None where Java's query fails."""
+    try:
+        found = layer.matching([("iso2", geodata.cql_literal(country_code))])
+    except (CqlError, ValueError):
+        return None
+    if not found:
+        return None
+    area = layer.records[found[0]].get("area_sqkm")
+    return float(area) if isinstance(area, float) else None
+
+
+def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., Any]:
+    @validation(
+        label="VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT",
+        guid="b9c184ce-a859-410c-9d12-71a338200380",
+        version=_VERSION.format(guid="b9c184ce-a859-410c-9d12-71a338200380", date="2026-11-21"),
+        specification="EXTERNAL_PREREQUISITES_NOT_MET if either bdqval:taxonIsMarine or "
+        "bdqval:geospatialLand are not available; INTERNAL_PREREQUISITES_NOT_MET if (1) "
+        "dwc:scientificName is bdqval:Empty or (2) the values of dwc:decimalLatitude or "
+        "dwc:decimalLongitude are bdqval:Empty or (3) if bdqval:assumptionOnUnknownBiome "
+        "is noassumption and the marine/nonmarine status of the taxon is not interpretable "
+        "from bdqval:taxonIsMarine; COMPLIANT if (1) the taxon marine/nonmarine status "
+        "from bdqval:taxonIsMarine matches the marine/nonmarine status of "
+        "dwc:decimalLatitude and dwc:decimalLongitude on the boundaries given by "
+        "bdqval:geospatialLand plus an exterior buffer given by "
+        "bdqval:spatialBufferInMeters or (2) if the marine/nonmarine status of the taxon "
+        "is not interpretable from bdqval:taxonIsMarine and "
+        "bdqval:assumptionOnUnknownBiome matches the marine/nonmarine status of "
+        "dwc:decimalLatitude and dwc:decimalLongitude on the boundaries given by "
+        "bdqval:geospatialLand plus an exterior buffer given by "
+        "bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT bdqval:taxonIsMarine "
+        'default = "World Register of Marine Species (WoRMS)" '
+        "{[https://www.marinespecies.org/]} {Web service "
+        "[https://www.marinespecies.org/aphia.php?p=webservice]},bdqval:geospatialLand "
+        'default = "Union of NaturalEarth 10m-physical-vectors for Land and NaturalEarth '
+        'Minor Islands" {[https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip], '
+        "[https://naciscdn.org/naturalearth/10m/physical/ne_10m_minor_islands.zip]},bdqval:spatialBufferInMeters "
+        'default = "3000",bdqval:assumptionOnUnknownBiome default = "noassumption"',
+    )
+    def validation_coordinatesterrestrialmarine_consistent(
+        decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
+        decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
+        scientific_name: Annotated[str | None, Consulted("dwc:scientificName")],
+        taxon_is_marine: Annotated[str | None, Parameter("bdqval:taxonIsMarine")] = None,
+        geospatial_land: Annotated[str | None, Parameter("bdqval:geospatialLand")] = None,
+        assumption_on_unknown_biome: Annotated[
+            str | None, Parameter("bdqval:assumptionOnUnknownBiome")
+        ] = None,
+        spatial_buffer_in_meters: Annotated[
+            str | None, Parameter("bdqval:spatialBufferInMeters")
+        ] = None,
+    ) -> DQResponse[ComplianceValue]:
+        land = parse_authority(
+            "Union of NaturalEarth 10m-physical-vectors for Land and NaturalEarth Minor Islands"
+            if geospatial_land is None or is_empty(geospatial_land)
+            else geospatial_land
+        )
+        if land is None:
+            return _external("Invalid bdqval:geospatialLand.")
+        try:
+            parse_source(taxon_is_marine, "worms")
+        except UnsupportedAuthority as error:
+            return _external(f"Invalid bdqval:taxonIsMarine: {error}")
+        if scientific_name is None or is_empty(scientific_name):
+            return _internal("dwc:scientificName is empty.")
+        if is_empty(decimal_latitude):
+            return _internal("dwc:decimalLatitude is empty.")
+        if is_empty(decimal_longitude):
+            return _internal("dwc:decimalLongitude is empty.")
+        latitude = _coordinate(decimal_latitude, 90.0)
+        longitude = _coordinate(decimal_longitude, 180.0)
+        if latitude is None or longitude is None:
+            return _internal("Unable to read the coordinates as numbers in range.")
+        name, authorship = split_name_authorship(scientific_name)
+        try:
+            habitat = habitat_of(context, name, authorship)
+        except ServiceUnavailable as error:
+            return _external(f"Error accessing WoRMS: {error}")
+        marine, non_marine = habitat.marine, habitat.non_marine
+        if marine is None and non_marine is None:
+            assumption = (
+                "noassumption"
+                if assumption_on_unknown_biome is None or is_empty(assumption_on_unknown_biome)
+                else assumption_on_unknown_biome
+            ).lower()
+            if assumption == "marine":
+                marine, non_marine = True, False
+            elif assumption == "nonmarine":
+                marine, non_marine = False, True
+        if marine is None and non_marine is None:
+            return _internal(
+                f"Unable to tell if dwc:scientificName [{scientific_name}] is a marine or "
+                "non-marine taxon."
+            )
+        if marine and non_marine:
+            return _compliant(
+                True,
+                "The taxon is known from marine and non-marine habitats; any location is consistent.",
+            )
+        marine = bool(marine)
+        try:
+            buffer_m = parse_double(
+                _DEFAULT_BUFFER
+                if spatial_buffer_in_meters is None or is_empty(spatial_buffer_in_meters)
+                else spatial_buffer_in_meters
+            )
+        except ValueError:
+            return _internal("Unable to read bdqval:spatialBufferInMeters as a number.")
+        try:
+            on_land = geodata.layer(geodata.LAND)
+            near_land = _near_land(on_land, longitude, latitude, buffer_m)
+        except ServiceUnavailable as error:
+            return _unavailable(error)
+        except CqlError as error:
+            return _external(f"Error querying the land data: {error}")
+        if marine:
+            return _compliant(
+                not near_land,
+                "The taxon is marine and the coordinate is "
+                f"{'not marine' if near_land else 'marine'}.",
+            )
+        return _compliant(
+            near_land,
+            "The taxon is non-marine and the coordinate is "
+            f"{'non-marine' if near_land else 'marine'}.",
+        )
+
+    return validation_coordinatesterrestrialmarine_consistent
+
+
+def _coordinate(text: str | None, limit: float) -> float | None:
+    """``GEOUtil.parseLatitude/parseLongitude`` of the trimmed text: None if unreadable or out of range."""
+    try:
+        value = parse_double((text or "").strip())
+    except ValueError:
+        return None
+    return None if abs(value) > limit else value
+
+
+def _near_land(layer: geodata.Layer, longitude: float, latitude: float, buffer_m: float) -> bool:
+    return layer.near(longitude, latitude, geodata.degrees(buffer_m / 1000.0), layer.everything())

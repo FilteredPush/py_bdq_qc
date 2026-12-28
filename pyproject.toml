@@ -38,6 +38,7 @@ Standard = "https://github.com/tdwg/bdq"
 [project.scripts]
 bdq-generate = "bdq_qc.generator:main"
 bdq-run = "bdq_qc.runner:main"
+bdq-qc-data = "bdq_qc.georef.geodata:main"
 
 [project.entry-points."bdq.tests"]
 date = "bdq_qc.date:registry"
@@ -67,8 +68,13 @@ select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
 [tool.ruff.lint.per-file-ignores]
 "src/bdq_qc/generator.py" = ["E501"]  # Jinja template lines
 "src/bdq_qc/sciname/_gbif_data.py" = ["E501"]  # generated regular expressions
+"src/bdq_qc/georef/space_consistency.py" = ["E501"]  # specification text with its URLs
 
 [tool.mypy]
 python_version = "3.10"
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["shapely", "shapely.*", "numpy", "numpy.*"]
+ignore_missing_imports = true

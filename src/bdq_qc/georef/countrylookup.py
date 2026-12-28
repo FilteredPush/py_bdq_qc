@@ -13,6 +13,7 @@ import re
 from importlib import resources
 
 _ALPHA_2 = re.compile(r"[A-Z][A-Z]")
+_ALPHA_3 = re.compile(r"[A-Z]{3}")
 _LEADING_ZERO_NUMBER = re.compile(r"0[0-9]+")
 
 
@@ -125,3 +126,26 @@ def natural_earth_country_known(country: str) -> bool:
         return False
     pattern = _like_pattern(country.replace("''", "'"))
     return pattern is not None and any(pattern.fullmatch(name) for name in natural_earth_names())
+
+
+def _alpha_3_of(name: str, *, first: bool) -> str | None:
+    result = None
+    for value in code_table().get(name, ()):
+        if _ALPHA_3.fullmatch(value):
+            if first:
+                return value
+            result = value
+    return result
+
+
+def lookup_code3(code_or_name: str | None) -> str | None:
+    """The alpha-3 code for a country code or name (``lookupCode3FromCodeName``)."""
+    if code_or_name is None:
+        return None
+    country = lookup_country_from_code(code_or_name)
+    if country is not None:
+        return _alpha_3_of(country, first=True)
+    if _LEADING_ZERO_NUMBER.match(code_or_name):
+        country = lookup_country_from_code(code_or_name.lstrip("0"))
+        return None if country is None else _alpha_3_of(country, first=True)
+    return _alpha_3_of(code_or_name, first=False)

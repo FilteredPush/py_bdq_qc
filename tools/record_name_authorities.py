@@ -1,9 +1,10 @@
-"""Record the name-authority answers that the TG2 validation rows of Steps 11 and 12 need.
+"""Record the name-authority answers that the TG2 validation rows of Steps 11, 12 and 16a need.
 
 Development use only: run it with network access to refresh the fixtures in
 ``tests/fixtures``; the diff shows what changed at the authorities. It runs
 the rows of the Step 11 Tests (the taxon rank vocabulary and the
-``*_FOUND`` Tests) and the five Step 12 name-resolution Tests through recording
+``*_FOUND`` Tests), the five Step 12 name-resolution Tests and the WoRMS habitat lookup of
+VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT (Step 16a) through recording
 wrappers of live providers and saves one replay fixture per provider. The product
 has no recording mode. Example::
 
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 from bdq_qc.ffdq import Context
+from bdq_qc.georef import registry as georef_registry
 from bdq_qc.providers import (
     CATALOGUE_OF_LIFE,
     GBIF_RANK_VOCABULARY,
@@ -46,6 +48,7 @@ LABELS = frozenset(
         "AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID",
     }
 )
+GEOREF_LABELS = frozenset({"VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT"})
 FIXTURES = {
     GBIF_RANK_VOCABULARY: ("gbif_rank_vocabulary.json", "rs.gbif.org"),
     CATALOGUE_OF_LIFE: ("name_catalogue_of_life.json", "checklistbank-3LR"),
@@ -71,14 +74,19 @@ def main(argv: list[str] | None = None) -> int:
         WORMS: RecordingProvider(HttpProvider(WORMS, FIXTURES[WORMS][1]), today),
         IRMNG: RecordingProvider(HttpProvider(IRMNG, FIXTURES[IRMNG][1]), today),
     }
-    bound = registry.bind(Context(recorders))
+    context = Context(recorders)
+    bound = registry.bind(context)
+    georef_bound = georef_registry.bind(context)
     count = 0
     for path in args.csv:
         with open(path, encoding="utf-8-sig", newline="") as handle:
             for row in csv.DictReader(handle):
-                if row["Label"] not in LABELS:
+                if row["Label"] in GEOREF_LABELS:
+                    run_row(row, georef_bound)
+                elif row["Label"] in LABELS:
+                    run_row(row, bound)
+                else:
                     continue
-                run_row(row, bound)
                 count += 1
     for name, recorder in recorders.items():
         recorder.save(Path(args.directory) / FIXTURES[name][0])
