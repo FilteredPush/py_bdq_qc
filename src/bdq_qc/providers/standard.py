@@ -21,6 +21,11 @@ from .http import HttpProvider
 from .recorded import ReplayProvider
 
 GBIF_VOCABULARIES = "gbif-vocabularies"
+GBIF_RANK_VOCABULARY = "gbif-rank-vocabulary"
+CATALOGUE_OF_LIFE = "catalogue-of-life"
+GBIF_SPECIES = "gbif-species"
+WORMS = "worms"
+IRMNG = "irmng"
 
 # A builder receives the provider name and the HttpProvider options given to
 # standard_context (transport, timeout, retries, backoff, sleep, cache).
@@ -31,6 +36,12 @@ _builders: dict[str, ProviderBuilder] = {}
 
 
 def _http_builder(name: str, **options: Any) -> Provider:
+    return HttpProvider(name, "live", **options)
+
+
+def _col_builder(name: str, **options: Any) -> Provider:
+    # ChecklistBank asks for slow crawling: at most one request a second
+    options.setdefault("min_interval", 1.0)
     return HttpProvider(name, "live", **options)
 
 
@@ -96,3 +107,8 @@ def replay_context(fixtures: Mapping[str, str | Path]) -> Context:
 
 
 register_standard_provider(GBIF_VOCABULARIES)
+register_standard_provider(GBIF_RANK_VOCABULARY)
+register_standard_provider(CATALOGUE_OF_LIFE, _col_builder)
+register_standard_provider(GBIF_SPECIES)
+register_standard_provider(WORMS)
+register_standard_provider(IRMNG)
