@@ -58,3 +58,14 @@ with `-Duser.language=en -Duser.country=US`: Java's `NumberFormat` groups thousa
 locale. `python tools/gen_verbatim_amendment_parity.py JAR OUT` rewrites
 `tests/data/verbatim_amendment_java_parity.jsonl` (about 10 s; the Java regexes backtrack
 badly on very long digit strings, so the cases keep them short).
+
+## Spatial Tests (Step 16a)
+
+`SpatialOracle.java` runs `VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT` (`COUNTRYCODE`),
+`VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT` (`STATE`), `ISSUE_COORDINATES_CENTEROFCOUNTRY`
+(`CENTER`), the land check (`NEARLAND`: longitude, latitude, invert, buffer) and
+`GEOUtil.isPrimaryAloneKnown` (`KNOWNPRIMARY`), plus `TM` (the whole terrestrial/marine Test,
+which asks the live WoRMS service and so is not in the stored data). Run it with
+`-Duser.language=en`. Compile it against the jar with `-proc:none`, fetch the datasets with
+`bdq-qc-data fetch`, then `python tools/gen_spatial_parity.py JAR OUT [DATA_DIR]` rewrites
+`tests/data/spatial_java_parity.jsonl` (about 4 minutes).

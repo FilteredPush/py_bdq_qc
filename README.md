@@ -203,7 +203,12 @@ EPSG tables bundled as data) and the three Amendments from verbatim values
 `Double.toString` does, and Java's thousands separators are not copied), and the country and state
 Tests (`VALIDATION_COUNTRY_FOUND`, `VALIDATION_STATEPROVINCE_FOUND`,
 `VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT`, `VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS` and
-`AMENDMENT_COUNTRYCODE_STANDARDIZED`). The first four consult the Getty Thesaurus of Geographic
+`AMENDMENT_COUNTRYCODE_STANDARDIZED`), and the spatial Tests
+(`VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT`, `VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT`,
+`VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT` and `ISSUE_COORDINATES_CENTEROFCOUNTRY`),
+which need the optional `geo` extra (Shapely) and the datasets fetched by `bdq-qc-data fetch`
+(about 55 MB, not in the wheel; see `docs/dependencies.md`; the terrestrial/marine Test also
+needs the `worms` provider). The first four country and state Tests consult the Getty Thesaurus of Geographic
 Names (provider `getty-tgn`, which the Tests require); the ISO 3166, datahub and Natural Earth
 admin-0 country names are small tables inside the wheel. Numbers are read as Java does
 (ASCII digits, `.` and `-` only):
