@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 12 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 18 are implemented: 75 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (219 of the full 254-Test
-inventory). Step 13a is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 13a implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a and 18 are implemented: 91 of the 110
+SingleRecord Tests and all 144 MultiRecord Measures are registered (235 of the full 254-Test
+inventory). Step 13b is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1762,6 +1762,25 @@ integration tests. Include decimal comma versus point, scientific notation,
 NaN/infinity, zero/zero, signed zero, out-of-range coordinates, uncertainty
 bounds, and min/max equality. No spatial dependency is needed in this step.
 
+**Status (2026-12-28, branch `step-13a-space-numeric`):** implemented in `bdq_qc.georef`
+(`presence`: the six NotEmpty Tests; `ranges`: the range, zero and ordering Tests; `number`:
+the numeric reading), reusing and extending `bdq_qc.ffdq.parse_float` (new `allow_overflow`).
+Strict replay of both TG2 CSVs: 947 + 168 rows pass, no
+regression. `tools/java_oracle/SpaceOracle.java` and `tools/gen_space_parity.py` record 3866
+Java outcomes (`tests/data/space_java_parity.jsonl`; decimal comma, scientific notation,
+NaN/Infinity, signed zero, huge magnitudes, line terminators, parameters); all agree except
+one documented discrepancy. Behavior kept from Java: a value is a number only if it is ASCII
+digits, `.` and `-` (so `1e2`, `+5`, `12,5` are IPNM), a magnitude beyond the double range is
+infinity, a leading or trailing line terminator makes a value non-numeric, depth Tests give
+IPNM for a negative number, `dwc:country` Empty with `dwc:countryCode` exactly `XZ` is
+COMPLIANT. Discrepancies: (1) in `VALIDATION_MINDEPTH_LESSTHAN_MAXDEPTH` and
+`VALIDATION_MINELEVATION_LESSTHAN_MAXELEVATION` Java reads the maximum with
+`Double.parseDouble` alone (so `1e2`, `+5`, `NaN`, `Infinity` pass there); both values use
+the same strict reading here, as the Tests' text requires; (2) a parameter that is not a
+number gives IPNM (Java's framework would fail before the Test runs); (3) Java's
+unreachable BioGeomancer comment for an uncertainty of 301 is not reproduced. Responses'
+comments are new text.
+
 ### Step 13b — SPACE: country codes and datum handling
 
 **Tests (4; 38 + 7 rows; cumulative 95 Tests, 985 + 175 rows)**
@@ -2052,3 +2071,4 @@ The library is ready for a stable implementation release when:
 *2026-12-28: Step 10 implemented (NAME NotEmpty, SCIENTIFICNAMEID_COMPLETE, POLYNOMIAL_CONSISTENT; GBIF name-parser port verified against a Java oracle).*
 *2026-12-28: Step 11 implemented (taxonRank against the GBIF rank vocabulary; kingdom-to-genus lookups in Catalogue of Life, GBIF, WoRMS and IRMNG).*
 *2026-12-28: Step 12 implemented (scientific-name resolution, classification consistency and the scientificNameID/scientificName amendments; Catalogue of Life, WoRMS and IRMNG).*
+*2026-12-28: Step 13a implemented (SPACE presence, range, zero and ordering Tests; Java oracle parity).*

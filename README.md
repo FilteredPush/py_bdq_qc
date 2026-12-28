@@ -181,7 +181,11 @@ in `bdqval:sourceAuthority`); and the name-resolution Tests `VALIDATION_SCIENTIF
 `VALIDATION_TAXON_UNAMBIGUOUS`, `VALIDATION_CLASSIFICATION_CONSISTENT`,
 `AMENDMENT_SCIENTIFICNAMEID_FROM_TAXON` and `AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID`
 (Catalogue of Life by default, WoRMS and IRMNG when named; the classification Test supports
-Catalogue of Life only):
+Catalogue of Life only). In the space domain (`bdq_qc.georef`): the six `NotEmpty` Tests
+for location, country, countryCode, geodeticDatum and the decimal coordinates, the
+latitude, longitude, uncertainty, depth and elevation range Tests, `VALIDATION_COORDINATES_NOTZERO`
+and the min-less-than-max depth and elevation Tests. Numbers are read as Java does
+(ASCII digits, `.` and `-` only):
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
@@ -191,7 +195,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 40 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 19 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

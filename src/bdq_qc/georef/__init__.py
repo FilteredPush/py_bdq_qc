@@ -1,5 +1,26 @@
 """Georeferencing quality checks."""
 
 from bdq_qc.ffdq import Registry
+from bdq_qc.georef import presence, ranges
 
 registry = Registry()
+for _function in (
+    presence.validation_location_notempty,
+    presence.validation_country_notempty,
+    presence.validation_countrycode_notempty,
+    presence.validation_geodeticdatum_notempty,
+    presence.validation_decimallatitude_notempty,
+    presence.validation_decimallongitude_notempty,
+    ranges.validation_decimallatitude_inrange,
+    ranges.validation_decimallongitude_inrange,
+    ranges.validation_coordinates_notzero,
+    ranges.validation_coordinateuncertainty_inrange,
+    ranges.validation_mindepth_inrange,
+    ranges.validation_maxdepth_inrange,
+    ranges.validation_mindepth_lessthan_maxdepth,
+    ranges.validation_minelevation_inrange,
+    ranges.validation_maxelevation_inrange,
+    ranges.validation_minelevation_lessthan_maxelevation,
+):
+    registry.register(_function)
+del _function
