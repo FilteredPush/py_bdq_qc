@@ -111,6 +111,10 @@ Record the validation-data fixtures (development only, needs the network) with
 `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`, `name_worms.json` and `name_irmng.json` (recorded 2026-12-28 from
 rs.gbif.org and ChecklistBank dataset 3LR, the then-latest Catalogue of Life release).
 Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...
---replay worms=... --replay irmng=...`.
+--replay worms=... --replay irmng=...`, or all at once with `bdq-run --replay-dir tests/fixtures`
+(it maps `gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
+`name_worms.json` and `name_irmng.json` to `gbif-vocabularies`, `gbif-rank-vocabulary`,
+`catalogue-of-life`, `worms` and `irmng`; strict, no network fallback; `--replay` and `--live`
+take precedence). Without a provider a row is reported `unconfigured`, not run.
 The Catalogue of Life changes with each release, so a refreshed fixture can change the
 expected TG2 rows; the diff shows it.

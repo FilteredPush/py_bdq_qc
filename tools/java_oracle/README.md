@@ -27,3 +27,13 @@ see the docstring of the generator for the file arguments.
 `{"op": LABEL, "args": [...]}`, arguments in the Java signature order with parameters last.
 Compile with `javac -proc:none -cp <geo_ref_qc executable jar> -d OUT SpaceOracle.java`, then
 `python tools/gen_space_parity.py JAR OUT` rewrites `tests/data/space_java_parity.jsonl`.
+
+## Country code and datum Tests (Step 13b)
+
+`DatumOracle.java` runs the four Step 13b Tests in the same JSON-lines form as `SpaceOracle`
+(for `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT` the Java order is uncertainty, datum, latitude,
+longitude, default datum). Compile it like `SpaceOracle`, then `python tools/gen_datum_parity.py
+JAR OUT` rewrites `tests/data/datum_java_parity.jsonl` (the library logs to stdout; non-JSON
+lines are ignored). `java -cp JAR:OUT DatumOracle dump` writes the `GEOUtil` EPSG tables, and
+`python tools/gen_datum_data.py JAR OUT UnknownToWGS84Error.java` turns that and the datum-error grid into
+`src/bdq_qc/data/*.json`.

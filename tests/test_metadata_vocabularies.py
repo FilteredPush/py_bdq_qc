@@ -386,3 +386,53 @@ def test_runner_replay_option(tmp_path):
     args = [str(data), "-o", str(tmp_path / "o.jsonl")]
     assert main(args + ["--replay", f"gbif-vocabularies={FIXTURE}"], registry) == 0
     assert main(args + ["--replay", "nofile"], registry) != 0
+
+
+def _establishment_data(tmp_path):
+    data = tmp_path / "d.csv"
+    data.write_text(
+        '"Label","dwc:establishmentMeans","Response.status","Response.result"\n'
+        '"VALIDATION_ESTABLISHMENTMEANS_STANDARD","native","RUN_HAS_RESULT","COMPLIANT"\n'
+    )
+    return data
+
+
+def test_runner_reports_unconfigured_providers(tmp_path, capsys):
+    import json
+
+    from bdq_qc.runner import main
+
+    out = tmp_path / "o.jsonl"
+    assert main([str(_establishment_data(tmp_path)), "-o", str(out)], registry) == 1
+    row = json.loads(out.read_text())
+    assert (row["outcome"], row["code"]) == ("unconfigured", "provider_unconfigured")
+    assert row["providers"] == ["gbif-vocabularies"]
+    assert "--replay-dir" in row["message"]
+    err = capsys.readouterr().err
+    assert "1 unconfigured" in err and "gbif-vocabularies" in err
+
+
+def test_runner_replay_dir(tmp_path):
+    import json
+
+    from bdq_qc.runner import main
+
+    data = _establishment_data(tmp_path)
+    out = tmp_path / "o.jsonl"
+    args = [str(data), "-o", str(out)]
+    assert main(args + ["--replay-dir", str(FIXTURE.parent)], registry) == 0
+    assert json.loads(out.read_text())["outcome"] == "pass"
+    # A directory without the fixture leaves the Test unconfigured; a missing one is an error.
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert main(args + ["--replay-dir", str(empty)], registry) == 1
+    assert json.loads(out.read_text())["outcome"] == "unconfigured"
+    assert main(args + ["--replay-dir", str(tmp_path / "none")], registry) == 2
+    # --replay takes precedence over the directory, and replay never falls back to the network.
+    assert (
+        main(
+            args + ["--replay-dir", str(empty), "--replay", f"gbif-vocabularies={FIXTURE}"],
+            registry,
+        )
+        == 0
+    )

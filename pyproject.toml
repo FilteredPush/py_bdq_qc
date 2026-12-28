@@ -50,7 +50,7 @@ multirecord = "bdq_qc.multirecord:registry"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bdq_qc = ["py.typed", "data/*.csv"]
+bdq_qc = ["py.typed", "data/*.csv", "data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

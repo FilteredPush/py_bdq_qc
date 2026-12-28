@@ -2,7 +2,7 @@
 
 A Python implementation of the BDQ quality Tests, reimplementing the
 FilteredPush event date, scientific name, georeferencing, and
-record/occurrence quality libraries. The registry currently contains 25
+record/occurrence quality libraries. The registry currently contains 95
 SingleRecord Tests and all 144 MultiRecord Measures; later implementation
 steps cover the remaining SingleRecord Tests.
 
@@ -141,14 +141,24 @@ Options: `-l LABEL` (repeatable) runs only those Tests' rows;
 `gbif-rank-vocabulary` or `catalogue-of-life`) from a recorded fixture such as
 `tests/fixtures/gbif_vocabularies.json` (one fixture per provider, strict: an
 unrecorded request fails), and `--live NAME` from the live service;
+`--replay-dir DIR` configures every provider whose standard fixture file is in `DIR`
+(`gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
+`name_worms.json`, `name_irmng.json` for `gbif-vocabularies`, `gbif-rank-vocabulary`,
+`catalogue-of-life`, `worms`, `irmng`), for example `--replay-dir tests/fixtures`; it is as
+strict as `--replay` (no network fallback), and `--replay` and `--live` take precedence over it;
 `--summary FILE` writes cumulative, per-file and per-label counts as JSON;
 with several files the per-file counts are also printed to stderr.
+
+A Test whose providers are not configured is not run: its row is `unconfigured`
+(code `provider_unconfigured`, with the missing provider names in `providers`), counted
+separately in the summary, and a hint naming the options is printed to stderr. Configure the
+providers with `--replay`, `--replay-dir` or `--live`.
 
 A required argument with no column, a malformed response (not a `DQResponse`,
 or a result of the wrong shape), or an unexpected exception in a Test is
 reported as `error` for that row only and the run continues. Rows that are not
-`pass`, `fail`, `unsupported` or `unimplemented` carry a stable `code`:
-`missing_column`, `exception`, `malformed_response` or `defect`
+`pass`, `fail`, `unsupported`, `unimplemented` or `unconfigured` carry a stable `code`:
+`provider_unconfigured`, `missing_column`, `exception`, `malformed_response` or `defect`
 (see Using the API). Each output record carries `Label` and, when present,
 `LineNumber` and `dataID`. A CSV without the `Label`, `Response.status` and
 `Response.result` columns exits with status 2.
@@ -161,7 +171,7 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Sixty-two SingleRecord Tests are implemented so far. The nine TIME Validations,
+Ninety-five SingleRecord Tests are implemented so far. The nine TIME Validations,
 the two Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`
 and the four `dwc:eventDate` Tests (standard, in range, standardized, duration in
 seconds), the four `dwc:eventDate` construction Amendments, `VALIDATION_EVENT_CONSISTENT` and the three `dwc:dateIdentified` Tests (standard, in range, standardized) (`bdq_qc.date`) cover presence, day, month, year, day-of-year, eventDate and dateIdentified. In the
@@ -184,7 +194,10 @@ in `bdqval:sourceAuthority`); and the name-resolution Tests `VALIDATION_SCIENTIF
 Catalogue of Life only). In the space domain (`bdq_qc.georef`): the six `NotEmpty` Tests
 for location, country, countryCode, geodeticDatum and the decimal coordinates, the
 latitude, longitude, uncertainty, depth and elevation range Tests, `VALIDATION_COORDINATES_NOTZERO`
-and the min-less-than-max depth and elevation Tests. Numbers are read as Java does
+the min-less-than-max depth and elevation Tests, `VALIDATION_COUNTRYCODE_STANDARD` and the
+geodetic datum Tests (`VALIDATION_GEODETICDATUM_STANDARD`,
+`AMENDMENT_GEODETICDATUM_STANDARDIZED`, `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT`, with the
+EPSG tables bundled as data). Numbers are read as Java does
 (ASCII digits, `.` and `-` only):
 
 ```python
@@ -195,7 +208,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 19 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # the 15 of the standard's 254 Tests with no implementation
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the
