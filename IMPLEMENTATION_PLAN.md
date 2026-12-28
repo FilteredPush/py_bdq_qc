@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 13b implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b and 18 are implemented: 95 of the 110
-SingleRecord Tests and all 144 MultiRecord Measures are registered (239 of the full 254-Test
-inventory). Step 14 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 14 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14 and 18 are implemented: 98 of the 110
+SingleRecord Tests and all 144 MultiRecord Measures are registered (242 of the full 254-Test
+inventory). Step 15 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1839,6 +1839,31 @@ directional suffixes, coordinate order, ranges and units, feet/metres,
 below-sea-level wording, ambiguous or reversed ranges, existing outputs, and
 unparseable values. Assert exact decimal string serialization rather than
 binary-float artifacts.
+
+**Status (2026-12-28, branch `step-14-verbatim`):** implemented in `bdq_qc.georef`
+(`verbatim_coordinates`: `AMENDMENT_COORDINATES_FROM_VERBATIM` and the port of `GEOUtil`'s
+`parseVerbatimLatLongToDecimalDegree` and `simplifyVerbatimCoordinate`; `verbatim_range`: the
+depth and elevation Amendments; `javanum`: Java's `Double.parseDouble`, `Float.parseFloat`,
+`Double.toString` and `NumberFormat`, so that exact decimal strings agree). Values are
+strings or None. `tools/gen_verbatim_amendment_parity.py` with `VerbatimOracle.java` records
+36287 Java outcomes (`tests/data/verbatim_amendment_java_parity.jsonl`: the Tests, and
+`PARSE`/`SIMPLIFY` for the `GEOUtil` helpers); `tests/test_georef_verbatim.py` asserts that the
+differences below are the only ones. Strict replay of both TG2 CSVs: 1028 + 178 rows pass, no
+regression. Discrepancies (also in the discrepancy ledger): (1) Java's `NumberFormat` groups
+thousands by locale, so 5000 ft is `1,524` m; the port emits `1524` (an ungrouped decimal
+string is a valid `dwc:minimumDepthInMeters`; compared after removing the commas, all rows
+agree); (2) Java throws NumberFormatException (an empty string between hyphens, a unit suffix
+the number pattern accepts but the unit pattern does not), NullPointerException (an
+out-of-range value with a hemisphere letter such as `999N`) or IllegalStateException (`10 20'
+30''N`) on inputs it should reject; here the result is NOT_AMENDED; (3) a leading minus in
+degrees and minutes is read as Java does (`-10 20` is -27.0, a Java defect); (4) the elevation
+single-yard and single-mile patterns contain a stray `}` and never match (`15 yd` is
+NOT_AMENDED); (5) the centimetre conversion goes through a float and so yields
+`0.01100000023841858` for `1.1 cm`, as Java does; (6) Java marks the verbatim term ActedUpon,
+but the published standard lists verbatimDepth, verbatimElevation and the verbatim coordinate
+terms as Consulted, which the port follows; (7) Java's regular expressions backtrack
+catastrophically on very long digit strings (hours for 400 digits and a unit), which the
+recorded cases avoid.
 
 ### Step 15 — SPACE: country/state authorities and consistency
 

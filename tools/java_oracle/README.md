@@ -37,3 +37,13 @@ JAR OUT` rewrites `tests/data/datum_java_parity.jsonl` (the library logs to stdo
 lines are ignored). `java -cp JAR:OUT DatumOracle dump` writes the `GEOUtil` EPSG tables, and
 `python tools/gen_datum_data.py JAR OUT UnknownToWGS84Error.java` turns that and the datum-error grid into
 `src/bdq_qc/data/*.json`.
+
+## Verbatim Amendments (Step 14)
+
+`VerbatimOracle.java` runs the three verbatim Amendments (arguments in the Java signature
+order: depth and elevation take verbatim, maximum, minimum) and two `GEOUtil` helpers, `PARSE`
+(`parseVerbatimLatLongToDecimalDegree`) and `SIMPLIFY` (`simplifyVerbatimCoordinate`). Run it
+with `-Duser.language=en -Duser.country=US`: Java's `NumberFormat` groups thousands by
+locale. `python tools/gen_verbatim_amendment_parity.py JAR OUT` rewrites
+`tests/data/verbatim_amendment_java_parity.jsonl` (about 10 s; the Java regexes backtrack
+badly on very long digit strings, so the cases keep them short).
