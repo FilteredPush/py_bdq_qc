@@ -1,7 +1,15 @@
 """Georeferencing quality checks."""
 
 from bdq_qc.ffdq import Registry
-from bdq_qc.georef import country, datum, presence, ranges, verbatim_coordinates, verbatim_range
+from bdq_qc.georef import (
+    country,
+    country_state,
+    datum,
+    presence,
+    ranges,
+    verbatim_coordinates,
+    verbatim_range,
+)
 
 registry = Registry()
 for _function in (
@@ -22,6 +30,7 @@ for _function in (
     ranges.validation_maxelevation_inrange,
     ranges.validation_minelevation_lessthan_maxelevation,
     country.validation_countrycode_standard,
+    country_state.amendment_countrycode_standardized,
     datum.validation_geodeticdatum_standard,
     datum.amendment_geodeticdatum_standardized,
     datum.amendment_geodeticdatum_assumeddefault,
