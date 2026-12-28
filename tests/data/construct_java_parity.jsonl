@@ -1,0 +1,290 @@
+{"op": "AM_YMD", "args": ["", "+2020", "2.0", "29"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "+2020", "13", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "2020.0", null, "29"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "12345", "01", "5.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "99", "IIII", null], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", " 2020 ", null, "x"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "12345", "xiii", "0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "0", "13", "5.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", " 2020 ", "", "5.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "+2020", "01", "32"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "+2020", "IIII", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "12345", "0", "32"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "10000", "-1", "15 "], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "2020.0", "2.0", "15 "], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "\u00002020", "-1", "0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "1", "", "30"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "+2020", null, "29"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "1", "12", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": [null, "+2020", "iv", "32"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "12345", "", "30"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "1", "01", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "99", "13", "15 "], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "\u00002020", "2.0", "30"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "\u00002020", "-1", "x"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "+2020", "xiii", "29"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YMD", "args": ["", "1600", "xiii", "15 "], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": [null, "1600", "", "5.0"], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": ["", "1600", "Mar", "31"], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": ["", "9999", "0", "29"], "java": ["FILLED_IN", {"dwc:eventDate": "9999"}]}
+{"op": "AM_YMD", "args": [null, "2000", "13", "x"], "java": ["FILLED_IN", {"dwc:eventDate": "2000"}]}
+{"op": "AM_YMD", "args": [null, "2000", "IIII", ""], "java": ["FILLED_IN", {"dwc:eventDate": "2000"}]}
+{"op": "AM_YMD", "args": ["", "9999", "III", "x"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-03"}]}
+{"op": "AM_YMD", "args": ["", "2021", "1", "0"], "java": ["FILLED_IN", {"dwc:eventDate": "2021-01"}]}
+{"op": "AM_YMD", "args": ["", "9999", "IIII", "30"], "java": ["FILLED_IN", {"dwc:eventDate": "9999"}]}
+{"op": "AM_YMD", "args": ["", "9999", "xiii", "x"], "java": ["FILLED_IN", {"dwc:eventDate": "9999"}]}
+{"op": "AM_YMD", "args": ["", "2000", "III", "30"], "java": ["FILLED_IN", {"dwc:eventDate": "2000-03-30"}]}
+{"op": "AM_YMD", "args": ["", "9999", "III", "31"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-03-31"}]}
+{"op": "AM_YMD", "args": ["", "2021", "01", "0"], "java": ["FILLED_IN", {"dwc:eventDate": "2021-01"}]}
+{"op": "AM_YMD", "args": [null, "9999", "-1", "32"], "java": ["FILLED_IN", {"dwc:eventDate": "9999"}]}
+{"op": "AM_YMD", "args": [null, "1999", "1", "29"], "java": ["FILLED_IN", {"dwc:eventDate": "1999-01-29"}]}
+{"op": "AM_YMD", "args": ["", "1600", "13", "0"], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": ["", "1600", "-1", ""], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": [null, "9999", "01", "1"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-01-01"}]}
+{"op": "AM_YMD", "args": [null, "1600", "III", "29"], "java": ["FILLED_IN", {"dwc:eventDate": "1600-03-29"}]}
+{"op": "AM_YMD", "args": ["", "1582", "12", "31"], "java": ["FILLED_IN", {"dwc:eventDate": "1582-12-31"}]}
+{"op": "AM_YMD", "args": ["", "1582", null, "15 "], "java": ["FILLED_IN", {"dwc:eventDate": "1582"}]}
+{"op": "AM_YMD", "args": ["", "2000", "13", "30"], "java": ["FILLED_IN", {"dwc:eventDate": "2000"}]}
+{"op": "AM_YMD", "args": ["", "1600", "IIII", "15 "], "java": ["FILLED_IN", {"dwc:eventDate": "1600"}]}
+{"op": "AM_YMD", "args": ["", "1582", "1", "0"], "java": ["FILLED_IN", {"dwc:eventDate": "1582-01"}]}
+{"op": "AM_YMD", "args": ["", "1582", "xiii", "0"], "java": ["FILLED_IN", {"dwc:eventDate": "1582"}]}
+{"op": "AM_YMD", "args": ["2020-01-01", "1582", null, "1"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "12345", "", "32"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "10000", "2.0", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "1582", "xx", "15 "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "1582", "xiii", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "10000", "iv", "5.0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "2e3", null, "32"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "2021", "III", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", " 2020 ", "III", "1"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", null, null, "31"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", "", "", "29"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", "abc", "-1", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": [null, "abc", "1", "15 "], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "2000", "12", "30"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", "", "1", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": [null, "", "IIII", "29"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "1", "12", "x"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "99", "01", "1"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "2020.0", "xx", "5.0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", "", "2.0", "5.0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "1582", "iv", "29"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": [null, "abc", "0", "31"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", "-2000", "iv", "31"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["", "abc", "III", "29"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YMD", "args": ["2020-01-01", " 2020 ", "iv", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "12345", "1", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", " 2020 ", "abc", "-1"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "2020.0", "367", "abc"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "2021", "1.0", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "2e3", "abc", "-1"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "\u00002020", " 7", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "1", "-1", "365"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "10000", "60", "367"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["2020", "abc", "100", "60"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", null, "abc", "366"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["2020", "9999", "-1", "100"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "1999", null, "abc"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "\u00002020", "1.0", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["2020", "\u00002020", "-1", "100"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "12345", "0", "366"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "100", "367"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "1", "0", "366"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "0", "abc", "60"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["2020", null, "0", "365"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["2020", "2e3", "60", "366"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "1600", null, "1.0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "-1", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "", "abc", " 7"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", " 2020 ", "0", "0"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "abc", "-1", "366"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "366", "366"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "12345", "365", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "0", "365", " 7"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "0", "365", "1.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "12345", "100", "1.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "60", "365"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "1999", "60", "1.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "1.0", "100"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2e3", "365", "60"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2000", "100", "60"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "\u00002020", "60", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "-2000", " 7", "365"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "-2000", " 7", "60"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "-2000", "60", "365"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "\u00002020", "100", "1.0"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "1600", "366", " 7"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "9999", "60", " 7"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "1", "366", "366"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "10000", "1.0", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2e3", " 7", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2021", "1.0", "366"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "10000", "1.0", "60"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "10000", "60", "100"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2000", "60", "1"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "1999", "366", "365"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_YSE", "args": ["", "2020.0", "100", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-04-09/2020-12-30"}]}
+{"op": "AM_YSE", "args": ["", "0001", "1", "1"], "java": ["FILLED_IN", {"dwc:eventDate": "0001-01-01"}]}
+{"op": "AM_YSE", "args": ["", "1", "1.0", " 7"], "java": ["FILLED_IN", {"dwc:eventDate": "0001-01-01/0001-01-07"}]}
+{"op": "AM_YSE", "args": ["", "1", "100", "100"], "java": ["FILLED_IN", {"dwc:eventDate": "0001-04-10"}]}
+{"op": "AM_YSE", "args": ["", "9999", "100", "100"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-04-10"}]}
+{"op": "AM_YSE", "args": ["", "1600", " 7", " 7"], "java": ["FILLED_IN", {"dwc:eventDate": "1600-01-07"}]}
+{"op": "AM_YSE", "args": ["", "1", "60", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "0001-03-01/0001-12-31"}]}
+{"op": "AM_YSE", "args": ["", "1582", "1.0", " 7"], "java": ["FILLED_IN", {"dwc:eventDate": "1582-01-01/1582-01-07"}]}
+{"op": "AM_YSE", "args": ["", " 2020 ", "1", "1"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-01-01"}]}
+{"op": "AM_YSE", "args": ["", "1600", "1.0", "1.0"], "java": ["FILLED_IN", {"dwc:eventDate": "1600-01-01"}]}
+{"op": "AM_YSE", "args": ["", "9999", "1.0", "1.0"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-01-01"}]}
+{"op": "AM_YSE", "args": ["", "2021", "100", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "2021-04-10/2021-12-31"}]}
+{"op": "AM_YSE", "args": ["", " 2020 ", "1", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-01-01/2020-12-30"}]}
+{"op": "AM_YSE", "args": ["", "1600", "1.0", "1.0"], "java": ["FILLED_IN", {"dwc:eventDate": "1600-01-01"}]}
+{"op": "AM_YSE", "args": ["", " 2020 ", "60", "60"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-02-29"}]}
+{"op": "AM_YSE", "args": ["", "9999", " 7", " 7"], "java": ["FILLED_IN", {"dwc:eventDate": "9999-01-07"}]}
+{"op": "AM_YSE", "args": ["", "\u00002020", "1.0", "60"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-01-01/2020-02-29"}]}
+{"op": "AM_YSE", "args": ["", "1999", "1", "100"], "java": ["FILLED_IN", {"dwc:eventDate": "1999-01-01/1999-04-10"}]}
+{"op": "AM_YSE", "args": ["", "1999", "1.0", "60"], "java": ["FILLED_IN", {"dwc:eventDate": "1999-01-01/1999-03-01"}]}
+{"op": "AM_YSE", "args": ["", "2021", "60", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "2021-03-01/2021-12-31"}]}
+{"op": "AM_YSE", "args": ["", "\u00002020", "1", " 7"], "java": ["FILLED_IN", {"dwc:eventDate": "2020-01-01/2020-01-07"}]}
+{"op": "AM_YSE", "args": ["", "1", "1", "60"], "java": ["FILLED_IN", {"dwc:eventDate": "0001-01-01/0001-03-01"}]}
+{"op": "AM_YSE", "args": ["", "1999", "1.0", "365"], "java": ["FILLED_IN", {"dwc:eventDate": "1999"}]}
+{"op": "AM_YSE", "args": ["", "0", "1", "1.0"], "java": ["FILLED_IN", {"dwc:eventDate": "0000-01-01"}]}
+{"op": "AM_YSE", "args": ["", "1600", "366", "366"], "java": ["FILLED_IN", {"dwc:eventDate": "1600-12-31"}]}
+{"op": "AM_EFE", "args": ["0004-02-28/0004-03-01", null, null, null, null, "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "59", "dwc:year": "4"}]}
+{"op": "AM_EFE", "args": ["1900-02-01/1900-03-01", "", "5", null, "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "32", "dwc:year": "1900"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", "", "5", null, null, "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["1900-02-01/1900-03-01", "", null, "", "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "32", "dwc:year": "1900"}]}
+{"op": "AM_EFE", "args": ["2020-01-31/2020-02-01", null, "5", "9", "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "31", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-31", null, "5", "", null, "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", null, null, null, "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["1900-02-01/1900-03-01", "", "", null, "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:year": "1900"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", "", "5", "", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["1900-02-01/1900-03-01", "", "", "9", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:year": "1900"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-02-15", null, "", "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "46", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", "", "", "", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020", "", "", null, "", null], "java": ["FILLED_IN", {"dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02", "", "5", null, "3", ""], "java": ["FILLED_IN", {"dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01/2020-03", "", "5", null, "3", ""], "java": ["FILLED_IN", {"dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["-2000", "", "", "9", "", null], "java": ["FILLED_IN", {"dwc:year": "-2000"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", null, "5", "9", "3", "4"], "java": ["FILLED_IN", {"dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["2020/2020", "", null, null, null, "4"], "java": ["FILLED_IN", {"dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", "1999", null, "", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366"}]}
+{"op": "AM_EFE", "args": ["2019-12-31/2020-12-30", "1999", "", null, "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "365"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", "1999", null, null, "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366"}]}
+{"op": "AM_EFE", "args": ["2020-03-01/2021-02-28", null, null, "", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "59"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2021-01-01", "", null, null, "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["1500-01-01/1501-01-01", "", "5", "", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["0004-02-28/0004-03-01", null, null, "", null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "61", "dwc:startDayOfYear": "59", "dwc:year": "4"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31T10:00", "", null, "", null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", "5", "9", null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["2020-01-31/2020-02-01", null, "5", "", null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "32", "dwc:startDayOfYear": "31", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31", "", null, "", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-12-31T10:00", "", "", null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "366", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["1600-02-29/1601-02-28", "", "", "", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "59", "dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["2020-03-01/2021-02-28", null, "5", null, null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "59", "dwc:startDayOfYear": "61"}]}
+{"op": "AM_EFE", "args": ["0999-01-01/0999-12-31", "1999", "", null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "365", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["1600-02-29/1601-02-28", "1999", null, "9", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "59", "dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["2020-01-31/2020-02-01", "1999", "", "9", "", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "32", "dwc:startDayOfYear": "31"}]}
+{"op": "AM_EFE", "args": ["0004-03-01/0005-02-28", "1999", "5", "", null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "59", "dwc:startDayOfYear": "61"}]}
+{"op": "AM_EFE", "args": ["2019-12-31/2020-12-30", "1999", "", null, "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "365"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2021-01-01", "", null, null, "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["1600-02-29/1601-02-28", "", null, null, null, "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["0004-03-01/0005-02-28", "1999", null, null, "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "61"}]}
+{"op": "AM_EFE", "args": ["0400-01-01/0400-12-31", "1999", "", "", null, "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["0400-01-01/0400-12-31", null, "", null, "", "4"], "java": ["FILLED_IN", {"dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2021-01-01", "1999", "5", "9", "3", "4"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["0400-01-01/0400-12-31", "", "5", null, "3", "4"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["2020", "1999", null, null, null, "4"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["2020-01/2020-03", "1999", "5", "9", null, null], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["-2000", "1999", "5", null, "3", "4"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["-0001/0001", "1999", "5", "9", null, "4"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_EFE", "args": ["2020-W10", "", "5", "9", "", ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": ["-2000-03", null, "", "", null, null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": ["-2000-03", "", "", null, "", "4"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": ["-2000-03", "1999", "5", "9", "3", null], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": ["bad", "", null, "", null, "4"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": [null, "", null, "", null, ""], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "1999", "", null, "3", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "1"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "1999", "", null, "3", "4"], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "1999", null, null, "3", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "1999", null, null, "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "1999", "", null, null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "", "", "", null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2", "dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", null, null, "", null, ""], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2", "dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", null, "", "3", "4"], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", null, null, null, null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2", "dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00Z", null, "5", null, "3", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "", "5", null, "3", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", null, "5", null, null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["-0004-02-29", "", "5", null, "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:year": "-4"}]}
+{"op": "AM_EFE", "args": ["2020-032/2020-040", "1999", null, "9", "3", "4"], "java": ["FILLED_IN", {"dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-02", "1999", null, "9", "", ""], "java": ["FILLED_IN", {"dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-02", "1999", null, null, "", null], "java": ["FILLED_IN", {"dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "1999", "", null, "3", "4"], "java": ["FILLED_IN", {"dwc:month": "1"}]}
+{"op": "AM_EFE", "args": ["2020-02", "1999", "", null, null, "4"], "java": ["FILLED_IN", {"dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-032/2020-040", "1999", "", null, "3", "4"], "java": ["FILLED_IN", {"dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", null, "5", "", "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", "5", "", "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", "5", null, null, "4"], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "", "5", "", null, "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", null, "", null, "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", "", "", null, null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", "", null, null, null, null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "", "", null, "", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", null, null, "", null, ""], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", null, "", "", "", ""], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "1999", "5", "", "", null], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "1999", "5", "", "", ""], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00Z", "1999", "5", null, "", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-032", "1999", "5", "", null, ""], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "32", "dwc:startDayOfYear": "32"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", null, null, "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-31", "", null, "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "31", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", "", "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-31", null, "", "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "31", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00Z", "", null, "9", null, "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["0000-02-29", "", "", "9", "", "4"], "java": ["FILLED_IN", {"dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "0"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", null, null, null, "", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", null, null, "", "", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-032", null, "", "9", null, "4"], "java": ["FILLED_IN", {"dwc:month": "2", "dwc:startDayOfYear": "32", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-032", null, "", "9", null, "4"], "java": ["FILLED_IN", {"dwc:month": "2", "dwc:startDayOfYear": "32", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "1999", "", "9", "", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", null, "", null, "3", ""], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "", null, null, "3", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "", "", "", "3", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", null, "", null, "3", ""], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "1999", "5", null, "3", "4"], "java": ["FILLED_IN", {"dwc:day": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "1999", "", "9", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", "1999", null, null, "", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "1999", "", null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "1999", "", "9", null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-032/2020-040", "1999", "", null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "40", "dwc:month": "2", "dwc:startDayOfYear": "32"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", "1999", null, null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01", "1999", null, "", "3", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", null, "", "", "3", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", null, null, null, "3", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "", null, null, "3", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "", null, "", "3", "4"], "java": ["FILLED_IN", {"dwc:month": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02", null, "", "9", "3", "4"], "java": ["FILLED_IN", {"dwc:month": "2", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-032/2020-040", null, "", "9", "3", "4"], "java": ["FILLED_IN", {"dwc:month": "2", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-31", null, "", "", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "31", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", "", null, "", null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", "", null, "9", "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:month": "2", "dwc:startDayOfYear": "60", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-31", "", null, null, null, null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "31", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00/2020-01-02T10:00", null, "", "", null, ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01/2020-01-02", "", "", null, "", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "2", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00Z", "1999", "", null, null, null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "1999", "", null, null, ""], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "1", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-032", "1999", null, null, null, null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "32", "dwc:month": "2", "dwc:startDayOfYear": "32"}]}
+{"op": "AM_EFE", "args": ["2020-032", "1999", "", "9", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "32", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "1999", null, "9", "3", ""], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1", "dwc:month": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "1999", null, "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "1", "dwc:month": "1"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", "1999", "", "9", "3", null], "java": ["FILLED_IN", {"dwc:endDayOfYear": "60", "dwc:month": "2"}]}
+{"op": "AM_EFE", "args": ["2020-02-29", "1999", null, "", null, "4"], "java": ["FILLED_IN", {"dwc:day": "29", "dwc:month": "2", "dwc:startDayOfYear": "60"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00Z", "1999", "", null, "", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "1999", "", null, "", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "1", "dwc:startDayOfYear": "1"}]}
+{"op": "AM_EFE", "args": ["2020-032", "", null, null, "", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "2", "dwc:startDayOfYear": "32", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", "", "", null, "", "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-01-01T10:00:00", null, "", null, null, "4"], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:month": "1", "dwc:startDayOfYear": "1", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-032", "", "5", null, "3", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "32", "dwc:year": "2020"}]}
+{"op": "AM_EFE", "args": ["2020-032", null, "5", "", "3", null], "java": ["FILLED_IN", {"dwc:day": "1", "dwc:endDayOfYear": "32", "dwc:year": "2020"}]}
+{"op": "AM_VERB", "args": ["", "12 October"], "java": ["INTERNAL_PREREQUISITES_NOT_MET", null]}
+{"op": "AM_VERB", "args": ["", "12.3.1925"], "java": ["NOT_AMENDED", null]}
+{"op": "AM_VERB", "args": ["", "11 Aug. 1917"], "java": ["FILLED_IN", {"dwc:eventDate": "1917-08-11"}]}
