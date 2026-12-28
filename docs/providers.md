@@ -95,6 +95,12 @@ Step 11 (NAME rank and higher-taxon Tests):
   `GBIF_ARBITRARY` are unsupported (EXTERNAL_PREREQUISITES_NOT_MET), as is the reserved
   `https://invalid/...` address.
 
+Step 12 (NAME resolution Tests): the same providers. `catalogue-of-life` is required by all
+five Tests (search, `nameusage/ID`, `taxon/ID/classification` and `taxon/ID/synonyms`);
+`worms` and `irmng` serve the by-name and by-ID lookups when named in `bdqval:sourceAuthority`,
+and a context without them raises `ConfigurationError` for such a row. GBIF and APNI are
+EXTERNAL_PREREQUISITES_NOT_MET in these Tests.
+
 A 404 (ChecklistBank, Aphia) or an empty/204 Aphia answer means "no match"; any other
 non-200 status after retries, a timeout, or an unreadable or unexpected answer is
 EXTERNAL_PREREQUISITES_NOT_MET, never a scientific NOT_COMPLIANT. Only the first 100
@@ -102,8 +108,9 @@ results of a request are examined.
 
 Record the validation-data fixtures (development only, needs the network) with
 `tools/record_name_authorities.py tests/fixtures TG2.csv TG2_nonprinting.csv`; it writes
-`gbif_rank_vocabulary.json` and `name_catalogue_of_life.json` (recorded 2026-12-28 from
+`gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`, `name_worms.json` and `name_irmng.json` (recorded 2026-12-28 from
 rs.gbif.org and ChecklistBank dataset 3LR, the then-latest Catalogue of Life release).
-Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...`.
+Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...
+--replay worms=... --replay irmng=...`.
 The Catalogue of Life changes with each release, so a refreshed fixture can change the
 expected TG2 rows; the diff shows it.
