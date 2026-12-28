@@ -22,7 +22,7 @@ from typing import Any
 
 from bdq_qc.ffdq.context import ConfigurationError, Context, Provider
 
-from .http import HttpProvider
+from .http import HttpProvider, accepting
 from .recorded import ReplayProvider
 
 GBIF_VOCABULARIES = "gbif-vocabularies"
@@ -32,6 +32,14 @@ GBIF_SPECIES = "gbif-species"
 WORMS = "worms"
 IRMNG = "irmng"
 GETTY_TGN = "getty-tgn"
+ANNOSYS = "annosys"
+GBIF_OCCURRENCES = "gbif-occurrences"
+WEB_ANNOTATION = "web-annotation"
+
+_WEB_ANNOTATION_ACCEPT = (
+    'application/ld+json; profile="http://www.w3.org/ns/anno.jsonld", '
+    "application/ld+json, application/json"
+)
 
 # A builder receives the provider name and the HttpProvider options given to
 # standard_context (transport, timeout, retries, backoff, sleep, cache).
@@ -55,6 +63,16 @@ def _getty_builder(name: str, **options: Any) -> Provider:
     # Java's client starts at most ten requests a second
     options.setdefault("min_interval", 0.1)
     return HttpProvider(name, "live", **options)
+
+
+def _json_builder(timeout: float, accept: str) -> ProviderBuilder:
+    # Java's clients wait 30 s (AnnoSys, GBIF) or 15 s (Web Annotation) and ask for JSON
+    def build(name: str, **options: Any) -> Provider:
+        options.setdefault("timeout", timeout)
+        options.setdefault("transport", accepting(accept))
+        return HttpProvider(name, "live", **options)
+
+    return build
 
 
 def register_standard_provider(
@@ -169,3 +187,6 @@ register_standard_provider(GBIF_SPECIES)
 register_standard_provider(WORMS)
 register_standard_provider(IRMNG)
 register_standard_provider(GETTY_TGN, _getty_builder)
+register_standard_provider(ANNOSYS, _json_builder(30.0, "application/json"))
+register_standard_provider(GBIF_OCCURRENCES, _json_builder(30.0, "application/json"))
+register_standard_provider(WEB_ANNOTATION, _json_builder(15.0, _WEB_ANNOTATION_ACCEPT))

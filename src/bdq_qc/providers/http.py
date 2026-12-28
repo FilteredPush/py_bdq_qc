@@ -20,10 +20,23 @@ _SECRET = ("key", "token", "secret", "password", "auth")
 
 def urllib_transport(request: Request, timeout: float) -> Response:
     """Send a request with urllib. 4xx/5xx statuses are returned, not raised."""
+    return _send(request, timeout, {})
+
+
+def accepting(accept: str) -> Transport:
+    """A urllib transport that sends ``Accept: accept`` (for services that negotiate content)."""
+
+    def transport(request: Request, timeout: float) -> Response:
+        return _send(request, timeout, {"Accept": accept})
+
+    return transport
+
+
+def _send(request: Request, timeout: float, headers: dict[str, str]) -> Response:
     url = request.url
     if request.params:
         url += "?" + urllib.parse.urlencode(request.params)
-    http_request = urllib.request.Request(url, method=request.method)
+    http_request = urllib.request.Request(url, method=request.method, headers=headers)
     try:
         with urllib.request.urlopen(http_request, timeout=timeout) as reply:
             return Response(reply.status, reply.read().decode("utf-8", "replace"))

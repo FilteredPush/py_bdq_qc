@@ -2,9 +2,8 @@
 
 A Python implementation of the BDQ quality Tests, reimplementing the
 FilteredPush event date, scientific name, georeferencing, and
-record/occurrence quality libraries. The registry currently contains 98
-SingleRecord Tests and all 144 MultiRecord Measures; later implementation
-steps cover the remaining SingleRecord Tests.
+record/occurrence quality libraries. The registry contains all 110
+SingleRecord Tests and all 144 MultiRecord Measures (254 of 254).
 
 ## Installation
 
@@ -149,8 +148,9 @@ strict development overrides, not needed for normal runs:
 unrecorded request fails), and `--live NAME` from the live service;
 `--replay-dir DIR` configures every provider whose standard fixture file is in `DIR`
 (`gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
-`name_worms.json`, `name_irmng.json`, `getty_tgn.json` for `gbif-vocabularies`, `gbif-rank-vocabulary`,
-`catalogue-of-life`, `worms`, `irmng`, `getty-tgn`), for example `--replay-dir tests/fixtures`; it is as
+`name_worms.json`, `name_irmng.json`, `getty_tgn.json`, `annosys.json`, `gbif_occurrences.json`,
+`web_annotation.json` for `gbif-vocabularies`, `gbif-rank-vocabulary`, `catalogue-of-life`, `worms`, `irmng`,
+`getty-tgn`, `annosys`, `gbif-occurrences`, `web-annotation`), for example `--replay-dir tests/fixtures`; it is as
 strict as `--replay` (no network fallback), and `--replay` and `--live` take precedence over it;
 `--summary FILE` writes cumulative, per-file and per-label counts as JSON;
 with several files the per-file counts are also printed to stderr.
@@ -219,7 +219,9 @@ which need the optional `geo` extra (Shapely) and the datasets fetched by `bdq-q
 are in `docs/dependencies.md` and printed by `bdq-qc-data fetch`; the terrestrial/marine Test also
 needs the `worms` provider). The first four country and state Tests consult the Getty Thesaurus of Geographic
 Names (provider `getty-tgn`, which the Tests require); the ISO 3166, datahub and Natural Earth
-admin-0 country names are small tables inside the wheel. Numbers are read as Java does
+admin-0 country names are small tables inside the wheel. `ISSUE_ANNOTATION_NOTEMPTY` consults AnnoSys and the
+GBIF occurrence API (providers `annosys`, `gbif-occurrences`, `web-annotation`; chosen inside the Test, live by
+default). Numbers are read as Java does
 (ASCII digits, `.` and `-` only):
 
 ```python
@@ -230,7 +232,7 @@ registry.find("VALIDATION_YEAR_NOTEMPTY")  # by label, GUID, or version IRI
 info = registry.info("VALIDATION_YEAR_NOTEMPTY")
 info.terms("ActedUpon")  # ('dwc:year',) and likewise Consulted, Parameter
 response = registry.run_test("VALIDATION_YEAR_NOTEMPTY", {"dwc:year": "2020"})
-registry.unimplemented()  # the 1 of the standard's 254 Tests with no implementation
+registry.unimplemented()  # empty: all 254 of the standard's Tests are implemented
 ```
 
 `run_test` is a thin convenience for SingleRecord Tests: it reads only the

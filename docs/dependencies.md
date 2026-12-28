@@ -21,6 +21,7 @@ loads no optional dependency; `tests/test_versions.py` enforces this.
 | GeoTools `gt-referencing`, `gt-epsg-hsql`, `NADCONTransform`, proj4j + EPSG | Datum and CRS transformation, including NAD27 | `pyproj` (PROJ). NAD27 to WGS84 needs NADCON/NTv2 grids, which PROJ fetches on demand; Step 16 must pin them or accept PROJ's ballpark transform and record the difference (open item). |
 | `GeodeticCalculator` | Distances in metres | `pyproj.Geod`, or a local azimuthal equidistant projection as in the spike |
 | `gt-cql` (ECQL) | Attribute filters on shapefile features | Plain Python filters |
+| AnnoSys, GBIF occurrence API and Web Annotation collections | Annotation presence (Step 17) | Providers `annosys`, `gbif-occurrences`, `web-annotation`; recorded responses in CI |
 | Getty TGN and other gazetteer services | Gazetteer lookups | Providers (Step 1b), recorded responses in CI |
 
 ## Datasets (from the `geo_ref_qc` resources, about 60 MB as shapefiles)

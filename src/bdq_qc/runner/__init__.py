@@ -45,6 +45,9 @@ REPLAY_FIXTURES = {
     "name_worms.json": "worms",
     "name_irmng.json": "irmng",
     "getty_tgn.json": "getty-tgn",
+    "annosys.json": "annosys",
+    "gbif_occurrences.json": "gbif-occurrences",
+    "web_annotation.json": "web-annotation",
 }
 
 

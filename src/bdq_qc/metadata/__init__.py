@@ -1,8 +1,9 @@
 """Record and occurrence metadata quality checks."""
 
 from bdq_qc.ffdq import Registry
+from bdq_qc.providers.standard import ANNOSYS, GBIF_OCCURRENCES, WEB_ANNOTATION
 
-from . import conditional, counting, gbif, gbif_lists, license, local, notempty
+from . import annotation, conditional, counting, gbif, gbif_lists, license, local, notempty
 from .vocabulary import GBIF_VOCABULARIES
 
 registry = Registry()
@@ -21,6 +22,9 @@ for _factory in (
 ):
     registry.register_factory(_factory, requires=(GBIF_VOCABULARIES,))
 del _factory
+registry.register_factory(
+    annotation.issue_annotation_notempty, requires=(ANNOSYS, GBIF_OCCURRENCES, WEB_ANNOTATION)
+)
 for _function in (
     conditional.amendment_occurrencestatus_assumeddefault,
     counting.measure_amendments_proposed,

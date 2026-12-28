@@ -144,6 +144,17 @@ are local. `tools/record_getty_tgn.py tests/fixtures TG2.csv TG2_nonprinting.csv
 `getty_tgn.json` (only the requests the 41 rows cause; recorded 2026-12-28); the product itself
 never records.
 
+Step 17 (`ISSUE_ANNOTATION_NOTEMPTY`): `annosys` (`https://annosys.bgbm.fu-berlin.de/AnnoSys/services/records/`,
+JSON), `gbif-occurrences` (`https://api.gbif.org/v1/occurrence`, JSON) and `web-annotation` (any W3C Web Annotation
+collection address the caller names as `bdqval:annotationSystem`; sends Java's Accept header, 15 s) are cached live
+providers resolved lazily by the Test; a bound context is a strict override. AnnoSys is probed first
+(`records/-/-/-/annotations`), then GBIF supplies the institution/collection/catalogue triplets. A service
+outage, non-200 answer or malformed JSON is EXTERNAL_PREREQUISITES_NOT_MET; a GBIF 404 for an occurrence key is
+simply no triplet. `tools/record_annotation_systems.py tests/fixtures TG2.csv TG2_nonprinting.csv` records
+`gbif_occurrences.json` and `web_annotation.json` (and `annosys.json` when AnnoSys is reachable; with
+`--annosys-fixture FILE` it answers AnnoSys from a file and refuses to write when an outage was recorded).
+The committed `annosys.json` is reconstructed, not recorded (AnnoSys was unreachable on 2026-12-14 and 2026-12-28).
+
 Record the validation-data fixtures (development only, needs the network) with
 `tools/record_name_authorities.py tests/fixtures TG2.csv TG2_nonprinting.csv`; it writes
 `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`, `name_worms.json` and `name_irmng.json` (recorded 2026-12-28 from
@@ -151,8 +162,9 @@ rs.gbif.org and ChecklistBank dataset 3LR, the then-latest Catalogue of Life rel
 Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-of-life=...
 --replay worms=... --replay irmng=...`, or all at once with `bdq-run --replay-dir tests/fixtures`
 (it maps `gbif_vocabularies.json`, `gbif_rank_vocabulary.json`, `name_catalogue_of_life.json`,
-`name_worms.json`, `name_irmng.json` and `getty_tgn.json` to `gbif-vocabularies`,
-`gbif-rank-vocabulary`, `catalogue-of-life`, `worms`, `irmng` and `getty-tgn`; strict, no network fallback; `--replay` and `--live`
+`name_worms.json`, `name_irmng.json`, `getty_tgn.json`, `annosys.json`, `gbif_occurrences.json` and
+`web_annotation.json` to `gbif-vocabularies`, `gbif-rank-vocabulary`, `catalogue-of-life`, `worms`, `irmng`,
+`getty-tgn`, `annosys`, `gbif-occurrences` and `web-annotation`; strict, no network fallback; `--replay` and `--live`
 take precedence). Without a provider a row is reported `unconfigured`, not run.
 The Catalogue of Life changes with each release, so a refreshed fixture can change the
 expected TG2 rows; the diff shows it.

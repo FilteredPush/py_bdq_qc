@@ -78,3 +78,12 @@ latitude, longitude, countryCode, sourceAuthority) and `TRANSPOSED`
 `NEARCOUNTRY` (code, latitude, longitude, kilometres). `python tools/gen_coordinate_amendment_parity.py
 JAR OUT [DATA_DIR]` rewrites `tests/data/coordinate_amendment_java_parity.jsonl` (24,791 rows,
 about 22 minutes).
+
+## Annotation Test (Step 17)
+
+`AnnotationOracle.java` runs the helpers of `ISSUE_ANNOTATION_NOTEMPTY` (`ANNOSYS`, `QUERYABLE`, `TRIPLETS`,
+`RECORD`, `COLLECT`) and `WEB`, the whole Test against an in-process HTTP server (routes, `{base}` placeholder).
+Get the classpath with `mvn -o dependency:build-classpath -Dmdep.outputFile=CP.txt` in `rec_occur_qc`, compile with
+`javac -proc:none -cp rec_occur_qc-JAR:$(cat CP.txt) -d ORACLE_DIR AnnotationOracle.java`, then
+`python tools/gen_annotation_parity.py CLASSPATH ORACLE_DIR` rewrites `tests/data/annotation_java_parity.jsonl`
+(196 cases; 12 are Java exceptions).
