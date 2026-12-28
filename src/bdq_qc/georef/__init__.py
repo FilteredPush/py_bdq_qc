@@ -1,7 +1,7 @@
 """Georeferencing quality checks."""
 
 from bdq_qc.ffdq import Registry
-from bdq_qc.georef import presence, ranges
+from bdq_qc.georef import country, datum, presence, ranges
 
 registry = Registry()
 for _function in (
@@ -21,6 +21,10 @@ for _function in (
     ranges.validation_minelevation_inrange,
     ranges.validation_maxelevation_inrange,
     ranges.validation_minelevation_lessthan_maxelevation,
+    country.validation_countrycode_standard,
+    datum.validation_geodeticdatum_standard,
+    datum.amendment_geodeticdatum_standardized,
+    datum.amendment_geodeticdatum_assumeddefault,
 ):
     registry.register(_function)
 del _function
