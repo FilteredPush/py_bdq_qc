@@ -200,6 +200,24 @@ provider with timeouts and bounded retries, a thread-safe LRU cache with
 single flight, and a recording tool and replay provider for recorded
 service responses. `examples/` holds a minimal Test and execution framework.
 
+For arbitrary datasets, build a cached live context and check it before running:
+
+```python
+from bdq_qc.ffdq import discover
+from bdq_qc.providers import standard_context
+
+registry = discover()  # unbound: metadata only, no I/O
+context = standard_context()  # per process; no network at construction
+registry.check_providers(context)  # ConfigurationError names missing providers
+bound = registry.bind(context)
+```
+
+`registry.required_providers(labels)` and `registry.missing_providers(context,
+labels)` report provider names without running a Test; `registry.info(label)
+.providers` gives one Test's. `register_standard_provider(name, builder)` adds
+a provider to the factory, and `standard_context(transport=...)` accepts a fake
+transport. `replay_context({name: fixture})` is strict development-only replay.
+
 ## Dependencies, versions and benchmark
 
 Core use needs no dependencies; the `rdf` extra supplies Jinja2 and rdflib

@@ -104,6 +104,7 @@ class TestInfo:
     specification: str
     resource_type: str
     arguments: tuple[ArgumentInfo, ...]
+    providers: tuple[str, ...] = ()  # names of the Context providers the Test consults
 
     def terms(self, role: str) -> tuple[str, ...]:
         """The terms of the given role (``"ActedUpon"``, ``"Consulted"``, ``"Parameter"``)."""
@@ -233,6 +234,7 @@ class Registry:
         self._tests: dict[str, Callable[..., Any]] = {}
         self._index: dict[str, str] = {}  # GUID or version IRI to label
         self._factories: dict[str, Callable[[Context], Callable[..., Any]]] = {}
+        self._requires: dict[str, tuple[str, ...]] = {}  # label to required provider names
         self.context: Context | None = None
         for function in functions:
             self.register(function)
@@ -256,18 +258,27 @@ class Registry:
         self._index[meta.version] = meta.label
         return guarded
 
-    def register_factory(self, factory: Callable[[Context], F]) -> Callable[[Context], F]:
+    def register_factory(
+        self, factory: Callable[[Context], F], requires: Iterable[str] = ()
+    ) -> Callable[[Context], F]:
         """Register a Test that needs providers, as a function of a :class:`Context`.
 
         ``factory(context)`` returns the decorated Test function that uses
         ``context.provider(...)`` at call time. It is called once with an
         unbound context to read the metadata (so listing and introspection need
         no providers), and again by :meth:`bind` with the real one. The factory
-        must be cheap and must not contact any service.
+        must be cheap and must not contact any service. ``requires`` names the
+        providers the Test consults; they are public metadata
+        (:attr:`TestInfo.providers`, :meth:`required_providers`) that
+        frameworks use to check a context before running anything. A single
+        name given as a string is accepted.
         """
+        names = (requires,) if isinstance(requires, str) else tuple(dict.fromkeys(requires))
         function = factory(Context.unbound())
         self.register(function)
-        self._factories[metadata_of(function).label] = factory
+        label = metadata_of(function).label
+        self._factories[label] = factory
+        self._requires[label] = names
         return factory
 
     def bind(self, context: Context) -> "Registry":
@@ -284,15 +295,57 @@ class Registry:
             if factory is None:
                 bound.register(function)
             else:
-                bound.register_factory_bound(factory, context)
+                bound.register_factory_bound(factory, context, self._requires.get(label, ()))
         return bound
 
     def register_factory_bound(
-        self, factory: Callable[[Context], Callable[..., Any]], context: Context
+        self,
+        factory: Callable[[Context], Callable[..., Any]],
+        context: Context,
+        requires: tuple[str, ...] = (),
     ) -> None:
         function = factory(context)
         self.register(function)
-        self._factories[metadata_of(function).label] = factory
+        label = metadata_of(function).label
+        self._factories[label] = factory
+        self._requires[label] = requires
+
+    def required_providers(self, labels: Iterable[str] | None = None) -> tuple[str, ...]:
+        """The sorted provider names needed by the given Tests (all Tests if omitted).
+
+        Labels, GUIDs and version IRIs are accepted; an unknown one raises
+        ``KeyError``. Tests that consult no provider add nothing.
+        """
+        selected = (
+            list(self._requires)
+            if labels is None
+            else [metadata_of(self.lookup(x)).label for x in labels]
+        )
+        return tuple(sorted({n for label in selected for n in self._requires.get(label, ())}))
+
+    def missing_providers(
+        self, context: Context | None = None, labels: Iterable[str] | None = None
+    ) -> tuple[str, ...]:
+        """The required provider names that ``context`` does not supply.
+
+        ``context`` defaults to the context this registry is bound to; an
+        unbound registry or a context marked unbound supplies nothing. Nothing
+        is fetched and no Test is run. An empty result means execution will not
+        hit a missing-provider :class:`ConfigurationError`.
+        """
+        context = context if context is not None else self.context
+        have = context.providers if context is not None and context.bound else {}
+        return tuple(n for n in self.required_providers(labels) if n not in have)
+
+    def check_providers(
+        self, context: Context | None = None, labels: Iterable[str] | None = None
+    ) -> None:
+        """Raise :class:`ConfigurationError` naming every missing provider."""
+        missing = self.missing_providers(context, labels)
+        if missing:
+            raise ConfigurationError(
+                "missing provider(s) for the selected Tests: " + ", ".join(missing)
+            )
 
     def update(self, other: "Registry") -> None:
         """Add every Test of another registry, keeping provider factories."""
@@ -301,7 +354,7 @@ class Registry:
             if factory is None:
                 self.register(function)
             else:
-                self.register_factory(factory)
+                self.register_factory(factory, other._requires.get(label, ()))
 
     def __iter__(self) -> Iterator[Callable[..., Any]]:
         return iter(self._tests.values())
@@ -361,6 +414,7 @@ class Registry:
             meta.specification,
             meta.resource_type,
             tuple(declared),
+            self._requires.get(meta.label, ()),
         )
 
     def unimplemented(self) -> list[StandardTest]:

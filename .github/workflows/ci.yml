@@ -48,6 +48,7 @@ jobs:
           python -m venv /tmp/wheel-check
           /tmp/wheel-check/bin/pip install dist/*.whl
           /tmp/wheel-check/bin/bdq-run --help
+          /tmp/wheel-check/bin/python -c "from bdq_qc.ffdq import discover; from bdq_qc.providers import standard_context; r = discover(); assert not r.missing_providers(standard_context())"
           /tmp/wheel-check/bin/python -c "import bdq_qc.ffdq, sys; assert 'rdflib' not in sys.modules"
           /tmp/wheel-check/bin/pip install "$(ls dist/*.whl)[rdf]"
           /tmp/wheel-check/bin/bdq-generate --help

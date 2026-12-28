@@ -39,9 +39,9 @@ caches are ephemeral per context/process, not persistent cross-run authority
 snapshots. Do not add a production response-recording mode or replayable
 dataset-run artifact.
 
-The library will expose an explicit standard-context factory for its known
+The library exposes an explicit standard-context factory for its known
 cached live providers. Construction and discovery perform no network I/O.
-Provider-dependent registrations will expose required provider names through
+Provider-dependent registrations expose required provider names through
 public metadata so frameworks can preflight configuration without invoking a
 Test. `discover()` remains suitable for metadata and explicit embedding; the
 execution framework chooses and binds the context. `bdq-run` remains
@@ -1226,6 +1226,11 @@ status alternatives. Test that each amendment changes only its specified
 terms.
 
 ### Integration hardening — standard provider context and preflight
+
+**Status: done (2026-12-28).** Public API: `bdq_qc.providers.standard_context`,
+`replay_context`, `register_standard_provider`, `standard_provider_names`;
+`Registry.register_factory(..., requires=)`, `required_providers`,
+`missing_providers`, `check_providers`; `TestInfo.providers`.
 
 **Sequencing:** after Step 18 and before workbench W5a. This is new integration
 work, not part of the completed Step 1b status.

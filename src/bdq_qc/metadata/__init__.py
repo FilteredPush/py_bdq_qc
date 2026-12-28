@@ -3,6 +3,7 @@
 from bdq_qc.ffdq import Registry
 
 from . import gbif, gbif_lists, license, local, notempty
+from .vocabulary import GBIF_VOCABULARIES
 
 registry = Registry()
 for _factory in (
@@ -18,7 +19,7 @@ for _factory in (
     gbif_lists.typestatus_standard,
     gbif_lists.typestatus_standardized,
 ):
-    registry.register_factory(_factory)
+    registry.register_factory(_factory, requires=(GBIF_VOCABULARIES,))
 del _factory
 for _function in (
     license.validation_license_standard,
