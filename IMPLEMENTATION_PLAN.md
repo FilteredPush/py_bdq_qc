@@ -910,6 +910,26 @@ Java local-server tests (`TestServiceResilience`, `RemoteServiceClientTest`).
 single-flight tests pass under concurrency; parallel responses equal
 sequential responses; fault injection yields structured responses.
 
+**Status (2026-12-28, branch `step-1b-context-providers`):** implemented.
+`py_bdq_workbench` does not exist yet, so the in-repo example
+(`examples/mini_runner.py`, `examples/stub_provider_tests.py`) is the
+consumer; marker WB-A stays open until the workbench's first cut replaces it.
+
+- `bdq_qc.ffdq.context`: `Context`, `Provider`, `Request`, `Response`,
+  `ConfigurationError`, `ServiceUnavailable`, `UnrecordedRequest`.
+  `Registry.register_factory`, `bind` and `update` (used by `discover`) give
+  bound callables with the unbound signatures.
+- `bdq_qc.providers`: `LRUCache` (single flight, brief failure caching, fork
+  reset), `HttpProvider`, `RecordingProvider`, `ReplayProvider`,
+  `CachedProvider`. API rules are in `docs/providers.md`.
+- Tests: concurrency and single flight, retry/backoff, replay failing loudly,
+  sequential equal to threads, `fork` and `spawn`, with and without
+  distinct tuples, fault injection, and undeclared fields not changing a
+  response.
+- Not done here: bulk lookup (no provider needs it yet); an HTTP fixture
+  server, since transports are injectable and the recorded path is the CI
+  path; a CLI for the recorder (library API only).
+
 ### Step 1c — Dependency decisions, geospatial spike, and baseline benchmark
 
 **Work**
