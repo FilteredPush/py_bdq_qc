@@ -372,10 +372,12 @@ Additional invariants:
   `"none"`, `"null"`, `"None"`, `"NULL"`, `"\\N"`, `"unknown"` and
   `"a\x00"` are NotEmpty. String serializations of null are never converted
   to `None`; only the calling framework may do that before the Test runs.
-  Characters outside the range, such as U+007F or U+00A0, are not Empty
-  under the normative text even though the guide's glossary describes
-  "non-printing" as including 127; Step 0 records this as a point to confirm
-  against the nonprinting conformance rows. Do not use Python truthiness,
+  Characters outside the range, such as U+007F or U+00A0, are not Empty:
+  the definition is closed ("does not contain any characters or values other
+  than those in the range U+0000 to U+0020"), and the guide clarifies the
+  Java implementations' behavior rather than adding requirements. A
+  conformance row or Java result that disagrees with the definition is
+  recorded as a discrepancy (Step 0), not used to widen the predicate. Do not use Python truthiness,
   `str.strip()` (which strips more than the range) or a domain-specific
   null-like list in place of this predicate. Empty is evaluated at the point
   of Test evaluation, not assumed from the framework.
@@ -763,8 +765,9 @@ steps it contains, plus the packaging checks.
   disagrees with the CSV or is blocked by a service or environment problem;
   each entry has a cause and a decision, and nothing is fixed by editing the
   CSV. Resolve environment failures before writing Python Tests.
-- Confirm from the non-printing file whether U+007F and other characters
-  outside U+0000-U+0020 are expected to be Empty or NotEmpty (Section 2).
+- Check that the non-printing file's rows agree with the closed definition of
+  Empty (U+0000-U+0020 only; Section 2). Any row that does not is a
+  discrepancy for the ledger, to be raised with the BDQ maintainers.
 - Add a normalized comparison utility for Java output, Python JSONL, and the
   CSV expectations.
 
