@@ -2,7 +2,7 @@
 
 from bdq_qc.ffdq import Registry
 
-from . import gbif, gbif_lists, license, local, notempty
+from . import conditional, counting, gbif, gbif_lists, license, local, notempty
 from .vocabulary import GBIF_VOCABULARIES
 
 registry = Registry()
@@ -22,6 +22,11 @@ for _factory in (
     registry.register_factory(_factory, requires=(GBIF_VOCABULARIES,))
 del _factory
 for _function in (
+    conditional.amendment_occurrencestatus_assumeddefault,
+    counting.measure_amendments_proposed,
+    counting.measure_validationtests_compliant,
+    counting.measure_validationtests_notcompliant,
+    counting.measure_validationtests_prerequisitesnotmet,
     license.validation_license_standard,
     license.amendment_license_standardized,
     local.validation_dctype_standard,

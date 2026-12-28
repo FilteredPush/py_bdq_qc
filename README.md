@@ -160,8 +160,10 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Twenty-five SingleRecord Tests of the metadata domain are implemented so far
-(`bdq_qc.metadata`): seven `NotEmpty` Tests and the dc:type, basisOfRecord,
+Thirty SingleRecord Tests of the metadata domain are implemented so far
+(`bdq_qc.metadata`): seven `NotEmpty` Tests, `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`,
+the four counting Measures (`MEASURE_VALIDATIONTESTS_*`, `MEASURE_AMENDMENTS_PROPOSED`,
+which take a sequence of `SourcedResponse`, one per Test GUID) and the dc:type, basisOfRecord,
 occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
 sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the
 `gbif-vocabularies` provider); the example uses a Test that is not yet implemented:
