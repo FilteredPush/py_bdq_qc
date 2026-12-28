@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after the Step 6 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6 and 18 are implemented: 41 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (185 of the full 254-Test
-inventory). Step 7 is the next SingleRecord implementation step. The companion
+Status: active, revised 2026-12-28 after the Step 7 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7 and 18 are implemented: 45 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (189 of the full 254-Test
+inventory). Step 8 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1445,6 +1445,47 @@ validation CSVs, and no row that passed before changed. Decisions:
   2026-11-20 is used. (9) Java returns an empty map where Python has no result.
 
 ### Step 7 — TIME: eventDate interpretation, range, standardization, and duration
+
+**Status (2026-12-28, branch `step-7-eventdate`): done.** All 4 Tests are
+registered (45 SingleRecord Tests); conformance on both TG2 validation CSVs is
+407 + 81 rows passing, no regression.
+
+- `date/eventdate.py` has the four Tests; `date/verbatim.py` is a scoped Python
+  port of Java `DateUtils.extractDateFromVerbatimER` used by the Amendment.
+- STANDARD: Empty gives IPNM; the kernel's `DateInterval.parse` decides
+  COMPLIANT. INRANGE: `bdqval:earliestValidDate` defaults to `1582-11-15`,
+  `latestValidDate` to the last day of the current year (injectable clock); the
+  event interval must lie within the bounds (day granularity). Invalid bounds
+  give IPNM.
+- Amendment: valid values are NOT_AMENDED; otherwise a DATE or RANGE from the
+  verbatim parser is AMENDED (`{"dwc:eventDate": ...}`); ambiguous, suspect or
+  unparseable text is NOT_AMENDED.
+- Measure: whole dates count `duration_days * 86400`; timestamps use the
+  wall-clock difference (offsets ignored, as in Java) with exact fractional
+  hours and minutes; `T24` is next-day midnight; a mixed date/timestamp range,
+  or an end before the start, is IPNM. **Leap seconds are never counted and
+  second `60` is rejected by every Test** (the kernel's rule).
+- Tests: `test_date_eventdate.py` (TG2 rows, leap seconds, defaults) and the
+  Java recording `tests/data/eventdate_java_parity.jsonl` (1216 inputs: all
+  four Tests from the Java 3.2.1 oracle; `python` rows carry a `note`).
+- **Deferred to Step 8** (reported NOT_AMENDED here): the verbatim families not
+  ported (non-English locales, month and day ranges with month names or Roman
+  numerals, two-digit years, `-yyyy` BC forms and the DateUtils tail from about
+  line 1700). A 10,502-input comparison showed no other differences.
+- Discrepancies with Java, for the maintainers: (1) Java's measure fails on
+  hour-only times (`T00`); Python accepts them. (2) Java reads `T24`, `T24:00`
+  as hour 0 of the same day and its STANDARD rejects `T24:00:00`; the kernel
+  accepts it and the measure treats it as next-day midnight. (3) Java drops
+  fractional hours and minutes. (4) Java's measure accepts `T17:00` abbreviations
+  and `+HHMM` after seconds; the kernel rejects them. (5) Lower-case `t`: Java
+  STANDARD is COMPLIANT but INRANGE NOT_COMPLIANT; the kernel rejects it
+  everywhere. (6) `Z[UTC]` zone ids are not supported. (7) Java leaves the
+  amendment state null (NOT_RUN) for suspect text; Python gives NOT_AMENDED.
+  (8) Java INRANGE throws a NullPointerException for invalid bounds; Python
+  gives IPNM. (9) Java ignores time zones in the measure, and so does Python
+  (documented limitation). (10) Java returns an empty map for no amendment.
+  (11) A reversed same-day time range is COMPLIANT for STANDARD (day level) but
+  IPNM for the measure.
 
 **Tests (4; 54 + 7 rows; cumulative 45 Tests, 407 + 81 rows)**
 
