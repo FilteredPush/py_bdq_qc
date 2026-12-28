@@ -29,7 +29,7 @@ def test_registered_with_the_standard_metadata():
         assert (info.guid, info.version) == (standard[label].guid, standard[label].version)
         assert info.kind == "Amendment" and info.resource_type == "SingleRecord"
         assert [(a.role, a.term) for a in info.arguments] == [("ActedUpon", term)]
-    assert len(registry) == 11
+    assert len(registry) == 15
 
 
 @pytest.mark.parametrize("value", [None, "", " ", "\t\n", "\x00", "\x0e\x0f"])
