@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after the Step 7 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7 and 18 are implemented: 45 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (189 of the full 254-Test
-inventory). Step 8 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 8 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8 and 18 are implemented: 49 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (193 of the full 254-Test
+inventory). Step 9 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1469,9 +1469,7 @@ registered (45 SingleRecord Tests); conformance on both TG2 validation CSVs is
   Java recording `tests/data/eventdate_java_parity.jsonl` (1216 inputs: all
   four Tests from the Java 3.2.1 oracle; `python` rows carry a `note`).
 - **Deferred to Step 8** (reported NOT_AMENDED here): the verbatim families not
-  ported (non-English locales, month and day ranges with month names or Roman
-  numerals, two-digit years, `-yyyy` BC forms and the DateUtils tail from about
-  line 1700). A 10,502-input comparison showed no other differences.
+  ported. Step 8 ported them (see its status block).
 - Discrepancies with Java, for the maintainers: (1) Java's measure fails on
   hour-only times (`T00`); Python accepts them. (2) Java reads `T24`, `T24:00`
   as hour 0 of the same day and its STANDARD rejects `T24:00:00`; the kernel
@@ -1504,6 +1502,39 @@ valid dates. Keep leap-second behavior explicit rather than inheriting an
 unexamined library convention.
 
 ### Step 8 — TIME: construct eventDate and event fields
+
+**Status: implemented** (`bdq_qc.date.construct`, plus the verbatim families
+deferred from Step 7: `cleanmonth.py`, `javafmt.py`, `month_names.py`,
+`verbatim_tail.py`; `DateInterval.to_string(year_of_era=True)`). `bdq-run` on
+both TG2 files: 456 + 85 rows pass, no regression, new rows all pass.
+
+- Verification: the Java 3.2.1 oracle (read-only) was run on a 45,566-string
+  corpus for the verbatim reader (102 intentional differences, below) and on
+  14,500 fuzzed inputs for the four Tests (0 differences). Recordings:
+  `tests/data/verbatim_java_parity.jsonl` (3846 rows) and
+  `tests/data/construct_java_parity.jsonl` (290 rows), replayed by
+  `tests/test_date_construct.py`.
+- Discrepancies with Java and the specifications, for the maintainers:
+  (1) FROM_VERBATIM: the specification says NOT_AMENDED for text that cannot be
+  read, but Java and the TG2 data (row 682) give IPNM; followed the data.
+  (2) Java returns an empty map for no change, Python no value.
+  (3) Java `@ProvidesVersion` dates (2024) differ from the RDF versions.
+  (4) The Java YMD specification text has the typo "INTERNAL _PREREQUISITES_NOT_MET".
+  (5) Python `DateInterval` rejects time-zone names and offsets that Java's
+  `LocalDateInterval` accepts in 71 corpus strings, and accepts `T24:00`
+  (31 strings) that Java rejects.
+  (6) Java's `DateTimeFormatterBuilder...toFormatter()` ignores the `withLocale`
+  calls, so the 17 "locales" of the verbatim reader all read English (the JVM
+  default); the port is English only.
+  (7) `cleanMonth` has typos that change results (`Februaryy`, `Sepember`);
+  reproduced, since Java does not parse the cleaned text for those families.
+  (8) Java formats years as year-of-era (`0000` gives `0001`, `-2000` gives
+  `2001`); reproduced for verbatim results. YMD rejects `-2000` and two-digit years.
+  (9) The regex `[ ]*{0,1}` is accepted by Java as `[ ]*`.
+  (10) EVENT_FROM_EVENTDATE: `includesLeapDay` builds `<year>-02-29`, so years 0
+  to 999 never count a leap day; the year scale test follows.
+  (11) YEARSTART: the spec says "less than"; Java (and Python) accept equal
+  days and reject only end before start.
 
 **Tests (4; 49 + 4 rows; cumulative 49 Tests, 456 + 85 rows)**
 

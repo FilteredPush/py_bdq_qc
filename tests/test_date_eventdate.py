@@ -45,7 +45,7 @@ def test_registered_with_the_standard_metadata():
         assert registry.lookup(info.version) is registry.lookup(label)
         assert (info.guid, info.version) == (published[label].guid, published[label].version)
         assert info.resource_type == "SingleRecord"
-    assert len(registry) == 15
+    assert len(registry) == 19
 
 
 def test_standard():

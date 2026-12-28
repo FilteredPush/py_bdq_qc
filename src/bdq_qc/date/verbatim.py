@@ -11,10 +11,16 @@ ported is reported as ``NOT_RUN``, which the Amendments treat as not amended.
 """
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 
+from bdq_qc.date import verbatim_tail as tail
 from bdq_qc.date.civil import CivilDate
+from bdq_qc.date.cleanmonth import clean_month
+from bdq_qc.date.interval import DateInterval, EventDateError
+from bdq_qc.date.javafmt import parse_with, year_of_era_text, yyyy_mm
+from bdq_qc.date.verbatim_tail import locale_loop
 from bdq_qc.ffdq import is_empty
 
 YEAR_BEFORE_SUSPECT = 1000
@@ -26,6 +32,7 @@ class State(Enum):
     RANGE = "RANGE"
     AMBIGUOUS = "AMBIGUOUS"
     SUSPECT = "SUSPECT"
+    DISJUNCT_RANGE = "DISJUNCT_RANGE"
 
 
 @dataclass(frozen=True)
@@ -55,48 +62,6 @@ _MONTH_BY_NAME.update({name[:3]: number for number, name in enumerate(_MONTHS, 1
 _WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 _WEEKDAY_BY_NAME = {name: number for number, name in enumerate(_WEEKDAYS)}
 _WEEKDAY_BY_NAME.update({name[:3]: number for number, name in enumerate(_WEEKDAYS)})
-
-_ALL_CAPS_MONTHS = tuple((name.upper(), name) for name in _MONTHS)
-_SHOUTED_ABBREVIATIONS = tuple((name[:3].upper(), name[:3]) for name in _MONTHS)
-
-
-def clean_month(text: str) -> str:
-    """``DateUtils.cleanMonth`` for English: spelling and case variants of month names."""
-    cleaned = text
-    for old, new in (
-        ("Sept.", "Sep."),
-        ("sEPT.", "Sep."),
-        ("SEpt.", "Sep."),
-        ("Sept ", "Sep. "),
-        ("Sept-", "Sep-"),
-        ("Sept,", "Sep.,"),
-        ("Sept/", "Sep./"),
-    ):
-        cleaned = cleaned.replace(old, new)
-    cleaned = cleaned.replace("  ", " ").strip(_JAVA_BLANK)
-    cleaned = cleaned.replace(" ,", ",").replace(" - ", "-").replace("- ", "-").replace(" -", "-")
-    if re.fullmatch(r"(?s).*[0-9]{4}\.", cleaned):
-        cleaned = cleaned[:-1]
-    for old, new in (
-        ("Jly. ", "July "),
-        ("Jly ", "July "),
-        ("Febr.", "February"),
-        ("Jully ", "July "),
-        ("Septmber", "September"),
-        ("Febuary", "February"),
-        ("Janauary", "January"),
-    ):
-        cleaned = cleaned.replace(old, new)
-    for upper, title in _ALL_CAPS_MONTHS:
-        cleaned = cleaned.replace(upper, title)
-    for upper, title in _SHOUTED_ABBREVIATIONS:
-        cleaned = cleaned.replace(upper, title)
-    for name in _MONTHS:
-        cleaned = cleaned.replace(name.lower(), name)
-    for name in _MONTHS:
-        cleaned = cleaned.replace(name[:3].lower() + " ", name[:3] + " ")
-    return cleaned
-
 
 _JAVA_BLANK = "".join(chr(code) for code in range(0x21))
 
@@ -208,7 +173,7 @@ def _month_year_numeric(text: str) -> Extracted | None:
     """``mm/yyyy`` (also with ``-`` or a space)."""
     if match := re.fullmatch(rf"([0-9]{{1,2}})[-/ ]({_YEAR4})", text):
         if date := _date(int(match[2]), int(match[1]), 1):
-            return Extracted(State.RANGE, _iso(date)[:7])
+            return Extracted(State.RANGE, yyyy_mm(date))
     return None
 
 
@@ -232,13 +197,28 @@ def _ordinal_range(text: str) -> Extracted | None:
     return None
 
 
+_WORD_MONTH_YEAR_PATTERNS = (
+    "dd'-'LLL'-'uuuu",
+    "dd'-'LLL'/'uuuu",
+    "dd'-'LLL' 'uuuu",
+    "dd'-'LLLL'-'uuuu",
+    "dd'-'LLLL'/'uuuu",
+    "dd'-'LLLL' 'uuuu",
+)
+
+
 def _word_month_year(text: str) -> Extracted | None:
-    """``Jan-1980``, ``June, 1980``, ``January 1980``."""
-    cleaned = re.sub(r"-(-)+", "-", re.sub(r"[/.,\s]", "-", clean_month(text)))
-    if match := re.fullmatch(rf"([A-Za-z]+)-({_YEAR4})", cleaned):
-        month = _MONTH_BY_NAME.get(match[1])
-        if month and (date := _date(int(match[2]), month, 1)):
-            return Extracted(State.RANGE, _iso(date)[:7])
+    """``Jan-1980``, ``Jan./1980`` as written, then ``June, 1980`` with month names cleaned."""
+    if re.fullmatch(r"[A-Za-z]{3,9}[.]?[ ]?[-/ ][0-9]{4}", text):
+        date = parse_with(_WORD_MONTH_YEAR_PATTERNS, "01-" + text.replace(".", ""))
+        if date:
+            return Extracted(State.RANGE, yyyy_mm(date))
+    if re.fullmatch(r"[A-Za-z]{3,9}[.]?[,]?[ ]?[0-9]{4}", text):
+        cleaned = clean_month(text).replace(".", "-").replace(",", "-").replace(" ", "-")
+        cleaned = "01-" + cleaned.replace("--", "-").replace("--", "-")
+        date = parse_with(_WORD_MONTH_YEAR_PATTERNS, cleaned)
+        if date:
+            return Extracted(State.RANGE, yyyy_mm(date))
     return None
 
 
@@ -276,30 +256,48 @@ def _weekday_ordinal(text: str) -> Extracted | None:
 _SUFFIX = r"(?:st|nd|rd|th|d)?"
 
 
+_WORD_DAY_MONTH_YEAR_PATTERNS = (
+    "dd'-'LLLL'-'uuuu",
+    "LLLL'-'dd'-'uuuu",
+    "dd'-'LLL'-'uuuu",
+    "LLL'-'dd'-'uuuu",
+    "d'-'LLLL'-'uuuu",
+    "LLLL'-'d'-'uuuu",
+    "d'-'LLL'-'uuuu",
+    "LLL'-'d'-'uuuu",
+)
+
+
 def _word_day_month_year(text: str) -> Extracted | None:
-    """``03/Jan/1982``, ``Jan-03-1982``, ``Jan 03, 1982``, ``3 Jan, 1982``."""
-    if not re.fullmatch(
+    """``03/Jan/1982``, ``Jan-03-1982``, then (month names cleaned) ``Jan 03, 1982``."""
+    if re.fullmatch(
+        r"([0-9]{1,2}|[A-Za-z]+)[-/. ]([0-9]{1,2}|[A-Za-z]+),?[-/. ][0-9]{4}", text
+    ) and (
+        date := parse_with(
+            _WORD_DAY_MONTH_YEAR_PATTERNS,
+            text.replace("/", "-")
+            .replace(".", "-")
+            .replace(" ", "-")
+            .replace("--", "-")
+            .replace(",", ""),
+        )
+    ):
+        return Extracted(State.DATE, _iso(date))
+    if re.fullmatch(
         r"([0-9]{1,2}|[A-Za-z]+)[-/. ]{1,2}([0-9]{1,2}|[A-Za-z]+),?[-/., ]{1,2}[0-9]{4}", text
     ):
-        return None
-    cleaned = clean_month(text)
-    cleaned = (
-        cleaned.replace("/", "-")
-        .replace(".", "-")
-        .replace(" ", "-")
-        .replace("--", "-")
-        .replace(",", "-")
-    )
-    cleaned = cleaned.replace("--", "-").replace("--", "-")
-    if match := re.fullmatch(rf"([0-9]{{1,2}})-([A-Za-z]+)-({_YEAR4})", cleaned):
-        day, name, year = match[1], match[2], match[3]
-    elif match := re.fullmatch(rf"([A-Za-z]+)-([0-9]{{1,2}})-({_YEAR4})", cleaned):
-        name, day, year = match[1], match[2], match[3]
-    else:
-        return None
-    month = _MONTH_BY_NAME.get(name)
-    if month and (date := _date(int(year), month, int(day))):
-        return Extracted(State.DATE, _iso(date))
+        cleaned = (
+            clean_month(text)
+            .replace("/", "-")
+            .replace(".", "-")
+            .replace(" ", "-")
+            .replace("--", "-")
+            .replace(",", "-")
+            .replace("--", "-")
+            .replace("--", "-")
+        )
+        if date := parse_with(_WORD_DAY_MONTH_YEAR_PATTERNS, cleaned):
+            return Extracted(State.DATE, _iso(date))
     return None
 
 
@@ -313,7 +311,7 @@ def _x_forms(text: str) -> Extracted | None:
         if match:
             month = int(match[1]) if match[1].isdigit() else _MONTH_BY_NAME.get(match[1])
             if month and (date := _date(int(match[2]), month, 1)):
-                return Extracted(State.RANGE, _iso(date)[:7])
+                return Extracted(State.RANGE, yyyy_mm(date))
     if re.fullmatch(rf"[X*]{{2,3}}[-/. ][X*]{{2,3}}[-/. ]{_YEAR4}", text):
         cleaned = text.replace("/", "-").replace(".", "-").replace(" ", "-").replace("--", "-")
         cleaned = cleaned.replace(",", "")
@@ -345,7 +343,7 @@ def _year_month(text: str) -> Extracted | None:
     if match:
         month = int(match[2]) if match[2].isdigit() else _MONTH_BY_NAME.get(match[2])
         if month and (date := _date(int(match[1]), month, 1)):
-            result = _iso(date)[:7]
+            result = yyyy_mm(date)
             if re.fullmatch(rf"{_YEAR4}-[0-9]{{2}}", text):
                 century, end_bits = text[:2], text[5:7]
                 if int(text[:4]) >= int(century + end_bits):
@@ -355,7 +353,7 @@ def _year_month(text: str) -> Extracted | None:
     if re.fullmatch(rf"{_YEAR4}-[0-9]{{2}}", text):
         first, last = int(text[:4]), int(text[:2] + text[5:7])
         if first <= last:
-            return Extracted(State.RANGE, f"{first:04d}/{last:04d}")
+            return Extracted(State.RANGE, f"{year_of_era_text(first)}/{year_of_era_text(last)}")
     return None
 
 
@@ -367,24 +365,9 @@ def _basic_date(text: str) -> Extracted | None:
 
 
 def _word_year_day(text: str) -> Extracted | None:
-    """``yyyy-Mon-d`` and ``d-Mon-yyyy`` in separator variants, with ordinal suffixes."""
-    cleaned = clean_month(text)
-    for old in ("/", ".", " ", ":", ";", ","):
-        cleaned = cleaned.replace(old, "-")
-    cleaned = re.sub(r"-+", "-", cleaned)
-    cleaned = re.sub(r"-$", "", cleaned)
-    if match := re.fullmatch(rf"({_YEAR4})-([A-Za-z]+)-([0-9]{{1,2}}){_SUFFIX}", cleaned):
-        year, name, day = match[1], match[2], match[3]
-    elif match := re.fullmatch(rf"([A-Za-z]+)-([0-9]{{1,2}}){_SUFFIX}-({_YEAR4})", cleaned):
-        name, day, year = match[1], match[2], match[3]
-    elif match := re.fullmatch(rf"([0-9]{{1,2}}){_SUFFIX}-([A-Za-z]+)-({_YEAR4})", cleaned):
-        day, name, year = match[1], match[2], match[3]
-    else:
-        return None
-    month = _MONTH_BY_NAME.get(name)
-    if month and (date := _date(int(year), month, int(day))):
-        return Extracted(State.DATE, _iso(date))
-    return None
+    """The patterns of ``DateUtils`` over the month names of 17 locales."""
+    result = locale_loop(text)
+    return Extracted(State.DATE, result) if result else None
 
 
 def _year_range(text: str) -> Extracted | None:
@@ -421,32 +404,76 @@ def _preprocess(text: str) -> str:
     return text
 
 
-def _start_year(result: str) -> int | None:
-    match = re.match(r"-?[0-9]{4}", result)
-    return int(match.group()) if match else None
+def _suspect_start(result: str) -> bool:
+    try:
+        return DateInterval.parse(result).start.year < YEAR_BEFORE_SUSPECT
+    except EventDateError:
+        return True
 
 
 def extract_date_from_verbatim(
     text: str | None, assume_month_first: bool | None = None
 ) -> Extracted:
-    """Read ``text`` into a date or range; ``NOT_RUN`` when no ported family applies."""
+    """Read ``text`` into a date or range; ``NOT_RUN`` when no family applies."""
     if text is None:
         return _NOT_RUN
     text = _preprocess(text)
     if is_empty(text):
         return _NOT_RUN
-    result = _classify(text, assume_month_first)
+    result, text = _classify(text, assume_month_first)
     if result.state is State.NOT_RUN or result.result is None:
         return result
-    start = _start_year(result.result)
-    if start is None or start < YEAR_BEFORE_SUSPECT:
-        return Extracted(State.SUSPECT, result.result)
-    if not re.search(r"[0-9]{4}", text):
+    if _suspect_start(result.result):
+        result = Extracted(State.SUSPECT, result.result)
+    if not re.fullmatch(r"(?s).*[0-9]{4}.*", text) and not re.fullmatch(
+        r"[1-2][07-9] [0-9]{1,2}/([0-9]{1,2}|[IVXivx]{1,4}) [0-9]{2}", text
+    ):
         return _NOT_RUN
     return result
 
 
-def _classify(text: str, assume_month_first: bool | None) -> Extracted:
+def _as_pair(found: tuple[str, str | None]) -> Extracted:
+    return Extracted(State(found[0]), found[1])
+
+
+def _classify(text: str, assume_month_first: bool | None) -> tuple[Extracted, str]:
+    found = _classify_early(text, assume_month_first)
+    if found.state is not State.NOT_RUN:
+        return found, text
+    return _classify_late(text, assume_month_first)
+
+
+def _classify_late(text: str, assume_month_first: bool | None) -> tuple[Extracted, str]:
+    def recurse(part: str) -> tuple[str, str | None]:
+        found = extract_date_from_verbatim(part, assume_month_first)
+        return found.state.value, found.result
+
+    if (month_year := tail.month_year(text)) is not None:
+        return _as_pair(month_year), text
+    if (found := _year_range(text)) is not None:
+        return found, text
+    month_result, text = tail.month_range(text)
+    if month_result is not None:
+        return _as_pair(month_result), text
+    day_result, text = tail.day_month_range(text)
+    steps: tuple[Callable[[], tuple[str, str] | None], ...] = (
+        lambda: day_result,
+        lambda: tail.month_day_range(text),
+        lambda: tail.day_month_range_slashes(text),
+        lambda: tail.same_month_days(text),
+        lambda: tail.day_in_every_month(text, recurse),
+        lambda: tail.century_day_month_year(text),
+        lambda: tail.month_range_iso(text),
+        lambda: tail.generic_interval(text),
+        lambda: tail.month_day_range_with_to(text, recurse),
+    )
+    for step in steps:
+        if (stepped := step()) is not None:
+            return _as_pair(stepped), text
+    return _NOT_RUN, text
+
+
+def _classify_early(text: str, assume_month_first: bool | None) -> Extracted:
     for family in (
         _first_iso_family,
         _slash_family,
@@ -476,7 +503,7 @@ def _classify(text: str, assume_month_first: bool | None) -> Extracted:
     ):
         if (found := family(text)) is not None:
             return found
-    for family in (_word_year_day, _year_range):
+    for family in (_word_year_day,):
         if (found := family(text)) is not None:
             return found
     return _NOT_RUN
