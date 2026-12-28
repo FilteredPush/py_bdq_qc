@@ -1,7 +1,7 @@
 """Georeferencing quality checks."""
 
 from bdq_qc.ffdq import Registry
-from bdq_qc.georef import country, datum, presence, ranges
+from bdq_qc.georef import country, datum, presence, ranges, verbatim_coordinates, verbatim_range
 
 registry = Registry()
 for _function in (
@@ -25,6 +25,9 @@ for _function in (
     datum.validation_geodeticdatum_standard,
     datum.amendment_geodeticdatum_standardized,
     datum.amendment_geodeticdatum_assumeddefault,
+    verbatim_coordinates.amendment_coordinates_from_verbatim,
+    verbatim_range.amendment_mindepthmaxdepth_from_verbatim,
+    verbatim_range.amendment_minelevationmaxelevation_from_verbatim,
 ):
     registry.register(_function)
 del _function
