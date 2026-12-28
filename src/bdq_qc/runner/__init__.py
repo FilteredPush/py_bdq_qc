@@ -9,7 +9,7 @@ from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any, get_args, get_origin, get_type_hints
 
 from bdq_qc.ffdq import (
     DEFECT_COMMENT,
@@ -19,7 +19,9 @@ from bdq_qc.ffdq import (
     Provider,
     Registry,
     ResultState,
+    SourcedResponse,
     discover,
+    parse_response_list,
     same_result,
     standard_tests,
 )
@@ -48,19 +50,29 @@ def _column(row: Mapping[str, str], term: str) -> str | None:
     return next((name for name in candidates if name in row), None)
 
 
-def bind(
-    function: Callable[..., Any], row: Mapping[str, str]
-) -> tuple[dict[str, str | None], list[str]]:
+def _takes_responses(hint: Any) -> bool:
+    """Does the type hint of an argument involve SourcedResponse (a simulated Response list)?"""
+    if hint is SourcedResponse:
+        return True
+    if get_origin(hint) is Annotated:
+        hint = get_args(hint)[0]
+    return any(_takes_responses(item) for item in get_args(hint)) or hint is SourcedResponse
+
+
+def bind(function: Callable[..., Any], row: Mapping[str, str]) -> tuple[dict[str, Any], list[str]]:
     """Bind validation-data columns to the arguments of a test.
 
     All values are strings, as in the data; they are not typed. An empty
     cell is None for ActedUpon and Consulted terms, and leaves a Parameter
     at its default. Returns the keyword arguments and the names of required
-    arguments that have no column.
+    arguments that have no column. An argument that takes SourcedResponse
+    objects (the counting Measures) is parsed from the data's simulated
+    Response list; ``ValueError`` if that text is malformed.
     """
-    kwargs: dict[str, str | None] = {}
+    kwargs: dict[str, Any] = {}
     missing: list[str] = []
     parameters = inspect.signature(function).parameters
+    hints = get_type_hints(function, include_extras=True)
     for name, annotation in arguments(function):
         column = _column(row, annotation.term)
         if column is None:
@@ -74,6 +86,8 @@ def bind(
         if isinstance(annotation, Parameter):
             if value.strip():
                 kwargs[name] = value
+        elif _takes_responses(hints.get(name)):
+            kwargs[name] = parse_response_list(value)
         else:
             kwargs[name] = value or None
     return kwargs, missing
@@ -122,7 +136,7 @@ def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
 
     The outcome is pass, fail, unsupported, unimplemented or error. Every
     outcome other than pass and fail has a stable ``code``: no_implementation,
-    not_implemented, missing_column, exception, malformed_response or defect.
+    not_implemented, missing_column, malformed_input, exception, malformed_response or defect.
     """
     for column in ("Response.status", "Response.result"):
         if column not in row:
@@ -131,7 +145,10 @@ def run_row(row: Mapping[str, str], registry: Registry) -> dict[str, Any]:
     function = registry.get(row["Label"])
     if function is None:
         return _problem(record, "unsupported", "no_implementation")
-    kwargs, missing = bind(function, row)
+    try:
+        kwargs, missing = bind(function, row)
+    except ValueError as error:
+        return _problem(record, "error", "malformed_input", str(error))
     if missing:
         return _problem(record, "error", "missing_column", "no column for " + ", ".join(missing))
     try:
