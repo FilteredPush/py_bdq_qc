@@ -20,3 +20,10 @@ uninomial, rank, or `UNPARSABLE`). Output rows are `{"op", "args", "java"}`.
 and tables by reflection; `tools/gen_gbif_data.py` turns the dumps into
 `src/bdq_qc/sciname/_gbif_data.py`. Run both dumpers with the same classpath as above and
 see the docstring of the generator for the file arguments.
+
+## SPACE Tests (Step 13a)
+
+`SpaceOracle.java` runs the 16 `geo_ref_qc` SPACE Tests: one JSON object per line
+`{"op": LABEL, "args": [...]}`, arguments in the Java signature order with parameters last.
+Compile with `javac -proc:none -cp <geo_ref_qc executable jar> -d OUT SpaceOracle.java`, then
+`python tools/gen_space_parity.py JAR OUT` rewrites `tests/data/space_java_parity.jsonl`.
