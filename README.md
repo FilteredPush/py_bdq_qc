@@ -131,6 +131,15 @@ the signature, an unknown identifier or parameter, and registration errors
 `parse_int` and `parse_float` parse numbers strictly from strings;
 `parse_response_list` and `response_matches` are adapters for validation data.
 
+## Providers and execution context
+
+Tests that consult an authority are registered as functions of a `Context`
+and bound with `Registry.bind(context)`; see
+[docs/providers.md](docs/providers.md). `bdq_qc.providers` has an HTTP
+provider with timeouts and bounded retries, a thread-safe LRU cache with
+single flight, and a recording tool and replay provider for recorded
+service responses. `examples/` holds a minimal Test and execution framework.
+
 ## Development
 
 ```sh

@@ -1,6 +1,15 @@
 """Responses, annotations, and discovery for BDQ tests."""
 
 from .compare import response_matches, same_result
+from .context import (
+    ConfigurationError,
+    Context,
+    Provider,
+    Request,
+    Response,
+    ServiceUnavailable,
+    UnrecordedRequest,
+)
 from .empty import is_empty, is_not_empty
 from .model import (
     AmendmentValue,
@@ -31,6 +40,13 @@ from .standard import StandardTest, standard_tests
 __all__ = [
     "DEFECT_COMMENT",
     "ActedUpon",
+    "ConfigurationError",
+    "Context",
+    "Provider",
+    "Request",
+    "Response",
+    "ServiceUnavailable",
+    "UnrecordedRequest",
     "AmendmentValue",
     "ArgumentInfo",
     "ComplianceValue",
