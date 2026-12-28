@@ -135,4 +135,4 @@ def test_country_notempty_high_seas():
 
 def test_registered():
     assert len(_FUNCTIONS) == 16
-    assert len(registry) == 32
+    assert len(registry) == 34

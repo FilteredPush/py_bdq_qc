@@ -14,6 +14,7 @@ Distances are the planar distance in degrees, as Java's: GeoTools ignores the un
 """
 
 import argparse
+import dataclasses
 import hashlib
 import math
 import os
@@ -119,6 +120,43 @@ class CqlError(Exception):
     """Where Java's ECQL parser rejects the query it builds from the inputs."""
 
 
+_BLANKS = "[ \\t\\r\\n\\f]"
+_NUMBER = rf"-?{_BLANKS}*(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+_ECQL_NUMBER = re.compile(rf"{_BLANKS}*({_NUMBER}){_BLANKS}*")
+_ECQL_POINT = re.compile(rf"{_BLANKS}*({_NUMBER}){_BLANKS}+({_NUMBER}){_BLANKS}*")
+
+
+def _value(text: str) -> float:
+    return float(re.sub(_BLANKS, "", text))
+
+
+def ecql_number(text: str | None) -> float:
+    """The number ECQL reads where Java concatenates ``text`` into a ``POINT(x y)`` coordinate.
+
+    A sign must be ``-`` (``+`` is rejected), a ``d``, ``f`` or ``L`` suffix, hexadecimal, ``NaN``
+    and ``Infinity`` are not numbers, and only blanks, tabs and line breaks may surround it.
+    """
+    found = None if text is None else _ECQL_NUMBER.fullmatch(text)  # Java writes "null"
+    if found is None:
+        raise CqlError(f"Not an ECQL number: {text!r}")
+    return _value(found.group(1))
+
+
+def ecql_point(longitude: str | None, latitude: str | None) -> tuple[float, float]:
+    """The ``(x, y)`` ECQL reads from ``POINT(<longitude> <latitude>)`` built from the two texts.
+
+    Java concatenates the texts unchecked, so one text may hold both numbers (``"10 45"`` with an
+    empty other); anything that is not exactly two numbers is an ECQL error.
+    """
+    joined = (
+        f"{'null' if longitude is None else longitude} {'null' if latitude is None else latitude}"
+    )
+    found = _ECQL_POINT.fullmatch(joined)
+    if found is None:
+        raise CqlError(f"Not an ECQL point: POINT({joined})")
+    return _value(found.group(1)), _value(found.group(2))
+
+
 def cql_literal(text: str) -> str:
     """The value of the ECQL string literal Java builds around ``text`` without escaping it.
 
@@ -136,6 +174,7 @@ class Layer:
 
     records: list[dict[str, Any]]
     geometries: list[Any]
+    _tree: Any = dataclasses.field(default=None, repr=False, compare=False)
 
     def matching(self, tests: Sequence[tuple[str, str]]) -> list[int]:
         """Indices of the records for which any ``(field, ILIKE pattern)`` holds.
@@ -187,6 +226,23 @@ class Layer:
         if not geoms:
             return False
         return bool(shapely.dwithin(geoms, point, degrees).any())
+
+    def containing(self, longitude: float, latitude: float) -> list[int]:
+        """Indices of the records whose geometry contains the point (``CONTAINS``).
+
+        As in Java a point on a boundary is not contained. NaN and infinite ordinates are
+        contained by nothing.
+        """
+        import shapely
+
+        if not all(math.isfinite(value) for value in (longitude, latitude)):
+            return []
+        if self._tree is None:
+            geoms = [g for g in self.geometries if g is not None]
+            shapely.prepare(geoms)
+            self._tree = shapely.STRtree(self.geometries)
+        found = self._tree.query(shapely.Point(longitude, latitude), predicate="within")
+        return sorted(int(index) for index in found)
 
     def everything(self) -> list[int]:
         return list(range(len(self.records)))

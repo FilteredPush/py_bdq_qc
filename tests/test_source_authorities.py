@@ -38,8 +38,6 @@ DEFAULT_HOST = {
     "getty-tgn": "vocabsservices.getty.edu/TGNService.asmx/",
     "worms": "www.marinespecies.org/rest/",
 }
-# Tests with a default authority that no Python Test implements yet (recorded as gaps, #43).
-GAPS = {"AMENDMENT_COUNTRYCODE_FROM_COORDINATES": "Step 16b"}
 
 
 def _rows():
@@ -73,9 +71,6 @@ def test_authorities_in_the_validation_data_are_the_known_ones():
 @pytest.mark.parametrize("row", [r for r in _rows() if r[COLUMN]], ids=lambda r: r["dataID"])
 def test_named_authority_is_resolved_inside_the_test(row):
     outcome, sent = _run_unbound(row)
-    if row["Label"] in GAPS:
-        assert outcome["code"] == "no_implementation"
-        return
     assert outcome["outcome"] != "unconfigured"
     if row[COLUMN] == INVALID:
         assert sent == []  # the Test itself reports the service as not available
