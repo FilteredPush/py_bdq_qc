@@ -16,7 +16,10 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout runs `git init` in SHA-1 mode and cannot fetch from this
+      # SHA-256 repository; `git clone` detects the object format itself.
+      - name: Check out the branch
+        run: git clone --depth=1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}" .
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -30,7 +33,10 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout runs `git init` in SHA-1 mode and cannot fetch from this
+      # SHA-256 repository; `git clone` detects the object format itself.
+      - name: Check out the branch
+        run: git clone --depth=1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
