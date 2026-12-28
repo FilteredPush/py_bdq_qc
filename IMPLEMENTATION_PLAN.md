@@ -994,6 +994,26 @@ generic engine and its full gate are Step 18.
 
 **Gate:** registration table reviewed; round-trip export tests pass.
 
+**Status (2026-12-28, branch `step-1d-multirecord-metadata`):** implemented.
+
+- `CompletenessValue` (`COMPLETE`, `NOT_COMPLETE`) added. `ActedUpon` takes
+  `aggregates=<GUID>` (`bdqffdq:aggregatesResponsesFrom`), exposed in
+  `ArgumentInfo.aggregates` and rejected on SingleRecord Tests. `to_rdf()`
+  writes it, and `bdq-generate` reads it, so the round trip preserves it.
+- The generator types MultiRecord inputs as
+  `Sequence[DQResponse[<value type of the aggregated Test>]]` and returns
+  `DQResponse[CompletenessValue]` or `DQResponse[int]` from the Specification
+  wording; it generates all 144 stubs from the pinned `bdqtest.ttl`.
+- Registration table: `src/bdq_qc/data/multirecord_measures.csv`, from
+  `tools/build_multirecord_table.py`, with `multirecord_measures()`. 72 count
+  Measures (`count_compliant`), 44 `complete_if_all_compliant`, and 28
+  `complete_if_all_compliant_or_internal_prerequisites_not_met` (26 Specifications
+  use a comma before "otherwise", two a semicolon). Each of 72 SingleRecord Tests has exactly one QA and one count
+  Measure. An unrecognized Specification fails the build. For review: the
+  QA rules and the vacuous empty-set result remain a Step 18 decision.
+- rdflib and Jinja2 moved to the optional `rdf` extra and are imported lazily,
+  so an installed implementation does not load RDF code (CI checks the wheel).
+
 ### Step 2 — OTHER: empty-value validations and simple Issues
 
 **Tests (7; 51 + 14 non-printing rows; cumulative 7 Tests, 51 + 14 rows)**

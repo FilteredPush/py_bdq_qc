@@ -4,7 +4,8 @@
 
 | Need | Decision | Reason |
 |---|---|---|
-| Core | `Jinja2`, `rdflib` (already declared; used by the generator and RDF export) | See `pyproject.toml`. |
+| Core | None required | Tests, registry, runner and providers use the standard library. |
+| RDF | Optional extra `rdf`: `Jinja2`, `rdflib` | Used only by `bdq-generate` and `Registry.to_rdf()`; imported lazily. RDF parsing is never a runtime dependency of an installed implementation (Step 1d). |
 | HTTP | Standard library `urllib` inside `HttpProvider`; the transport is injectable | No required HTTP client. A framework may supply its own `Provider` (for example one built on `requests` or `httpx`) without the library depending on it. |
 | Date parsing | Standard library only (`datetime` plus the library's own ISO 8601 interval and day-of-year logic) | The Tests define their own grammar (ISO 8601 and the extra forms in the Java `DateUtils`); a general date parser would accept strings the Tests must reject. Revisit only if a Java-derived case needs it. |
 | Spatial | Optional extra `geo`: `shapely>=2.1,<3` and `pyproj>=3.7,<4` | The prototype passes both cases (`tools/geospatial_spike.py`, `tests/test_geospatial_spike.py`). Non-spatial Tests import nothing from the extra. |

@@ -7,16 +7,25 @@ from dataclasses import dataclass
 from importlib.metadata import entry_points
 from inspect import Parameter as SignatureParameter
 from inspect import signature
-from typing import Annotated, Any, TypeVar, cast, get_args, get_origin, get_type_hints
-
-from rdflib import RDF, RDFS, BNode, Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, OWL
+from typing import (
+    TYPE_CHECKING,
+    Annotated,
+    Any,
+    TypeVar,
+    cast,
+    get_args,
+    get_origin,
+    get_type_hints,
+)
 
 from .context import ConfigurationError, Context
 from .empty import is_empty
 from .model import DQResponse, ResultState
-from .namespaces import BDQTEST, DEFAULT_RESOURCE_TYPE, FFDQ, PREFIXES, RESOURCE_TYPES
+from .namespaces import BDQTEST_IRI, DEFAULT_RESOURCE_TYPE, FFDQ_IRI, PREFIXES, RESOURCE_TYPES
 from .standard import StandardTest, standard_tests
+
+if TYPE_CHECKING:
+    from rdflib import Graph, URIRef
 
 ENTRY_POINT_GROUP = "bdq.tests"
 KINDS = ("Validation", "Amendment", "Issue", "Measure")
@@ -29,9 +38,15 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 @dataclass(frozen=True)
 class ActedUpon:
-    """Marks an argument bound to a term the test acts upon."""
+    """Marks an argument bound to a term the test acts upon.
+
+    ``aggregates`` is set on a MultiRecord Measure's input of Responses: the
+    GUID of the Test whose Responses it aggregates
+    (``bdqffdq:aggregatesResponsesFrom``).
+    """
 
     term: str
+    aggregates: str | None = None
 
 
 @dataclass(frozen=True)
@@ -72,6 +87,7 @@ class ArgumentInfo:
     term: str
     required: bool
     default: Any = None
+    aggregates: str | None = None  # GUID of the Test whose Responses this input aggregates
 
 
 @dataclass(frozen=True)
@@ -199,6 +215,8 @@ def _validate(function: Callable[..., Any]) -> TestMetadata:
         if annotation.term in terms:
             raise ValueError(f"{name}: term {annotation.term} is bound twice")
         terms.add(annotation.term)
+        if getattr(annotation, "aggregates", None) and meta.resource_type != "MultiRecord":
+            raise ValueError(f"{name}: only a MultiRecord Test aggregates Responses")
         if (
             isinstance(annotation, Parameter)
             and signature(function).parameters[argument].default is SignatureParameter.empty
@@ -331,6 +349,7 @@ class Registry:
                     annotation.term,
                     required,
                     None if required else default,
+                    getattr(annotation, "aggregates", None),
                 )
             )
         return TestInfo(
@@ -381,7 +400,7 @@ class Registry:
                 kwargs[argument.name] = record.get(argument.term)
         return cast(DQResponse[Any], function(**kwargs))
 
-    def to_rdf(self) -> Graph:
+    def to_rdf(self) -> "Graph":
         """Describe the tests in the bdqffdq structure that bdq-generate reads.
 
         The graph holds, for each test, the term (typed, labelled, versioned,
@@ -390,8 +409,11 @@ class Registry:
         ActedUpon and Consulted information elements. It describes what this
         framework knows; it is not the complete TDWG test graph.
         """
+        from rdflib import Graph
+        from rdflib.namespace import DCTERMS, OWL
+
         graph = Graph()
-        graph.bind("bdqtest", BDQTEST)
+        graph.bind("bdqtest", BDQTEST_IRI)
         graph.bind("dcterms", DCTERMS)
         graph.bind("owl", OWL)
         for prefix, namespace in PREFIXES.items():
@@ -401,13 +423,19 @@ class Registry:
         return graph
 
     @staticmethod
-    def _term(term: str) -> URIRef:
+    def _term(term: str) -> "URIRef":
+        from rdflib import URIRef
+
         prefix, separator, local = term.partition(":")
         if not separator or prefix not in PREFIXES:
             raise ValueError(f"No namespace known for term {term!r}")
         return URIRef(PREFIXES[prefix] + local)
 
-    def _describe(self, graph: Graph, function: Callable[..., Any]) -> None:
+    def _describe(self, graph: "Graph", function: Callable[..., Any]) -> None:
+        from rdflib import RDF, RDFS, BNode, Literal, URIRef
+        from rdflib.namespace import DCTERMS, OWL, Namespace
+
+        FFDQ, BDQTEST = Namespace(FFDQ_IRI), Namespace(BDQTEST_IRI)
         meta = metadata_of(function)
         test = BDQTEST[meta.guid]
         graph.add((test, RDF.type, FFDQ[meta.kind]))
@@ -441,6 +469,9 @@ class Registry:
                 graph.add((test, FFDQ[f"has{role}InformationElement"], element))
                 graph.add((element, RDF.type, FFDQ[role]))
                 graph.add((element, FFDQ.composedOf, term))
+                aggregates = getattr(annotation, "aggregates", None)
+                if aggregates:
+                    graph.add((element, FFDQ.aggregatesResponsesFrom, BDQTEST[aggregates]))
 
 
 def discover() -> Registry:

@@ -22,12 +22,13 @@ classifiers = [
     "Typing :: Typed",
 ]
 requires-python = ">=3.10"
-dependencies = ["Jinja2>=3.1.6,<4", "rdflib>=7.6.0,<8"]
+dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=9.2.0,<10"]
+rdf = ["Jinja2>=3.1.6,<4", "rdflib>=7.6.0,<8"]
 geo = ["shapely>=2.1,<3", "pyproj>=3.7,<4"]
-dev = ["py-bdq-qc[test,geo]", "ruff>=0.17,<1", "mypy>=2,<3", "build>=1.2"]
+dev = ["py-bdq-qc[test,rdf,geo]", "ruff>=0.17,<1", "mypy>=2,<3", "build>=1.2"]
 
 [project.urls]
 Homepage = "https://github.com/FilteredPush/py_bdq_qc"

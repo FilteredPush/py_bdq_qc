@@ -13,6 +13,7 @@ from .context import (
 from .empty import is_empty, is_not_empty
 from .model import (
     AmendmentValue,
+    CompletenessValue,
     ComplianceValue,
     DQResponse,
     IssueValue,
@@ -35,7 +36,7 @@ from .registry import (
     validation,
 )
 from .response_list import SourcedResponse, parse_response_list
-from .standard import StandardTest, standard_tests
+from .standard import MultiRecordMeasure, StandardTest, multirecord_measures, standard_tests
 
 __all__ = [
     "DEFECT_COMMENT",
@@ -53,11 +54,13 @@ __all__ = [
     "Consulted",
     "DQResponse",
     "IssueValue",
+    "CompletenessValue",
     "MeasureValue",
     "Parameter",
     "Registry",
     "ResultState",
     "SourcedResponse",
+    "MultiRecordMeasure",
     "StandardTest",
     "TestInfo",
     "amendment",
@@ -73,6 +76,7 @@ __all__ = [
     "parse_response_list",
     "response_matches",
     "same_result",
+    "multirecord_measures",
     "standard_tests",
     "validation",
 ]

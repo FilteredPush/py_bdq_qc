@@ -14,6 +14,10 @@ python -m pip install -e '.[test]'
 python -m pytest
 ```
 
+The library has no required dependencies. The extra `rdf` (Jinja2, rdflib) is
+needed for `bdq-generate` and `registry.to_rdf()`; `geo` (Shapely, pyproj) is
+for spatial Tests.
+
 ## Implementing and discovering tests
 
 Decorate a function with `validation`, `amendment`, `issue`, or `measure`
@@ -37,6 +41,15 @@ The export uses the same structure the generator reads (Test, Method with
 `bdq-generate` can regenerate stubs from it; a test covers this round trip.
 It carries no Method or Specification GUIDs, so it is not the complete TDWG
 test graph.
+
+MultiRecord Measures take typed Response inputs, for example
+`Sequence[DQResponse[ComplianceValue]]`, marked
+`ActedUpon("bdqval:AggregatedTestResponseOutcomes", aggregates="<GUID of the Test>")`,
+which is `bdqffdq:aggregatesResponsesFrom`; QA Measures return
+`CompletenessValue`. `bdq_qc.ffdq.multirecord_measures()` is the pinned
+registration table of the 144 Measures (rule, aggregated Test, return type);
+`bdq-generate --resource-type MultiRecord` produces typed stubs for them, and
+`tools/build_multirecord_table.py --bdq ../bdq` regenerates the table.
 
 ## Generating stubs
 
@@ -142,7 +155,8 @@ service responses. `examples/` holds a minimal Test and execution framework.
 
 ## Dependencies, versions and benchmark
 
-Core use needs only Jinja2 and rdflib. Spatial Tests will need the optional
+Core use needs no dependencies; the `rdf` extra supplies Jinja2 and rdflib
+for the generator and RDF export. Spatial Tests will need the optional
 `geo` extra (`pip install 'py-bdq-qc[geo]'`); see
 [docs/dependencies.md](docs/dependencies.md) for dependency and dataset
 decisions. `bdq_qc.__version__` and `bdq_qc.BDQ_BASELINE` give the package and
