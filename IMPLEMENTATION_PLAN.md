@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 8 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8 and 18 are implemented: 49 of the 110 SingleRecord
-Tests and all 144 MultiRecord Measures are registered (193 of the full 254-Test
-inventory). Step 9 is the next SingleRecord implementation step. The companion
+Status: active, revised after the Step 9 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9 and 18 are implemented: 53 of the 110 SingleRecord
+Tests and all 144 MultiRecord Measures are registered (197 of the full 254-Test
+inventory). Step 10 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1551,6 +1551,37 @@ fields, existing target values, invalid/reversed intervals, leap-day
 construction, and the exact `FILLED_IN`/`AMENDED`/`NOT_AMENDED` distinction.
 
 ### Step 9 — TIME: cross-field consistency and other dates
+
+**Status: implemented** (`bdq_qc.date.consistency`, `bdq_qc.date.otherdate`; the
+kernel helpers `within_a_year` and `has_resolution_day_or_finer` in `construct.py`
+are now public). `bdq-run` on both TG2 files: 534 + 92 rows pass, no regression,
+new rows all pass.
+
+- Verification: the Java 3.2.1 oracle (read-only) was run on about 5,900 corpus
+  strings for the standard and amendment, 5,000 fuzzed range inputs and 10,000
+  fuzzed consistency inputs. Recordings (replayed by
+  `tests/test_date_consistency.py`): `consistency_java_parity.jsonl`,
+  `otherdate_{standard,inrange,amendment}_java_parity.jsonl`; a `python` plus
+  `note` field marks each intentional difference.
+- Discrepancies with Java and the specifications, for the maintainers:
+  (1) DATEIDENTIFIED_INRANGE: with an empty eventDate or `includeEventDate`
+  false, Java tests whether the identified interval *overlaps* the bounds; the
+  specification says "between ... inclusive", so Python requires containment.
+  (2) Unparseable bounds: Java gives `EXTERNAL_PREREQUISITES_NOT_MET`, or a
+  NullPointerException when the event is not compared; Python gives IPNM (as in
+  Step 7).
+  (3) `includeEventDate` is compared case-insensitively and untrimmed in Java; any
+  value other than `false` (including empty) is true. Reproduced.
+  (4) EVENT_CONSISTENT: Java throws NumberFormatException on a non-integer day,
+  startDayOfYear or endDayOfYear (and on values over 2^31-1), and a
+  NullPointerException for ordinal-date ranges and ranges with a time
+  (`extractDate()` returns null); Python gives NOT_COMPLIANT. For a same-day time
+  range with a startDayOfYear/endDayOfYear Java gives IPNM; Python compares the day of year.
+  (5) Java compares the start day of year with itself (a no-op); Python omits it.
+  (6) Java `@ProvidesVersion` dates (2024) differ from the RDF versions.
+  (7) AMENDMENT_DATEIDENTIFIED_STANDARDIZED: Java returns an empty map for no change,
+  Python no value; the yyyy-dd-mm swap is not in the specification text, only in Java.
+  (8) The kernel differences of Steps 5-8 (time-zone names, `T24:00`) carry over.
 
 **Tests (4; 78 + 7 rows; cumulative 53 Tests, 534 + 92 rows)**
 
