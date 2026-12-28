@@ -1,9 +1,9 @@
 # BDQ Test implementation plan
 
-Status: active, revised 2026-12-28 after the Step 18 implementation. Steps 0,
-1a-1d, 2, 3a, 3b and 18 are implemented: 25 of the 110 SingleRecord Tests and
-all 144 MultiRecord Measures are registered (169 of the full 254-Test
-inventory). Step 4 is the next SingleRecord implementation step. The companion
+Status: active, revised 2026-12-28 after the Step 4 implementation. Steps 0,
+1a-1d, 2, 3a, 3b, 4 and 18 are implemented: 30 of the 110 SingleRecord Tests
+and all 144 MultiRecord Measures are registered (174 of the full 254-Test
+inventory). Step 5 is the next SingleRecord implementation step. The companion
 workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
 through its separate W5b integration work.
 
@@ -1257,6 +1257,42 @@ preflight provider requirements entirely through public APIs; development
 validation can configure strict replay without network fallback.
 
 ### Step 4 — OTHER: conditional default and response-counting Measures
+
+**Status (2026-12-28, branch `step-4-conditional-default-counting`): done.**
+All 5 Tests are implemented and all 23 validation rows (21 main, 2
+non-printing) pass; the Java baseline agrees. With the earlier steps, the
+validation data gives 211 + 53 passing rows. Decisions:
+
+- `metadata/conditional.py`: `FILLED_IN` with the `bdqval:defaultOccurrenceStatus`
+  Parameter (default `present`, an Empty value means the default, a given value
+  is used as is) only when `dwc:occurrenceStatus`, `dwc:individualCount` and
+  `dwc:organismQuantity` are all `bdqval:Empty`; otherwise `NOT_AMENDED`.
+- `metadata/counting.py`: the four Measures take `Sequence[SourcedResponse] | None`
+  (Response plus its Test GUID), never strings or bare Responses. `None` or an
+  empty sequence counts 0. A caller error raises `ResponseCollectionError`
+  (not a count): a non-sequence, a bare or null entry, a GUID that is not a
+  SingleRecord Validation (the three validation Measures) or Amendment Test,
+  a GUID given twice (case-insensitive), or a status/result that does not fit
+  the Test type (Validation: RUN_HAS_RESULT with a `ComplianceValue` or a
+  prerequisites-not-met status; Amendment: AMENDED/FILLED_IN with a term-to-string
+  dict, or NOT_AMENDED/prerequisites with no result). `NOT_RUN` Responses are
+  accepted and not counted. The result is an exact `int`; the comment follows
+  Java (`N of M Tests run on the record had ...`).
+- `bdq-run` parses the data's ` | `-separated text into `SourcedResponse`s for
+  any argument typed so, and reports unparsable text as outcome `error`, code
+  `malformed_input`.
+- Discrepancies, for the maintainers (none changed here): (1) the
+  Specification and Expected Response say `INTERNAL_PREREQUISITES_NOT_MET if
+  dwc:occurrenceStatus is bdqval:NotEmpty`, but Java and every data row (566-568,
+  1346) return `NOT_AMENDED`; the data is followed. (2) The Java Measures take
+  bare, possibly null Responses and skip nulls and `NOT_RUN`, and cannot detect
+  repeated Tests or wrong-kind Responses; Python identifies Responses by Test GUID
+  and rejects these. (3) The Examples in the Test table show
+  `Response.result=dwc:occurrenceStatus="present"`, the data uses JSON.
+- `tests/test_metadata_counting.py` (58 cases): Java cases ported (default
+  Amendment, counts of 2/1/2 of 5, `2 of 4` amendments, no Tests run), plus
+  duplicate and foreign GUIDs, malformed lists, every result state, quoted JSON
+  and runner parsing.
 
 **Tests (5; 21 + 2 rows; cumulative 30 Tests, 211 + 53 rows)**
 
