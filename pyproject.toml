@@ -47,7 +47,7 @@ metadata = "bdq_qc.metadata:registry"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bdq_qc = ["py.typed"]
+bdq_qc = ["py.typed", "data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
