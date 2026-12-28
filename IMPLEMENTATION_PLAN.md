@@ -1566,6 +1566,8 @@ Steps 4-17.
 
 ### Step 18 — MultiRecord: generic QA and QC Measures (next implementation step)
 
+**Status:** in progress in issue #10.
+
 **Tests (144; no SingleRecord validation rows; 50 registered Tests with the 25
 already implemented, and 254 after Steps 4-17)**
 
