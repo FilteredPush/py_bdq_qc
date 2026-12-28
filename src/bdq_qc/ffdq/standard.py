@@ -43,6 +43,7 @@ class MultiRecordMeasure:
     label: str
     guid: str
     version: str
+    specification: str
     rule: str
     aggregated_guid: str
     aggregated_label: str
@@ -63,6 +64,7 @@ def multirecord_measures() -> tuple[MultiRecordMeasure, ...]:
             row["label"],
             row["guid"],
             row["version_iri"],
+            row["specification"],
             row["rule"],
             row["aggregated_guid"],
             row["aggregated_label"],
