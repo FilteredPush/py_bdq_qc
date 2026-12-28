@@ -1,0 +1,64 @@
+{
+  "records": 1000000,
+  "distinct_names": 20000,
+  "workers": 4,
+  "python": "3.13.5",
+  "results": [
+    {
+      "mode": "sequential",
+      "start_method": "",
+      "distinct": false,
+      "seconds": 68.61,
+      "records_per_second": 14574,
+      "peak_rss_mb": 396
+    },
+    {
+      "mode": "sequential",
+      "start_method": "",
+      "distinct": true,
+      "seconds": 2.86,
+      "records_per_second": 349097,
+      "peak_rss_mb": 406
+    },
+    {
+      "mode": "threads",
+      "start_method": "",
+      "distinct": false,
+      "seconds": 101.04,
+      "records_per_second": 9897,
+      "peak_rss_mb": 2376
+    },
+    {
+      "mode": "threads",
+      "start_method": "",
+      "distinct": true,
+      "seconds": 4.02,
+      "records_per_second": 248647,
+      "peak_rss_mb": 2376
+    },
+    {
+      "mode": "processes",
+      "start_method": "fork",
+      "distinct": false,
+      "seconds": 38.62,
+      "records_per_second": 25892,
+      "peak_rss_mb": 2376
+    },
+    {
+      "mode": "processes",
+      "start_method": "fork",
+      "distinct": true,
+      "seconds": 3.65,
+      "records_per_second": 273993,
+      "peak_rss_mb": 2376
+    },
+    {
+      "mode": "processes",
+      "start_method": "spawn",
+      "distinct": true,
+      "seconds": 2.85,
+      "records_per_second": 350448,
+      "peak_rss_mb": 2376
+    }
+  ]
+}
