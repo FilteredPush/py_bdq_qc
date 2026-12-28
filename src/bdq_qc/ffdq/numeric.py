@@ -44,13 +44,17 @@ def parse_int(value: str | None) -> int:
     return number
 
 
-def parse_float(value: str | None) -> float:
-    """Parse a finite decimal number."""
+def parse_float(value: str | None, *, allow_overflow: bool = False) -> float:
+    """Parse a decimal number; a magnitude too large for a double is an error unless allowed.
+
+    With ``allow_overflow`` such a value is returned as ``inf`` or ``-inf``, as Java's
+    ``Double.parseDouble`` does.
+    """
     text = _clean(value)
     if not _DECIMAL.fullmatch(text):
         raise ValueError(f"Cannot parse {text!r} as a number")
     number = float(text)
-    if number in (float("inf"), float("-inf")):
+    if not allow_overflow and number in (float("inf"), float("-inf")):
         raise ValueError(f"{text!r} is out of range")
     return number
 
