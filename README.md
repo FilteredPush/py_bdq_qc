@@ -7,11 +7,13 @@ SingleRecord Tests and all 144 MultiRecord Measures (254 of 254).
 
 ## Installation
 
-Requires Python 3.10 or later. For a complete development installation,
+Requires Python 3.10 or later. Until the first PyPI release, install from a
+checkout, preferably in a virtual environment. For a complete installation,
 including the spatial Tests and their mandatory local datasets:
 
 ```sh
-python -m pip install -e '.[test,geo]'
+python -m venv .venv && . .venv/bin/activate
+python -m pip install -e '.[test,geo,rdf]'
 bdq-qc-data fetch
 bdq-qc-data status
 python -m pytest
@@ -21,11 +23,26 @@ python -m pytest
 into `~/.local/share/bdq-qc` (or `$BDQ_QC_DATA`); they are not bundled or
 downloaded automatically. `bdq-qc-data status` must report `complete` before
 running the six spatial Tests. Without Shapely or these files those Tests
-return `EXTERNAL_PREREQUISITES_NOT_MET`.
+return `EXTERNAL_PREREQUISITES_NOT_MET`. Tests that consult a web service
+(Catalogue of Life, GBIF, WoRMS, IRMNG, Getty TGN, AnnoSys) need Internet access
+and return the same status when the service is unreachable.
 
 The core library has no required dependencies. The extra `rdf` (Jinja2,
 rdflib) is needed for `bdq-generate` and `registry.to_rdf()`; `geo` (Shapely,
-pyproj) is for spatial Tests.
+pyproj) is for spatial Tests; `test` and `dev` add the test and development
+tools. Applications such as
+[py_bdq_workbench](https://github.com/FilteredPush/py_bdq_workbench) depend on
+`py-bdq-qc[geo]`.
+
+### Command-line tools
+
+Each tool prints its options with `--help`.
+
+| Command | Purpose |
+|---|---|
+| `bdq-run CSV [CSV ...]` | Run the installed Tests on TDWG validation-data CSVs (see "Running validation data"). Options: `-l/--label LABEL` (repeatable), `-o/--output FILE`, `--summary FILE`, `--replay NAME=FILE`, `--replay-dir DIR`, `--live NAME`. Exit status 0 when every row passes, 1 when any row fails, errors or is unsupported/unimplemented/unconfigured, 2 for an unreadable file or invalid input. |
+| `bdq-generate OUTPUT SOURCE [SOURCE ...]` | Generate Python stubs from the bdqffdq RDF (see "Generating stubs"). Options: `--resource-type TYPE` (default `SingleRecord`; `all`), `--force`. Needs the `rdf` extra. |
+| `bdq-qc-data fetch` / `status` / `path` | Download and verify the spatial datasets (about 55 MB); report `complete` or what is missing; print the data directory. |
 
 ## Implementing and discovering tests
 
