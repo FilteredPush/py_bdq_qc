@@ -75,6 +75,12 @@ def _buffer_km(text: str | None, default: str = _DEFAULT_BUFFER) -> float:
         return float(default) / 1000.0
 
 
+def _checked_buffer_km(text: str | None, default: str = _DEFAULT_BUFFER) -> float:
+    """As ``_buffer_km``, but a negative or non-finite buffer also falls back to the default."""
+    buffer_km = _buffer_km(text, default)
+    return buffer_km if 0.0 <= buffer_km < math.inf else _buffer_km(None, default)
+
+
 def _unavailable(error: ServiceUnavailable) -> DQResponse[Any]:
     return _external(f"Spatial data not available: {error}")
 
@@ -108,9 +114,7 @@ def validation_coordinatescountrycode_consistent(
     if authority is None:
         return _external("Invalid bdqval:sourceAuthority.")
     # an uninterpretable, negative or non-finite buffer falls back to the default
-    buffer_km = _buffer_km(spatial_buffer_in_meters)
-    if not 0.0 <= buffer_km < math.inf:
-        buffer_km = _buffer_km(None)
+    buffer_km = _checked_buffer_km(spatial_buffer_in_meters)
     if is_empty(decimal_latitude):
         return _internal("dwc:decimalLatitude is empty.")
     if is_empty(decimal_longitude):
@@ -255,22 +259,37 @@ def issue_coordinates_centerofcountry(
     authority = _authority(source_authority, _CENTROID_AUTHORITY)
     if authority is None:
         return _external("Invalid bdqval:sourceAuthority.")
-    buffer_km = _buffer_km(spatial_buffer_in_meters, _CENTROID_BUFFER)
+    if authority is not Authority.GBIF_CENTROIDS:
+        return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
+    # an uninterpretable, negative or non-finite buffer falls back to the default
+    buffer_km = _checked_buffer_km(spatial_buffer_in_meters, _CENTROID_BUFFER)
     if is_empty(decimal_latitude):
         return _internal("dwc:decimalLatitude is empty.")
     if is_empty(decimal_longitude):
         return _internal("dwc:decimalLongitude is empty.")
     if country_code is None or is_empty(country_code):
         return _internal("dwc:countryCode is empty.")
+    if not re.fullmatch(r"[A-Z]{2}", country_code):
+        return _internal(
+            f"The value provided for dwc:countryCode [{country_code}] is not a two letter "
+            "country code."
+        )
+    try:
+        latitude = parse_double((decimal_latitude or "").strip())
+        longitude = parse_double((decimal_longitude or "").strip())
+    except ValueError:
+        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
+    if not (math.isfinite(latitude) and math.isfinite(longitude)):
+        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
     try:
         layer = geodata.layer(geodata.CENTROIDS)
     except ServiceUnavailable as error:
         return _unavailable(error)
     try:
-        result = _center_of_country(
+        return _center_of_country(
             layer,
-            decimal_latitude or "",
-            decimal_longitude or "",
+            latitude,
+            longitude,
             country_code,
             coordinate_uncertainty_in_meters,
             buffer_km,
@@ -279,15 +298,12 @@ def issue_coordinates_centerofcountry(
         return _external(f"Error querying the country centroids: {error}")
     except ValueError as error:
         return _external(f"The spatial query failed: {error}")
-    if authority is not Authority.GBIF_CENTROIDS:
-        return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
-    return result
 
 
 def _center_of_country(
     layer: geodata.Layer,
-    latitude_text: str,
-    longitude_text: str,
+    latitude: float,
+    longitude: float,
     country_code: str,
     uncertainty_text: str | None,
     buffer_km: float,
@@ -306,11 +322,6 @@ def _center_of_country(
                     IssueValue.NOT_ISSUE,
                     "The coordinate uncertainty is large relative to the size of the country.",
                 )
-    try:
-        latitude = parse_double(latitude_text)
-        longitude = parse_double(longitude_text)
-    except ValueError:
-        return _internal(comment + "Unable to read the coordinates as numbers.")
     pattern = escape_like(country_code)
     among = layer.matching([("iso2", pattern)])
     degrees = geodata.degrees(buffer_km)

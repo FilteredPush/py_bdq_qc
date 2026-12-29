@@ -152,6 +152,26 @@ def test_centerofcountry_default_buffer_is_5000_metres():
     assert space_consistency._buffer_km(None) == 3.0
 
 
+def test_centerofcountry_edge_cases(data):
+    # about 4 km from a centroid of Australia: within the 5000 m default, outside 3000 m
+    near = ("-24.937", "136.188", "AU", "")
+    for buffer in ("NaN", "Infinity", "-5", "abc", None):
+        assert _outcome(_CENTER(*near, buffer, None)) == ["RUN_HAS_RESULT", "POTENTIAL_ISSUE"]
+    assert _outcome(_CENTER(*near, "3000", None)) == ["RUN_HAS_RESULT", "NOT_ISSUE"]
+    # the authority is checked first, whatever the other inputs are
+    assert _outcome(_CENTER(*near, None, "Natural Earth")) == [
+        "EXTERNAL_PREREQUISITES_NOT_MET",
+        None,
+    ]
+    for code in ("au", "AUS", "A'", " AU", "%%"):
+        response = _CENTER("-24.937", "136.188", code, "", None, None)
+        assert _outcome(response) == ["INTERNAL_PREREQUISITES_NOT_MET", None]
+        assert response.comment
+    assert _outcome(_CENTER("NaN", "136.188", "AU", "", None, None))[0] == (
+        "INTERNAL_PREREQUISITES_NOT_MET"
+    )
+
+
 def test_invalid_authority_is_external_before_anything_else():
     assert _outcome(_COUNTRY(None, None, None, None, "https://invalid/invalidservice")) == [
         "EXTERNAL_PREREQUISITES_NOT_MET",
