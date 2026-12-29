@@ -32,25 +32,16 @@ def test_recorded_java_results():
     rows = _rows()
     assert len(rows) > 20000
     assert {row["op"] for row in rows} == set(_FUNCTIONS)
-    different = []
     for row in rows:
-        actual = _outcome(_FUNCTIONS[row["op"]](*row["args"]))
-        if actual != row["java"]:
-            different.append((row, actual))
-    kinds = set()
-    for row, actual in different:
-        op, java = row["op"], row["java"]
-        if op == "AMENDMENT_GEODETICDATUM_STANDARDIZED":
-            # Java's branch for a bare 4326 compares to the literal "^4326$" and is never taken.
-            assert row["args"] == ["^4326$"] and actual == ["NOT_AMENDED", None]
-            kinds.add("4326")
-        else:
-            # Java throws on unreadable numbers and out-of-grid positions, and reads NaN as 0.
-            assert actual[0] == "FILLED_IN"
-            assert actual[1] == {"dwc:geodeticDatum": "EPSG:4326"}
-            assert java[0] in ("EXCEPTION", "AMENDED")
-            kinds.add("shift")
-    assert kinds == {"4326", "shift"}
+        assert _outcome(_FUNCTIONS[row["op"]](*row["args"])) == row["java"], row
+
+
+def test_assumed_default_reads_only_plain_numbers_within_the_grid():
+    f = datum.amendment_geodeticdatum_assumeddefault
+    filled = ["FILLED_IN", {"dwc:geodeticDatum": "EPSG:4326"}]
+    for args in (("10", None, "91", "0"), ("10", None, "0x10", "0"), ("10", None, "NaN", "0")):
+        assert _outcome(f(*args)) == filled
+    assert _outcome(f(" 10 ", None, " 40 ", " -100 "))[0] == "AMENDED"
 
 
 def test_country_code():
@@ -82,7 +73,9 @@ def test_standardized_forms():
     assert _outcome(f("Not Recorded")) == ["AMENDED", {"dwc:geodeticDatum": "not recorded"}]
     assert _outcome(f("not recorded")) == ["NOT_AMENDED", None]
     assert _outcome(f("EPSG:4326")) == ["NOT_AMENDED", None]
-    assert _outcome(f("4326")) == ["NOT_AMENDED", None]
+    assert _outcome(f("4326")) == ["AMENDED", {"dwc:geodeticDatum": "EPSG:4326"}]
+    assert _outcome(f(" 4326 ")) == ["AMENDED", {"dwc:geodeticDatum": "EPSG:4326"}]
+    assert _outcome(f("^4326$")) == ["NOT_AMENDED", None]
     assert _outcome(f(" ")) == _IPNM
 
 

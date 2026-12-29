@@ -226,6 +226,8 @@ def amendment_geodeticdatum_standardized(
         return _amended(
             geodetic_datum, trimmed.upper().replace("EPSG", "EPSG:"), "Corrected the form of"
         )
+    if trimmed == "4326":
+        return _amended(geodetic_datum, "EPSG:4326", "Corrected the form of")
     if squeezed == "WGS84":
         return _amended(
             geodetic_datum,
@@ -252,14 +254,25 @@ def amendment_geodeticdatum_standardized(
     )
 
 
+_DECIMAL_NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+
+
 def _added_uncertainty(uncertainty: str, latitude: str, longitude: str) -> tuple[int, int] | None:
-    """The existing uncertainty and the datum shift, or None if they cannot be worked out."""
+    """The existing uncertainty and the datum shift, or None if they cannot be worked out.
+
+    Only plain decimal numbers are read (no hexadecimal, NaN, Infinity or type suffixes), and the
+    coordinates must lie within the datum error grid.
+    """
+    texts = (uncertainty.strip(), latitude.strip(), longitude.strip())
+    if not all(_DECIMAL_NUMBER.fullmatch(text) for text in texts):
+        return None
     try:
-        existing = _java_int(_ceil(parse_float(uncertainty, allow_overflow=True)))
-        shift = datum_error_at(
-            parse_float(latitude, allow_overflow=True),
-            parse_float(longitude, allow_overflow=True),
-        )
+        existing = _java_int(_ceil(parse_float(texts[0], allow_overflow=True)))
+        lat = parse_float(texts[1], allow_overflow=True)
+        lon = parse_float(texts[2], allow_overflow=True)
+        if abs(lat) > 90.0 or abs(lon) > 180.0:
+            return None
+        shift = datum_error_at(lat, lon)
     except (ValueError, IndexError):
         return None
     return existing, shift

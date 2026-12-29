@@ -62,34 +62,24 @@ def test_lookup_helpers_match_java():
             else:
                 assert [countrylookup.country_exists_has_code(value)] == java
         elif op == "NECOUNTRY":
-            if java[0] == "EXCEPTION":
-                # A trailing backslash makes GeoTools' ILIKE parser throw.
-                assert value.endswith("\\")
-                kinds.add("backslash")
-            else:
-                assert [bool(value) and countrylookup.natural_earth_country_known(value)] == java
+            # The value is escaped before the filter is built, so a backslash no longer throws.
+            assert [bool(value) and countrylookup.natural_earth_country_known(value)] == java
         elif op == "CODE2MATCHED" and countrylookup.is_known_code(value) != java[0]:
             # Java also accepts alpha-3 and numeric codes.
             assert java == [True] and _is_not_alpha_2_code(value)
             kinds.add("alpha3")
-    assert kinds == {"backslash", "alpha3"}
+    assert kinds == {"alpha3"}
 
 
 def test_amendment_matches_java():
-    kinds = set()
+    count = 0
     for row in _rows():
         if row["op"] != "AMENDMENT_COUNTRYCODE_STANDARDIZED":
             continue
+        count += 1
         actual = _outcome(country_state.amendment_countrycode_standardized(row["args"][0]))
-        if actual != row["java"]:
-            # Java's two-letter check accepts alpha-3 and numeric codes: it leaves "USA" alone and
-            # amends "aus" to the alpha-3 code "AUS". Here both become the alpha-2 code.
-            assert actual[0] == "AMENDED" and _ALPHA_2.fullmatch(actual[1]["dwc:countryCode"])
-            assert row["java"][0] == "NOT_AMENDED" or not _ALPHA_2.fullmatch(
-                row["java"][1]["dwc:countryCode"]
-            )
-            kinds.add("alpha3")
-    assert kinds == {"alpha3"}
+        assert actual == row["java"], row
+    assert count > 100
 
 
 def test_amendment_cases():
