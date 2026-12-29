@@ -41,9 +41,8 @@ _NUMBER = r"[0-9]+([.]{0,1}[0-9]*){0,1}"
 _METERS = r"(m|m[.]|[mM](eter(s){0,1}))"
 _FATHOMS = r"([fF]tm|[fF]ms|[fF]ms" + _DOT + r"|[fF]ath(om){0,1}s{0,1}){1}"
 _FEET = r"([fF]eet|[Ff]oot|[fF]t[.]{0,1}){1}"
-_YARDS = r"([yY]ards|[Yy]ard|[yY]d[.]{0,1}}[yY]ds[.]{0,1}){1}"
-_MILES_SINGLE = r"([mM]iles|[Mm]ile|[Mm]i[.]{0,1}}){1}"
-_MILES_RANGE = r"([mM]iles|[Mm]ile|[Mm]i[.]{0,1}){1}"
+_YARDS = r"([yY]ards|[Yy]ard|[yY]d[.]{0,1}|[yY]ds[.]{0,1}){1}"
+_MILES = r"([mM]iles|[Mm]ile|[Mm]i[.]{0,1}){1}"
 
 _DEPTH_MIN_WORD = re.compile(f"{_DOT}*[mM](in)(imum){{0,1}}[ ]*[dD]epth{_DOT}*")
 _DEPTH_MAX_WORD = re.compile(f"{_DOT}*[mM](ax)(imum){{0,1}}[ ]*[dD]epth{_DOT}*")
@@ -206,8 +205,8 @@ _ELEVATION_PATTERNS = {
     "feet_range": re.compile(f"{_NUMBER}[ to-]{{0,4}}{_NUMBER} *{_FEET}"),
     "yards": re.compile(f"{_NUMBER} *{_YARDS}"),
     "yards_range": re.compile(f"{_NUMBER}[ to-]{{0,4}}{_NUMBER} *{_YARDS}"),
-    "miles": re.compile(f"{_NUMBER} *{_MILES_SINGLE}"),
-    "miles_range": re.compile(f"{_NUMBER}[ to-]{{0,4}}{_NUMBER} *{_MILES_RANGE}"),
+    "miles": re.compile(f"{_NUMBER} *{_MILES}"),
+    "miles_range": re.compile(f"{_NUMBER}[ to-]{{0,4}}{_NUMBER} *{_MILES}"),
 }
 
 

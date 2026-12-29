@@ -160,8 +160,20 @@ def test_elevation_exact_strings():
         "dwc:maximumElevationInMeters": "1371.6",
     }
     assert _elevation("5000-6000 ft")[1]["dwc:minimumElevationInMeters"] == "1524"
-    # Java's single yard pattern contains a stray brace and never matches.
-    assert _elevation("15 yd") == _NOT_AMENDED
+    # The stray braces of the Java 2.2.1-SNAPSHOT yard and mile patterns are removed
+    # (FilteredPush/geo_ref_qc#12), so the abbreviated units are read.
+    single = {"dwc:minimumElevationInMeters": "13.716", "dwc:maximumElevationInMeters": "13.716"}
+    for verbatim in ("15 yd", "15 yd.", "15 yds", "15 yds.", "15 yards"):
+        assert _elevation(verbatim) == ["FILLED_IN", single], verbatim
+    assert _elevation("100-200 yd")[1] == {
+        "dwc:minimumElevationInMeters": "91.44",
+        "dwc:maximumElevationInMeters": "182.88",
+    }
+    miles = {"dwc:minimumElevationInMeters": "24140.16", "dwc:maximumElevationInMeters": "24140.16"}
+    for verbatim in ("15 mi", "15 mi.", "15 miles"):
+        assert _elevation(verbatim) == ["FILLED_IN", miles], verbatim
+    assert _elevation("15 yd}yds") == _NOT_AMENDED
+    assert _elevation("15 mi}") == _NOT_AMENDED
 
 
 def test_number_helpers():
