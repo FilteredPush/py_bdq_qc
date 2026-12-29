@@ -123,18 +123,21 @@ def near_country_plus_eez(
     guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae",
     version=_VERSION.format(guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae", date="2026-11-21"),
     datasets=(geodata.COUNTRIES_AND_EEZ,),
-    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
-    "INTERNAL_PREREQUISITES_NOT_MET if either dwc:decimalLatitude or dwc:decimalLongitude is "
-    "bdqval:Empty, or if dwc:countryCode is bdqval:NotEmpty; FILLED_IN dwc:countryCode if "
-    "dwc:decimalLatitude and dwc:decimalLongitude fall within a boundary in the "
-    "bdqval:sourceAuthority that is attributable to a single valid country code; otherwise "
-    "NOT_AMENDED. " + _AUTHORITY_TEXT,
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
+    "available; INTERNAL_PREREQUISITES_NOT_MET if either dwc:decimalLatitude "
+    "or dwc:decimalLongitude is bdqval:Empty, or if dwc:countryCode is "
+    "bdqval:NotEmpty; FILLED_IN dwc:countryCode if dwc:decimalLatitude and "
+    "dwc:decimalLongitude fall within a boundary in the "
+    "bdqval:sourceAuthority that is attributable to a single valid country "
+    "code; otherwise NOT_AMENDED.",
 )
 def amendment_countrycode_from_coordinates(
     decimal_latitude: Annotated[str | None, Consulted("dwc:decimalLatitude")],
     decimal_longitude: Annotated[str | None, Consulted("dwc:decimalLongitude")],
     country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
-    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    source_authority: Annotated[
+        str | None, Parameter("bdqval:sourceAuthority")
+    ] = "10m-admin-1 boundaries UNION with Exclusive Economic Zones",
 ) -> DQResponse[AmendmentValue]:
     internal = ResultState.INTERNAL_PREREQUISITES_NOT_MET
     if _authority(source_authority) is None:
@@ -201,16 +204,19 @@ def _flip(text: str) -> str:
     version=_VERSION.format(guid="f2b4a50a-6b2f-4930-b9df-da87b6a21082", date="2026-11-23"),
     datasets=(geodata.COUNTRIES_AND_EEZ,),
     specification="INTERNAL_PREREQUISITES_NOT_MET if any of dwc:decimalLatitude or "
-    "dwc:decimalLongitude or dwc:countryCode are bdqval:Empty; AMENDED dwc:decimalLatitude and "
-    "dwc:decimalLongitude if the coordinates were transposed or one or more of the signs of the "
-    "coordinates were reversed to align the location with dwc:countryCode according to the "
-    "bdqval:sourceAuthority; otherwise NOT_AMENDED " + _AUTHORITY_TEXT,
+    "dwc:decimalLongitude or dwc:countryCode are bdqval:Empty; AMENDED "
+    "dwc:decimalLatitude and dwc:decimalLongitude if the coordinates were "
+    "transposed or one or more of the signs of the coordinates were reversed "
+    "to align the location with dwc:countryCode according to the "
+    "bdqval:sourceAuthority; otherwise NOT_AMENDED",
 )
 def amendment_coordinates_transposed(
     decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
     decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
     country_code: Annotated[str | None, Consulted("dwc:countryCode")],
-    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    source_authority: Annotated[
+        str | None, Parameter("bdqval:sourceAuthority")
+    ] = "10m-admin-1 boundaries UNION with Exclusive Economic Zones",
 ) -> DQResponse[AmendmentValue]:
     internal = ResultState.INTERNAL_PREREQUISITES_NOT_MET
     authority = _authority(source_authority)

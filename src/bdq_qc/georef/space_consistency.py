@@ -79,19 +79,14 @@ def _unavailable(error: ServiceUnavailable) -> DQResponse[Any]:
     guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9",
     version=_VERSION.format(guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9", date="2026-11-20"),
     datasets=(geodata.COUNTRIES_AND_EEZ,),
-    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
-    "INTERNAL_PREREQUISITES_NOT_MET if one or more of dwc:decimalLatitude, "
-    "dwc:decimalLongitude, or dwc:countryCode are bdqval:Empty or invalid; COMPLIANT "
-    "if the geographic coordinates fall on or within the boundary defined by the union "
-    "of the boundary of the country from dwc:countryCode plus it's Exclusive Economic "
-    "Zone as found in the bdqval:sourceAuthority, if any, plus an exterior buffer "
-    "given by bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT "
-    'bdqval:sourceAuthority default = "10m-admin-1 boundaries UNION with Exclusive '
-    'Economic Zones" '
-    "{[https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/] "
-    "spatial UNION "
-    "[https://www.marineregions.org/downloads.php#marbound]},bdqval:spatialBufferInMeters "
-    'default = "3000"',
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
+    "available; INTERNAL_PREREQUISITES_NOT_MET if one or more of "
+    "dwc:decimalLatitude, dwc:decimalLongitude, or dwc:countryCode are "
+    "bdqval:Empty or invalid; COMPLIANT if the geographic coordinates fall on "
+    "or within the boundary defined by the union of the boundary of the "
+    "country from dwc:countryCode plus it's Exclusive Economic Zone as found "
+    "in the bdqval:sourceAuthority, if any, plus an exterior buffer given by "
+    "bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT",
 )
 def validation_coordinatescountrycode_consistent(
     decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
@@ -99,8 +94,10 @@ def validation_coordinatescountrycode_consistent(
     country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
     spatial_buffer_in_meters: Annotated[
         str | None, Parameter("bdqval:spatialBufferInMeters")
-    ] = None,
-    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    ] = "3000",
+    source_authority: Annotated[
+        str | None, Parameter("bdqval:sourceAuthority")
+    ] = "10m-admin-1 boundaries UNION with Exclusive Economic Zones",
 ) -> DQResponse[ComplianceValue]:
     authority = _authority(source_authority, _COUNTRY_AUTHORITY)
     if authority is None:
@@ -149,26 +146,27 @@ def validation_coordinatescountrycode_consistent(
     guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c",
     version=_VERSION.format(guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c", date="2026-11-20"),
     datasets=(geodata.ADMIN_1,),
-    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
-    "INTERNAL_PREREQUISITES_NOT_MET if the values of dwc:decimalLatitude or "
-    "dwc:decimalLongitude are bdqval:Empty or invalid, or dwc:stateProvince is "
-    "bdqval:Empty or not found in the bdqval:sourceAuthority; COMPLIANT if the "
-    "geographic coordinates fall on or within the boundary in the "
-    "bdqval:sourceAuthority for the given dwc:stateProvince (after coordinate "
-    "reference system transformations, if any, have been accounted for), or within the "
-    "distance given by bdqval:spatialBufferInMeters outside that boundary; otherwise "
-    'NOT_COMPLIANT. bdqval:sourceAuthority default = "10m-admin-1 boundaries" '
-    "{[https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/]},bdqval:spatialBufferInMeters "
-    'default = "3000"',
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
+    "available; INTERNAL_PREREQUISITES_NOT_MET if the values of "
+    "dwc:decimalLatitude or dwc:decimalLongitude are bdqval:Empty or invalid, "
+    "or dwc:stateProvince is bdqval:Empty or not found in the "
+    "bdqval:sourceAuthority; COMPLIANT if the geographic coordinates fall on "
+    "or within the boundary in the bdqval:sourceAuthority for the given "
+    "dwc:stateProvince (after coordinate reference system transformations, if "
+    "any, have been accounted for), or within the distance given by "
+    "bdqval:spatialBufferInMeters outside that boundary; otherwise "
+    "NOT_COMPLIANT.",
 )
 def validation_coordinatesstateprovince_consistent(
     decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
     decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
     state_province: Annotated[str | None, ActedUpon("dwc:stateProvince")],
-    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    source_authority: Annotated[
+        str | None, Parameter("bdqval:sourceAuthority")
+    ] = "10m-admin-1 boundaries",
     spatial_buffer_in_meters: Annotated[
         str | None, Parameter("bdqval:spatialBufferInMeters")
-    ] = None,
+    ] = "3000",
 ) -> DQResponse[ComplianceValue]:
     if _authority(source_authority, _STATE_AUTHORITY) is None:
         return _external("Invalid bdqval:sourceAuthority.")
@@ -213,18 +211,16 @@ def validation_coordinatesstateprovince_consistent(
     guid="256e51b3-1e08-4349-bb7e-5186631c3f8e",
     version=_VERSION.format(guid="256e51b3-1e08-4349-bb7e-5186631c3f8e", date="2026-11-20"),
     datasets=(geodata.CENTROIDS,),
-    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
-    "INTERNAL_PREREQUISITES_NOT_MET if any of dwc:countryCode, dwc:decimalLatitude, "
-    "dwc:decimalLongitude are bdqval:Empty; POTENTIAL_ISSUE if (1) the geographic "
-    "coordinates are within the distance given by bdqval:spatialBufferInMeters from "
-    "the center of the supplied dwc:countryCode as represented in the "
-    "bdqval:sourceAuthority (or one of the centers, if the bdqval:sourceAuthority "
-    "provides more than one per country code) and (2) the "
-    "dwc:coordinateUncertaintyInMeters is bdqval:Empty or less than half the square "
-    "root of the area of the country; otherwise NOT_ISSUE. "
-    'bdqval:spatialBufferInMeters default = "5000",bdqval:sourceAuthority default = '
-    '"GBIF Catalogue of Country Centroides" '
-    "{[https://raw.githubusercontent.com/jhnwllr/catalogue-of-centroids/master/PCLI.tsv]}",
+    specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
+    "available; INTERNAL_PREREQUISITES_NOT_MET if any of dwc:countryCode, "
+    "dwc:decimalLatitude, dwc:decimalLongitude are bdqval:Empty; "
+    "POTENTIAL_ISSUE if (1) the geographic coordinates are within the "
+    "distance given by bdqval:spatialBufferInMeters from the center of the "
+    "supplied dwc:countryCode as represented in the bdqval:sourceAuthority "
+    "(or one of the centers, if the bdqval:sourceAuthority provides more than "
+    "one per country code) and (2) the dwc:coordinateUncertaintyInMeters is "
+    "bdqval:Empty or less than half the square root of the area of the "
+    "country; otherwise NOT_ISSUE.",
 )
 def issue_coordinates_centerofcountry(
     decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
@@ -232,11 +228,13 @@ def issue_coordinates_centerofcountry(
     country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
     coordinate_uncertainty_in_meters: Annotated[
         str | None, Consulted("dwc:coordinateUncertaintyInMeters")
-    ] = None,
+    ],
     spatial_buffer_in_meters: Annotated[
         str | None, Parameter("bdqval:spatialBufferInMeters")
-    ] = None,
-    source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+    ] = "5000",
+    source_authority: Annotated[
+        str | None, Parameter("bdqval:sourceAuthority")
+    ] = "GBIF Catalogue of Country Centroides",
 ) -> DQResponse[IssueValue]:
     authority = _authority(source_authority, _CENTROID_AUTHORITY)
     if authority is None:
@@ -333,40 +331,38 @@ def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., 
         version=_VERSION.format(guid="b9c184ce-a859-410c-9d12-71a338200380", date="2026-11-21"),
         datasets=(geodata.LAND,),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if either bdqval:taxonIsMarine or "
-        "bdqval:geospatialLand are not available; INTERNAL_PREREQUISITES_NOT_MET if (1) "
-        "dwc:scientificName is bdqval:Empty or (2) the values of dwc:decimalLatitude or "
-        "dwc:decimalLongitude are bdqval:Empty or (3) if bdqval:assumptionOnUnknownBiome "
-        "is noassumption and the marine/nonmarine status of the taxon is not interpretable "
-        "from bdqval:taxonIsMarine; COMPLIANT if (1) the taxon marine/nonmarine status "
-        "from bdqval:taxonIsMarine matches the marine/nonmarine status of "
+        "bdqval:geospatialLand are not available; INTERNAL_PREREQUISITES_NOT_MET "
+        "if (1) dwc:scientificName is bdqval:Empty or (2) the values of "
+        "dwc:decimalLatitude or dwc:decimalLongitude are bdqval:Empty or (3) if "
+        "bdqval:assumptionOnUnknownBiome is noassumption and the marine/nonmarine "
+        "status of the taxon is not interpretable from bdqval:taxonIsMarine; "
+        "COMPLIANT if (1) the taxon marine/nonmarine status from "
+        "bdqval:taxonIsMarine matches the marine/nonmarine status of "
         "dwc:decimalLatitude and dwc:decimalLongitude on the boundaries given by "
         "bdqval:geospatialLand plus an exterior buffer given by "
-        "bdqval:spatialBufferInMeters or (2) if the marine/nonmarine status of the taxon "
-        "is not interpretable from bdqval:taxonIsMarine and "
+        "bdqval:spatialBufferInMeters or (2) if the marine/nonmarine status of "
+        "the taxon is not interpretable from bdqval:taxonIsMarine and "
         "bdqval:assumptionOnUnknownBiome matches the marine/nonmarine status of "
         "dwc:decimalLatitude and dwc:decimalLongitude on the boundaries given by "
         "bdqval:geospatialLand plus an exterior buffer given by "
-        "bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT bdqval:taxonIsMarine "
-        'default = "World Register of Marine Species (WoRMS)" '
-        "{[https://www.marinespecies.org/]} {Web service "
-        "[https://www.marinespecies.org/aphia.php?p=webservice]},bdqval:geospatialLand "
-        'default = "Union of NaturalEarth 10m-physical-vectors for Land and NaturalEarth '
-        'Minor Islands" {[https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip], '
-        "[https://naciscdn.org/naturalearth/10m/physical/ne_10m_minor_islands.zip]},bdqval:spatialBufferInMeters "
-        'default = "3000",bdqval:assumptionOnUnknownBiome default = "noassumption"',
+        "bdqval:spatialBufferInMeters; otherwise NOT_COMPLIANT",
     )
     def validation_coordinatesterrestrialmarine_consistent(
         decimal_latitude: Annotated[str | None, ActedUpon("dwc:decimalLatitude")],
         decimal_longitude: Annotated[str | None, ActedUpon("dwc:decimalLongitude")],
         scientific_name: Annotated[str | None, Consulted("dwc:scientificName")],
-        taxon_is_marine: Annotated[str | None, Parameter("bdqval:taxonIsMarine")] = None,
-        geospatial_land: Annotated[str | None, Parameter("bdqval:geospatialLand")] = None,
+        taxon_is_marine: Annotated[
+            str | None, Parameter("bdqval:taxonIsMarine")
+        ] = "World Register of Marine Species (WoRMS)",
+        geospatial_land: Annotated[
+            str | None, Parameter("bdqval:geospatialLand")
+        ] = "Union of NaturalEarth 10m-physical-vectors for Land and NaturalEarth Minor Islands",
         assumption_on_unknown_biome: Annotated[
             str | None, Parameter("bdqval:assumptionOnUnknownBiome")
-        ] = None,
+        ] = "noassumption",
         spatial_buffer_in_meters: Annotated[
             str | None, Parameter("bdqval:spatialBufferInMeters")
-        ] = None,
+        ] = "3000",
     ) -> DQResponse[ComplianceValue]:
         land = parse_authority(
             "Union of NaturalEarth 10m-physical-vectors for Land and NaturalEarth Minor Islands"

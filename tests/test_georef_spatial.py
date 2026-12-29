@@ -135,7 +135,7 @@ def test_missing_data_is_external_prerequisites(tmp_path, monkeypatch):
     for response in (
         _COUNTRY("-41", "-71", "AR"),
         _STATE("-42", "147", "Tasmania"),
-        _CENTER("-25", "134", "AU"),
+        _CENTER("-25", "134", "AU", None),
     ):
         assert response.status.value == "EXTERNAL_PREREQUISITES_NOT_MET"
     geodata.clear_cache()
@@ -154,7 +154,7 @@ def test_invalid_authority_is_external_before_anything_else():
 def test_empty_inputs_are_internal_prerequisites(tmp_path, monkeypatch):
     monkeypatch.setenv("BDQ_QC_DATA", str(tmp_path))
     assert _outcome(_COUNTRY("", "1", "AU"))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
-    assert _outcome(_CENTER("1", None, "AU"))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+    assert _outcome(_CENTER("1", None, "AU", None))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
     assert _outcome(_STATE("1", "1", " "))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
 
 

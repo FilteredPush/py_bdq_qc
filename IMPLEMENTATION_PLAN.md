@@ -560,10 +560,16 @@ reviewed rather than hand-typed:
   `@Test` methods (including parameterized and helper-called assertions), and
   it follows calls from annotated BDQ methods into the underlying generic
   layer to propose the related label or helper. People then review and
-  complete: Python test node/case ID and status `ported`, `adapted`, or
-  `excluded`. Every adaptation or exclusion needs a reason. Live-service cases
-  should normally be **adapted** to recorded responses, not excluded; ALA/APNI
-  cases are `excluded: out of scope`.
+  complete: Python test node/case ID, or the Python test module(s) for a
+  data-driven behavioral suite, and status `ported`, `adapted`, or `excluded`.
+  Every adaptation or exclusion needs a reason. The reviewed class-level
+  mappings live in `tests/manifests/java_case_review.csv`;
+  `tools/java_case_inventory.py` merges them into every regenerated manifest,
+  so a baseline update cannot silently erase the review. Python suites are
+  organized by behavior rather than Java method, so class-to-module
+  traceability is used instead of inventing false one-to-one method mappings.
+  Live-service cases should normally be **adapted** to recorded responses, not
+  excluded; ALA/APNI cases are `excluded: out of scope`.
 
 Use pytest case IDs such as
 `DwCOtherDateDQTestDefinitions.testValidationDateidentifiedStandard.case-03`.
@@ -2312,3 +2318,4 @@ The library is ready for a stable implementation release when:
 *2026-12-28: Step 12 implemented (scientific-name resolution, classification consistency and the scientificNameID/scientificName amendments; Catalogue of Life, WoRMS and IRMNG).*
 *2026-12-28: Step 13a implemented (SPACE presence, range, zero and ordering Tests; Java oracle parity).*
 *2026-12-28: Step 19 documentation and spatial-data preflight support implemented. `TestInfo.datasets` declares local data requirements for the six spatial Tests, and `Registry.check_datasets()` reports missing Shapely or shapefiles with the exact remedy. The README now includes the complete `geo` plus `bdq-qc-data fetch/status` setup. Live validation on another machine at `05691e2` initially returned 40 external-prerequisite failures; after `bdq-qc-data fetch`, all 31 spatial rows passed and only the 9 `ISSUE_ANNOTATION_NOTEMPTY` rows failed while AnnoSys was down. Strict recorded-provider replay passed all 1,350 rows.*
+*2026-12-29: Step 19 compatibility evidence completed. Five readiness tests reconcile all 254 registrations with the pinned RDF, including Expected Responses, required Acted Upon and Consulted information elements, and exposed Parameter defaults. Fixed source authorities need not be exposed as Parameters (guide §4.3.1). All 480 Java cases have reviewed dispositions in the regenerable `java_case_review.csv` mapping. Python strict replay passes all 1,350 rows. Fresh Java runs produced 1,144/1,151 main and 197/199 non-printing passes, with only the nine AnnoSys outages; normalized comparison has zero unledgered disagreements. Clean installation of both wheels discovered all 254 Tests and executed seven real records through SingleRecord and MultiRecord APIs. The workbench differential has 900/910 equal Responses plus ten documented upstream Java working-copy discrepancies.*

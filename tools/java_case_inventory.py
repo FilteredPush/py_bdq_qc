@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROVENANCE = ROOT / "baselines" / "provenance.json"
 COVERAGE = ROOT / "tests" / "manifests" / "test_coverage.csv"
 OUTPUT = ROOT / "tests" / "manifests" / "java_case_manifest.csv"
+REVIEW = ROOT / "tests" / "manifests" / "java_case_review.csv"
 
 COLUMNS = [
     "library",
@@ -154,6 +155,14 @@ def test_methods(path: str, raw: str):
         yield owner, declaration.group(1), line, body
 
 
+def read_review() -> dict[tuple[str, str], dict[str, str]]:
+    """Reviewed class-level mappings merged into each regeneration of the inventory."""
+    if not REVIEW.exists():
+        return {}
+    with REVIEW.open(newline="", encoding="utf-8") as handle:
+        return {(row["library"], row["test_class"]): row for row in csv.DictReader(handle)}
+
+
 def inventory(workarea: Path, provenance: dict) -> list[dict[str, str]]:
     labels = {}
     with COVERAGE.open(newline="", encoding="utf-8") as handle:
@@ -161,6 +170,7 @@ def inventory(workarea: Path, provenance: dict) -> list[dict[str, str]]:
             labels[row["guid"]] = row["label"]
 
     rows: list[dict[str, str]] = []
+    reviewed = read_review()
     libraries = provenance["java_runner"]["bundled_libraries"]
     for library, info in sorted(libraries.items()):
         repo, commit = workarea / library, info["commit"]
@@ -211,8 +221,8 @@ def inventory(workarea: Path, provenance: dict) -> list[dict[str, str]]:
                             sorted(labels.get(g, "unlisted:" + g) for g in traced - direct)
                         ),
                         "helper_classes": ";".join(sorted(touched)),
-                        "python_test": "",
-                        "disposition": "",
+                        "python_test": reviewed.get((library, owner), {}).get("python_test", ""),
+                        "disposition": reviewed.get((library, owner), {}).get("disposition", ""),
                     }
                 )
     return rows

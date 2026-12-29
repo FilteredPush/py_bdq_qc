@@ -237,9 +237,10 @@ def scientificname_found(context: Context) -> Callable[..., Any]:
         guid="3f335517-f442-4b98-b149-1e87ff16de45",
         version=_VERSION.format(guid="3f335517-f442-4b98-b149-1e87ff16de45"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificName is EMPTY; COMPLIANT if "
-        "there is a match of the contents of dwc:scientificName with the bdqval:sourceAuthority; "
-        "otherwise NOT_COMPLIANT" + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificName is "
+        "bdqval:Empty; COMPLIANT if there is a match of the contents of "
+        "dwc:scientificName in the bdqval:sourceAuthority; otherwise "
+        "NOT_COMPLIANT",
     )
     def validation_scientificname_found(
         scientific_name: Annotated[str | None, ActedUpon("dwc:scientificName")],
@@ -296,51 +297,55 @@ def taxon_unambiguous(context: Context) -> Callable[..., Any]:
         guid="4c09f127-737b-4686-82a0-7c8e30841590",
         version=_VERSION.format(guid="4c09f127-737b-4686-82a0-7c8e30841590"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if all of dwc:scientificNameID, "
-        "dwc:scientificName, dwc:genericName, dwc:specificEpithet, dwc:infraspecificEpithet, "
-        "dwc:scientificNameAuthorship, dwc:cultivarEpithet are EMPTY; COMPLIANT if (1) "
-        "dwc:scientificNameID references a single taxon record in the bdqval:sourceAuthority, or "
-        "(2) dwc:scientificNameID is empty and dwc:scientificName references a single taxon "
-        "record in the bdqval:sourceAuthority, or (3) if dwc:scientificName and "
-        "dwc:scientificNameID are EMPTY and if a combination of the values of the terms "
-        "dwc:genericName, dwc:specificEpithet, dwc:infraspecificEpithet, dwc:cultivarEpithet, "
-        "dwc:taxonRank, and dwc:scientificNameAuthorship can be unambiguously resolved to a "
-        "unique taxon in the bdqval:sourceAuthority, or (4) if ambiguity produced by multiple "
-        "matches in (2) or (3) can be disambiguated to a unique Taxon using the values of "
-        "dwc:tribe, dwc:subtribe, dwc:subgenus, dwc:genus, dwc:subfamily, dwc:family, "
-        "dwc:superfamily, dwc:order, dwc:class, dwc:phylum, dwc:kingdom, dwc:higherClassification, "
-        "dwc:taxonID, dwc:acceptedNameUsageID, dwc:originalNameUsageID, dwc:taxonConceptID and "
-        "dwc:vernacularName; otherwise NOT_COMPLIANT" + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if all of "
+        "dwc:scientificNameID, dwc:scientificName, dwc:genericName, "
+        "dwc:specificEpithet, dwc:infraspecificEpithet, "
+        "dwc:scientificNameAuthorship, dwc:cultivarEpithet are bdqval:Empty; "
+        "COMPLIANT if (1) dwc:scientificNameID references a single taxon record "
+        "in the bdqval:sourceAuthority, or (2) dwc:scientificNameID is "
+        "bdqval:Empty and dwc:scientificName references a single taxon record in "
+        "the bdqval:sourceAuthority, or (3) if dwc:scientificName and "
+        "dwc:scientificNameID are bdqval:Empty and if a combination of the values "
+        "of the terms dwc:genericName, dwc:specificEpithet, "
+        "dwc:infraspecificEpithet, dwc:cultivarEpithet, dwc:taxonRank, and "
+        "dwc:scientificNameAuthorship can be unambiguously resolved to a unique "
+        "taxon in the bdqval:sourceAuthority, or (4) if ambiguity produced by "
+        "multiple matches in (2) or (3) can be disambiguated to a unique Taxon "
+        "using the values of dwc:tribe, dwc:subtribe, dwc:subgenus, dwc:genus, "
+        "dwc:subfamily, dwc:family, dwc:superfamily, dwc:order, dwc:class, "
+        "dwc:phylum, dwc:kingdom, dwc:higherClassification, dwc:taxonID, "
+        "dwc:acceptedNameUsageID, dwc:originalNameUsageID, dwc:taxonConceptID and "
+        "dwc:vernacularName; otherwise NOT_COMPLIANT",
     )
     def validation_taxon_unambiguous(
-        class_: Annotated[str | None, ActedUpon("dwc:class")],
-        genus: Annotated[str | None, ActedUpon("dwc:genus")],
-        infraspecific_epithet: Annotated[str | None, ActedUpon("dwc:infraspecificEpithet")],
-        cultivar_epithet: Annotated[str | None, ActedUpon("dwc:cultivarEpithet")],
-        taxon_concept_id: Annotated[str | None, ActedUpon("dwc:taxonConceptID")],
-        phylum: Annotated[str | None, ActedUpon("dwc:phylum")],
-        subfamily: Annotated[str | None, ActedUpon("dwc:subfamily")],
+        class_: Annotated[str | None, Consulted("dwc:class")],
+        genus: Annotated[str | None, Consulted("dwc:genus")],
+        infraspecific_epithet: Annotated[str | None, Consulted("dwc:infraspecificEpithet")],
+        cultivar_epithet: Annotated[str | None, Consulted("dwc:cultivarEpithet")],
+        taxon_concept_id: Annotated[str | None, Consulted("dwc:taxonConceptID")],
+        phylum: Annotated[str | None, Consulted("dwc:phylum")],
+        subfamily: Annotated[str | None, Consulted("dwc:subfamily")],
         scientific_name_id: Annotated[str | None, ActedUpon("dwc:scientificNameID")],
-        infrageneric_epithet: Annotated[str | None, ActedUpon("dwc:infragenericEpithet")],
-        taxon_id: Annotated[str | None, ActedUpon("dwc:taxonID")],
-        subgenus: Annotated[str | None, ActedUpon("dwc:subgenus")],
-        higher_classification: Annotated[str | None, ActedUpon("dwc:higherClassification")],
-        vernacular_name: Annotated[str | None, ActedUpon("dwc:vernacularName")],
-        original_name_usage_id: Annotated[str | None, ActedUpon("dwc:originalNameUsageID")],
+        infrageneric_epithet: Annotated[str | None, Consulted("dwc:infragenericEpithet")],
+        taxon_id: Annotated[str | None, Consulted("dwc:taxonID")],
+        subgenus: Annotated[str | None, Consulted("dwc:subgenus")],
+        higher_classification: Annotated[str | None, Consulted("dwc:higherClassification")],
+        vernacular_name: Annotated[str | None, Consulted("dwc:vernacularName")],
+        original_name_usage_id: Annotated[str | None, Consulted("dwc:originalNameUsageID")],
         scientific_name_authorship: Annotated[
-            str | None, ActedUpon("dwc:scientificNameAuthorship")
+            str | None, Consulted("dwc:scientificNameAuthorship")
         ],
-        accepted_name_usage_id: Annotated[str | None, ActedUpon("dwc:acceptedNameUsageID")],
-        generic_name: Annotated[str | None, ActedUpon("dwc:genericName")],
-        taxon_rank: Annotated[str | None, ActedUpon("dwc:taxonRank")],
-        kingdom: Annotated[str | None, ActedUpon("dwc:kingdom")],
-        family: Annotated[str | None, ActedUpon("dwc:family")],
+        accepted_name_usage_id: Annotated[str | None, Consulted("dwc:acceptedNameUsageID")],
+        generic_name: Annotated[str | None, Consulted("dwc:genericName")],
+        taxon_rank: Annotated[str | None, Consulted("dwc:taxonRank")],
+        kingdom: Annotated[str | None, Consulted("dwc:kingdom")],
+        family: Annotated[str | None, Consulted("dwc:family")],
         scientific_name: Annotated[str | None, ActedUpon("dwc:scientificName")],
-        specific_epithet: Annotated[str | None, ActedUpon("dwc:specificEpithet")],
-        order: Annotated[str | None, ActedUpon("dwc:order")],
-        superfamily: Annotated[str | None, ActedUpon("dwc:superfamily")],
-        tribe: Annotated[str | None, ActedUpon("dwc:tribe")],
-        subtribe: Annotated[str | None, ActedUpon("dwc:subtribe")],
+        specific_epithet: Annotated[str | None, Consulted("dwc:specificEpithet")],
+        order: Annotated[str | None, Consulted("dwc:order")],
+        superfamily: Annotated[str | None, Consulted("dwc:superfamily")],
+        tribe: Annotated[str | None, Consulted("dwc:tribe")],
+        subtribe: Annotated[str | None, Consulted("dwc:subtribe")],
         source_authority: Annotated[
             str | None, Parameter("bdqval:sourceAuthority")
         ] = DEFAULT_AUTHORITY,
@@ -418,48 +423,52 @@ def scientificnameid_from_taxon(context: Context) -> Callable[..., Any]:
         guid="431467d6-9b4b-48fa-a197-cd5379f5e889",
         version=_VERSION.format(guid="431467d6-9b4b-48fa-a197-cd5379f5e889"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available;  INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is not EMPTY or if "
-        "all of dwc:scientificName, dwc:genericName, dwc:specificEpithet, "
-        "dwc:infraspecificEpithet, dwc:scientificNameAuthorship, and dwc:cultivarEpithet are "
-        "EMPTY, FILLED_IN the value of dwc:scientificNameID for an unambiguously resolved single "
-        "taxon record in the bdqval:sourceAuthority through (1) the value of dwc:scientificName "
-        "or (2) if dwc:scientificName is EMPTY through values of the terms dwc:genericName, "
-        "dwc:specificEpithet, dwc:infraspecificEpithet, dwc:scientificNameAuthorship and "
-        "dwc:cultivarEpithet, or (3) if ambiguity produced by multiple matches in (1) or (2) can "
-        "be disambiguated to a single Taxon using the values of dwc:subtribe, dwc:tribe, "
-        "dwc:subgenus, dwc:genus, dwc:subfamily, dwc:family, dwc:superfamily, dwc:order, "
-        "dwc:class, dwc:phylum, dwc:kingdom, dwc:higherClassification, dwc:taxonID, "
-        "dwc:acceptedNameUsageID, dwc:originalNameUsageID, dwc:taxonConceptID, dwc:taxonomicRank, "
-        "and dwc:vernacularName; otherwise NOT_AMENDED" + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is "
+        "bdqval:NotEmpty, or if all of dwc:scientificName, dwc:genericName, "
+        "dwc:specificEpithet, dwc:infraspecificEpithet, "
+        "dwc:scientificNameAuthorship, and dwc:cultivarEpithet are bdqval:Empty, "
+        "FILLED_IN the value of dwc:scientificNameID for an unambiguously "
+        "resolved single taxon record in the bdqval:sourceAuthority through (1) "
+        "the value of dwc:scientificName or (2) if dwc:scientificName is "
+        "bdqval:Empty through values of the terms dwc:genericName, "
+        "dwc:specificEpithet, dwc:infraspecificEpithet, "
+        "dwc:scientificNameAuthorship and dwc:cultivarEpithet, or (3) if "
+        "ambiguity produced by multiple matches in (1) or (2) can be "
+        "disambiguated to a single Taxon using the values of dwc:subtribe, "
+        "dwc:tribe, dwc:subgenus, dwc:genus, dwc:subfamily, dwc:family, "
+        "dwc:superfamily, dwc:order, dwc:class, dwc:phylum, dwc:kingdom, "
+        "dwc:higherClassification, dwc:taxonID, dwc:acceptedNameUsageID, "
+        "dwc:originalNameUsageID, dwc:taxonConceptID, dwc:taxonRank, and "
+        "dwc:vernacularName; otherwise NOT_AMENDED",
     )
     def amendment_scientificnameid_from_taxon(
         scientific_name_id: Annotated[str | None, ActedUpon("dwc:scientificNameID")],
-        kingdom: Annotated[str | None, Consulted("dwc:kingdom")] = None,
-        phylum: Annotated[str | None, Consulted("dwc:phylum")] = None,
-        class_: Annotated[str | None, Consulted("dwc:class")] = None,
-        order: Annotated[str | None, Consulted("dwc:order")] = None,
-        family: Annotated[str | None, Consulted("dwc:family")] = None,
-        subfamily: Annotated[str | None, Consulted("dwc:subfamily")] = None,
-        genus: Annotated[str | None, Consulted("dwc:genus")] = None,
-        subgenus: Annotated[str | None, Consulted("dwc:subgenus")] = None,
-        scientific_name: Annotated[str | None, Consulted("dwc:scientificName")] = None,
+        kingdom: Annotated[str | None, Consulted("dwc:kingdom")],
+        phylum: Annotated[str | None, Consulted("dwc:phylum")],
+        class_: Annotated[str | None, Consulted("dwc:class")],
+        order: Annotated[str | None, Consulted("dwc:order")],
+        family: Annotated[str | None, Consulted("dwc:family")],
+        subfamily: Annotated[str | None, Consulted("dwc:subfamily")],
+        genus: Annotated[str | None, Consulted("dwc:genus")],
+        subgenus: Annotated[str | None, Consulted("dwc:subgenus")],
+        scientific_name: Annotated[str | None, Consulted("dwc:scientificName")],
         scientific_name_authorship: Annotated[
             str | None, Consulted("dwc:scientificNameAuthorship")
-        ] = None,
-        generic_name: Annotated[str | None, Consulted("dwc:genericName")] = None,
-        specific_epithet: Annotated[str | None, Consulted("dwc:specificEpithet")] = None,
-        infraspecific_epithet: Annotated[str | None, Consulted("dwc:infraspecificEpithet")] = None,
-        taxon_rank: Annotated[str | None, Consulted("dwc:taxonRank")] = None,
-        cultivar_epithet: Annotated[str | None, Consulted("dwc:cultivarEpithet")] = None,
-        higher_classification: Annotated[str | None, Consulted("dwc:higherClassification")] = None,
-        vernacular_name: Annotated[str | None, Consulted("dwc:vernacularName")] = None,
-        taxon_concept_id: Annotated[str | None, Consulted("dwc:taxonConceptID")] = None,
-        taxon_id: Annotated[str | None, Consulted("dwc:taxonID")] = None,
-        original_name_usage_id: Annotated[str | None, Consulted("dwc:originalNameUsageID")] = None,
-        accepted_name_usage_id: Annotated[str | None, Consulted("dwc:acceptedNameUsageID")] = None,
-        superfamily: Annotated[str | None, Consulted("dwc:superfamily")] = None,
-        tribe: Annotated[str | None, Consulted("dwc:tribe")] = None,
-        subtribe: Annotated[str | None, Consulted("dwc:subtribe")] = None,
+        ],
+        generic_name: Annotated[str | None, Consulted("dwc:genericName")],
+        specific_epithet: Annotated[str | None, Consulted("dwc:specificEpithet")],
+        infraspecific_epithet: Annotated[str | None, Consulted("dwc:infraspecificEpithet")],
+        taxon_rank: Annotated[str | None, Consulted("dwc:taxonRank")],
+        cultivar_epithet: Annotated[str | None, Consulted("dwc:cultivarEpithet")],
+        higher_classification: Annotated[str | None, Consulted("dwc:higherClassification")],
+        vernacular_name: Annotated[str | None, Consulted("dwc:vernacularName")],
+        taxon_concept_id: Annotated[str | None, Consulted("dwc:taxonConceptID")],
+        taxon_id: Annotated[str | None, Consulted("dwc:taxonID")],
+        original_name_usage_id: Annotated[str | None, Consulted("dwc:originalNameUsageID")],
+        accepted_name_usage_id: Annotated[str | None, Consulted("dwc:acceptedNameUsageID")],
+        superfamily: Annotated[str | None, Consulted("dwc:superfamily")],
+        tribe: Annotated[str | None, Consulted("dwc:tribe")],
+        subtribe: Annotated[str | None, Consulted("dwc:subtribe")],
         source_authority: Annotated[
             str | None, Parameter("bdqval:sourceAuthority")
         ] = DEFAULT_AUTHORITY,
@@ -544,10 +553,11 @@ def scientificname_from_scientificnameid(context: Context) -> Callable[..., Any]
         guid="f01fb3f9-2f7e-418b-9f51-adf50f202aea",
         version=_VERSION.format(guid="f01fb3f9-2f7e-418b-9f51-adf50f202aea"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is bdqval:Empty, or "
-        "dwc:scientificName is bdqval:NotEmpty; FILLED_IN the value of dwc:scientificName if the "
-        "value of dwc: scientificNameID could be unambiguously interpreted as a value in the "
-        "bdqval:sourceAuthority; otherwise NOT_AMENDED." + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is "
+        "bdqval:Empty, or dwc:scientificName is bdqval:NotEmpty; FILLED_IN the "
+        "value of dwc:scientificName if the value of dwc:scientificNameID could "
+        "be unambiguously interpreted as a value in the bdqval:sourceAuthority; "
+        "otherwise NOT_AMENDED",
     )
     def amendment_scientificname_from_scientificnameid(
         scientific_name_id: Annotated[str | None, Consulted("dwc:scientificNameID")],
@@ -712,13 +722,14 @@ def classification_consistent(context: Context) -> Callable[..., Any]:
         guid="2750c040-1d4a-4149-99fe-0512785f2d5f",
         version=_VERSION.format(guid="2750c040-1d4a-4149-99fe-0512785f2d5f"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if all of the fields dwc:kingdom "
-        "dwc:phylum, dwc:class, dwc:order, dwc:superfamily, dwc:family, dwc:subfamily, "
-        "dwc:tribe, dwc:subtribe, dwc:genus are EMPTY; COMPLIANT if the combination of values "
-        "of higher classification taxonomic terms (dwc:kingdom, dwc:phylum, dwc:class, "
-        "dwc:order, dwc:superfamily, dwc:family, dwc:subfamily, dwc:tribe, dwc:subtribe, "
-        "dwc:genus) are consistent with the lowest ranking matched element in the "
-        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT" + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if all of the fields "
+        "dwc:kingdom dwc:phylum, dwc:class, dwc:order, dwc:superfamily, "
+        "dwc:family, dwc:subfamily, dwc:tribe, dwc:subtribe, dwc:genus are "
+        "bdqval:Empty; COMPLIANT if the combination of values of higher "
+        "classification taxonomic terms (dwc:kingdom, dwc:phylum, dwc:class, "
+        "dwc:order, dwc:superfamily, dwc:family, dwc:subfamily, dwc:tribe, "
+        "dwc:subtribe, dwc:genus) are consistent with the lowest ranking matched "
+        "element in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT",
     )
     def validation_classification_consistent(
         kingdom: Annotated[str | None, ActedUpon("dwc:kingdom")],

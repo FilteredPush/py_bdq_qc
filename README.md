@@ -36,8 +36,12 @@ associate arguments with their prefixed BDQ/Darwin Core terms. Return a
 `DQResponse` with a `ResultState` and, for validations, a `ComplianceValue`.
 Register functions with a domain `registry.register` decorator. Registration
 validates the metadata: kind, non-empty fields, resource type, a term bound
-once, a default for every `Parameter`, and unique labels and GUIDs. A
-`Registry` offers `len()`, `in`, `get(label)`, `labels()`, `registry[label]`
+once, a default for every `Parameter`, and unique labels and GUIDs. Every
+Acted Upon and Consulted information element is a required method argument;
+BDQ Parameters are optional and use their declared defaults when omitted. A
+fixed source authority need not be a Parameter (implementation guide §4.3.1).
+`TestInfo` exposes the Expected Response, information-element roles and actual
+Parameter defaults from the pinned RDF. A `Registry` offers `len()`, `in`, `get(label)`, `labels()`, `registry[label]`
 and iteration. `TestInfo.providers` and `TestInfo.datasets` declare required
 services and local datasets; `check_providers()` and `check_datasets()` let an
 execution framework fail preflight with an actionable configuration error,

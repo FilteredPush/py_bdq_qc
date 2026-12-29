@@ -31,11 +31,11 @@ DEFAULT_OCCURRENCESTATUS = "present"
     label="AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT",
     guid="96667a0a-ae59-446a-bbb0-b7f2b0ca6cf5",
     version="https://rs.tdwg.org/bdqtest/terms/version/96667a0a-ae59-446a-bbb0-b7f2b0ca6cf5-2026-12-16",
-    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:occurrenceStatus is bdqval:NotEmpty; "
-    "FILLED_IN the value of dwc:occurrenceStatus using the bdqval:defaultOccurrenceStatus "
-    "Parameter value if dwc:occurrenceStatus,dwc:individualCount and dwc:organismQuantity "
-    "are bdqval:Empty; otherwise NOT_AMENDED. bdqval:defaultOccurrenceStatus default = "
-    "'present'",
+    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:occurrenceStatus is "
+    "bdqval:NotEmpty; FILLED_IN the value of dwc:occurrenceStatus using the "
+    "bdqval:defaultOccurrenceStatus Parameter value if "
+    "dwc:occurrenceStatus,dwc:individualCount and dwc:organismQuantity are "
+    "bdqval:Empty; otherwise NOT_AMENDED",
 )
 def amendment_occurrencestatus_assumeddefault(
     occurrence_status: Annotated[str | None, ActedUpon("dwc:occurrenceStatus")],
