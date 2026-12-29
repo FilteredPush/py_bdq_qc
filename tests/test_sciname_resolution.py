@@ -441,12 +441,100 @@ def test_classification_shifted_rank_and_external():
         authority,
         "VALIDATION_CLASSIFICATION_CONSISTENT",
         kingdom="Animalia",
-        sourceAuthority="WoRMS",
+        sourceAuthority="GBIF Backbone Taxonomy",
     )
     assert unsupported.status == ResultState.EXTERNAL_PREREQUISITES_NOT_MET
     authority.failing = True
     down = run(authority, "VALIDATION_CLASSIFICATION_CONSISTENT", family="Muricidae")
     assert down.status == ResultState.EXTERNAL_PREREQUISITES_NOT_MET
+
+
+# --- VALIDATION_CLASSIFICATION_CONSISTENT in WoRMS and IRMNG ---
+
+
+def aphia_taxa():
+    def record(name, rank_id, rank, **higher):
+        return {"scientificname": name, "taxonRankID": rank_id, "rank": rank, **higher}
+
+    muricidae = {
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Gastropoda",
+        "order": "Neogastropoda",
+    }
+    return {
+        "Muricidae": [record("Muricidae", 140, "Family", **muricidae)],
+        "Chicoreus": [
+            record("Chicoreus", 180, "Genus", family="Muricidae", **muricidae),
+            record("Chicoreus", 180, "Genus", family="Elsewhere", kingdom="Plantae"),
+        ],
+        "Animalia": [record("Animalia", 10, "Kingdom", kingdom="Animalia")],
+        # present, but only as a genus
+        "Mollusca": [record("Mollusca", 180, "Genus", kingdom="Animalia")],
+    }
+
+
+@pytest.mark.parametrize(
+    ("authority", "url"),
+    [("WoRMS", "marinespecies.org"), ("IRMNG", "irmng.org")],
+)
+@pytest.mark.parametrize(
+    ("terms", "status", "result"),
+    [
+        (
+            {
+                "kingdom": "Animalia",
+                "phylum": "Mollusca",
+                "class": "Gastropoda",
+                "family": "Muricidae",
+            },
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.COMPLIANT,
+        ),
+        (
+            {"kingdom": "Animalia", "family": "Muricidae", "genus": "Chicoreus"},
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.COMPLIANT,
+        ),
+        # every rank above the lowest one is compared, not only the kingdom
+        (
+            {"kingdom": "Animalia", "phylum": "Chordata", "family": "Muricidae"},
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.NOT_COMPLIANT,
+        ),
+        (
+            {"kingdom": "Animalia", "family": "Chicoreus", "genus": "Chicoreus"},
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.NOT_COMPLIANT,
+        ),
+        ({"family": "Unknownidae"}, ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT),
+        # found, but at another rank
+        ({"phylum": "Mollusca"}, ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT),
+    ],
+)
+def test_classification_in_worms_and_irmng(authority, url, terms, status, result):
+    taxa = aphia_taxa()
+
+    def transport(request, timeout):
+        assert url in request.url
+        name = request.url.rsplit("/", 1)[1]
+        return Response(200, json.dumps(taxa[name])) if name in taxa else Response(204, "")
+
+    response = run(
+        transport, "VALIDATION_CLASSIFICATION_CONSISTENT", sourceAuthority=authority, **terms
+    )
+    assert (response.status, response.result) == (status, result)
+    assert response.comment
+
+
+def test_classification_in_worms_service_failure():
+    response = run(
+        lambda request, timeout: Response(500, "boom"),
+        "VALIDATION_CLASSIFICATION_CONSISTENT",
+        family="Muricidae",
+        sourceAuthority="WoRMS",
+    )
+    assert response.status == ResultState.EXTERNAL_PREREQUISITES_NOT_MET
 
 
 # --- WoRMS and IRMNG ---

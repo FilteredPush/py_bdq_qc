@@ -13,7 +13,17 @@ from dataclasses import dataclass, field
 
 from bdq_qc.ffdq import Context, Request, ServiceUnavailable
 
-from .authority import COL_SEARCH, IRMNG_URL, PAGE_LIMIT, WORMS_URL, Kind, Source, _json, _text
+from .authority import (
+    APHIA_RANKS,
+    COL_SEARCH,
+    IRMNG_URL,
+    PAGE_LIMIT,
+    WORMS_URL,
+    Kind,
+    Source,
+    _json,
+    _text,
+)
 
 COL_DATASET = "https://api.checklistbank.org/dataset/{key}/"
 COL_ID = re.compile(
@@ -259,7 +269,10 @@ def _aphia_usage(record: dict[str, object], kind: Kind) -> Usage:
     identifier = str(record.get(APHIA_ID_FIELD[kind]) or "")
     guid = _text(record.get("lsid")) or (LSID_PREFIX[kind] + identifier if identifier else "")
     valid = record.get("valid_" + APHIA_ID_FIELD[kind])
-    higher = {"kingdom": _text(record.get("kingdom"))}
+    higher = {
+        rank: _text(record.get(rank))
+        for rank in ("kingdom", "phylum", "class", "order", "family", "genus")
+    }
     return Usage(
         canonical=_text(record.get("scientificname")),
         authorship=_text(record.get("authority")),
@@ -272,8 +285,14 @@ def _aphia_usage(record: dict[str, object], kind: Kind) -> Usage:
     )
 
 
-def aphia_lookup(context: Context, source: Source, name: str) -> list[Usage]:
-    """Records of WoRMS or IRMNG whose name equals ``name``, ignoring case."""
+def aphia_lookup(
+    context: Context, source: Source, name: str, rank: str | None = None
+) -> list[Usage]:
+    """Records of WoRMS or IRMNG whose name equals ``name``, ignoring case, and with the
+    rank ``rank`` where one is given (the Java ``lookupTaxonAtRank``)."""
+    rank_id = APHIA_RANKS.get(rank.lower()) if rank is not None else None
+    if rank is not None and rank_id is None:
+        raise ServiceUnavailable(f"{source.name}: no rank number for {rank}")
     if not name.strip():
         return []
     request = Request.of(
@@ -292,6 +311,7 @@ def aphia_lookup(context: Context, source: Source, name: str) -> list[Usage]:
         for record in data
         if isinstance(record, dict)
         and _text(record.get("scientificname")).casefold() == name.casefold()
+        and (rank_id is None or record.get("taxonRankID") == rank_id)
     ]
 
 

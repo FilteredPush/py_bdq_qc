@@ -683,11 +683,23 @@ def _same_or_synonym(
     )
 
 
+def _at_rank(context: Context, source: Source, name: str, rank: str) -> list[Usage]:
+    """The usages named ``name`` at ``rank`` in Catalogue of Life, WoRMS or IRMNG."""
+    if source.kind is Kind.COL:
+        return col_lookup(context, source, name, rank)
+    return aphia_lookup(context, source, name, rank)
+
+
 def _synonym_of(context: Context, source: Source, known: str, other: str, rank: str) -> bool:
-    """Does ``other`` at ``rank`` have the canonical name ``known``, or a synonym named so?"""
-    for usage in col_lookup(context, source, other, rank):
+    """Does ``other`` at ``rank`` have the canonical name ``known``, or a synonym named so?
+
+    Only Catalogue of Life synonyms are looked up, as in the Java ``sameOrSynonym``.
+    """
+    for usage in _at_rank(context, source, other, rank):
         if usage.canonical == known:
             return True
+        if source.kind is not Kind.COL:
+            continue
         identifier = id_from_scientific_name_id(usage.guid)
         if identifier and any(
             s.canonical == known for s in col_synonyms(context, source, identifier)
@@ -707,7 +719,7 @@ def _hierarchy(
         return True
     name = values[lowest.lower()]
     seen: dict[str, tuple[bool, bool, str]] = {}
-    for usage in col_lookup(context, source, name, lowest):
+    for usage in _at_rank(context, source, name, lowest):
         if not (name.strip() == usage.canonical or not usage.canonical):
             continue
         if lowest == "Kingdom":
@@ -813,18 +825,19 @@ def classification_consistent(context: Context) -> Callable[..., Any]:
             )
         rank = _CLASSIFICATION_RANKS[lowest]
         try:
-            if source.kind is not Kind.COL:
+            if source.kind not in (Kind.COL, Kind.WORMS, Kind.IRMNG):
                 raise UnsupportedAuthority(
                     f"source authority [{source.name}] is not supported by this Test"
                 )
-            if not col_lookup(context, source, values[lowest], rank):
+            usages = _at_rank(context, source, values[lowest], rank)
+            if not usages:
                 return DQResponse(
                     ResultState.RUN_HAS_RESULT,
                     ComplianceValue.NOT_COMPLIANT,
                     f"{rank} [{values[lowest]}] not found in {source.name}.",
                 )
             shifted: list[bool] | None = None
-            for usage in col_lookup(context, source, values[lowest], rank):
+            for usage in usages:
                 shifted = _classification_agrees(context, source, usage, lowest, values)
                 if shifted is not None:
                     break
