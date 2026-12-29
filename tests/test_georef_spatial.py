@@ -56,12 +56,13 @@ def test_spatial_dataset_requirements_are_public(tmp_path, monkeypatch):
         "VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT": geodata.COUNTRIES_AND_EEZ,
         "VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT": geodata.ADMIN_1,
         "ISSUE_COORDINATES_CENTEROFCOUNTRY": geodata.CENTROIDS,
-        "VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT": geodata.LAND,
+        "VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT": (geodata.LAND, geodata.MINOR_ISLANDS),
         "AMENDMENT_COUNTRYCODE_FROM_COORDINATES": geodata.COUNTRIES_AND_EEZ,
         "AMENDMENT_COORDINATES_TRANSPOSED": geodata.COUNTRIES_AND_EEZ,
     }
     for label, dataset in expected.items():
-        assert georef_registry.info(label).datasets == (dataset,)
+        wanted = dataset if isinstance(dataset, tuple) else (dataset,)
+        assert georef_registry.info(label).datasets == wanted
 
     monkeypatch.setenv("BDQ_QC_DATA", str(tmp_path))
     with pytest.raises(ConfigurationError) as caught:
@@ -150,6 +151,23 @@ def test_centerofcountry_default_buffer_is_5000_metres():
     assert space_consistency._buffer_km("x", space_consistency._CENTROID_BUFFER) == 5.0
     assert space_consistency._buffer_km("3000", space_consistency._CENTROID_BUFFER) == 3.0
     assert space_consistency._buffer_km(None) == 3.0
+
+
+def test_terrestrialmarine_authorities_and_buffer(data, monkeypatch):
+    tm = space_consistency.coordinates_terrestrialmarine_consistent(Context({}))
+    land_union = "NE_LAND_UNION_ISLANDS"
+    for taxon_authority, land in (("Catalogue of Life", land_union), ("WoRMS", "Natural Earth")):
+        response = tm("-24.9", "136.2", "Puma", taxon_authority, land, "noassumption", "3000")
+        assert _outcome(response) == ["EXTERNAL_PREREQUISITES_NOT_MET", None]
+        assert response.comment
+    # the lookup is not reached when it isn't needed; here a marine taxon is on land
+    monkeypatch.setattr(
+        space_consistency, "habitat_of", lambda *a: worms_habitat.Habitat(True, False)
+    )
+    for buffer in ("abc", "NaN", "Infinity", "-5", None, "3000"):
+        response = tm("-24.9", "136.2", "Puma concolor", None, None, None, buffer)
+        assert _outcome(response) == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+        assert response.comment
 
 
 def test_centerofcountry_edge_cases(data):
@@ -291,7 +309,7 @@ def test_filter_values_are_escaped_and_checksums_pinned():
     assert layer.matching([("f", escape_like("O'Brien"))]) == [2]
     assert layer.matching([("f", escape_like("a_c\\"))]) == []
     assert not natural_earth_country_known("Un%") and not natural_earth_country_known("x\\")
-    assert len(geodata.CHECKSUMS) == 12
+    assert len(geodata.CHECKSUMS) == 15
     assert all(len(v) == 64 for v in geodata.CHECKSUMS.values())
 
 

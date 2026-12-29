@@ -33,7 +33,7 @@ from bdq_qc.georef.geodata import CqlError
 from bdq_qc.georef.javanum import parse_double
 from bdq_qc.georef.source_authority import Authority, parse_authority
 from bdq_qc.georef.worms_habitat import habitat_of
-from bdq_qc.sciname.authority import UnsupportedAuthority, parse_source
+from bdq_qc.sciname.authority import Kind, UnsupportedAuthority, parse_source
 from bdq_qc.sciname.resolution import split_name_authorship
 
 _VERSION = "https://rs.tdwg.org/bdqtest/terms/version/{guid}-{date}"
@@ -356,7 +356,7 @@ def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., 
         label="VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT",
         guid="b9c184ce-a859-410c-9d12-71a338200380",
         version=_VERSION.format(guid="b9c184ce-a859-410c-9d12-71a338200380", date="2026-11-21"),
-        datasets=(geodata.LAND,),
+        datasets=(geodata.LAND, geodata.MINOR_ISLANDS),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if either bdqval:taxonIsMarine or "
         "bdqval:geospatialLand are not available; INTERNAL_PREREQUISITES_NOT_MET "
         "if (1) dwc:scientificName is bdqval:Empty or (2) the values of "
@@ -396,12 +396,14 @@ def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., 
             if geospatial_land is None or is_empty(geospatial_land)
             else geospatial_land
         )
-        if land is None:
-            return _external("Invalid bdqval:geospatialLand.")
+        if land is not Authority.NE_LAND_UNION_ISLANDS:
+            return _external(f"Unsupported bdqval:geospatialLand [{geospatial_land}].")
         try:
-            parse_source(taxon_is_marine, "worms")
+            marine_source = parse_source(taxon_is_marine, "worms")
         except UnsupportedAuthority as error:
             return _external(f"Invalid bdqval:taxonIsMarine: {error}")
+        if marine_source.kind is not Kind.WORMS:
+            return _external(f"Unsupported bdqval:taxonIsMarine [{taxon_is_marine}].")
         if scientific_name is None or is_empty(scientific_name):
             return _internal("dwc:scientificName is empty.")
         if is_empty(decimal_latitude):
@@ -439,17 +441,12 @@ def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., 
                 "The taxon is known from marine and non-marine habitats; any location is consistent.",
             )
         marine = bool(marine)
+        buffer_m = _checked_buffer_km(spatial_buffer_in_meters, _DEFAULT_BUFFER) * 1000.0
         try:
-            buffer_m = parse_double(
-                _DEFAULT_BUFFER
-                if spatial_buffer_in_meters is None or is_empty(spatial_buffer_in_meters)
-                else spatial_buffer_in_meters
+            near_land = any(
+                _near_land(geodata.layer(name), longitude, latitude, buffer_m)
+                for name in (geodata.LAND, geodata.MINOR_ISLANDS)
             )
-        except ValueError:
-            return _internal("Unable to read bdqval:spatialBufferInMeters as a number.")
-        try:
-            on_land = geodata.layer(geodata.LAND)
-            near_land = _near_land(on_land, longitude, latitude, buffer_m)
         except ServiceUnavailable as error:
             return _unavailable(error)
         except CqlError as error:

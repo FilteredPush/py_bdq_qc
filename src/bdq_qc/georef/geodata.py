@@ -35,10 +35,16 @@ SOURCE = (
     "https://raw.githubusercontent.com/FilteredPush/geo_ref_qc/"
     "7e86c5062e71c8f0cc157189fed2e93ccecdfc83/src/main/resources/org.filteredpush.kuration.services/"
 )
+# the minor islands were added to geo_ref_qc after the commit above
+MINOR_ISLANDS_SOURCE = (
+    "https://raw.githubusercontent.com/FilteredPush/geo_ref_qc/"
+    "1e30cc1eeea5ee941b372f392aa3593b06935f1a/src/main/resources/org.filteredpush.kuration.services/"
+)
 KM_PER_DEGREE = 111.0
 
 ADMIN_1 = "ne_10m_admin_1_states_provinces"
 LAND = "ne_10m_land"
+MINOR_ISLANDS = "ne_10m_minor_islands"
 COUNTRIES_AND_EEZ = "merged_countries_and_eez"
 CENTROIDS = "gbif_pcli_country_centroids"
 
@@ -50,6 +56,9 @@ CHECKSUMS: dict[str, str] = {
     f"{LAND}.shp": "4cad3a49bc75c1a4c2f3d7efae04f2f8e63151c96764b2658effabf524331fa6",
     f"{LAND}.dbf": "009462252ffb7d62d4acac447a57013dbb94d8deb59ec46fa0eb63a2d099c921",
     f"{LAND}.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+    f"{MINOR_ISLANDS}.shp": "efc446b18c3496c88ccec8cfe937f1af3f3f8c2dd1b63d9722a153b0744f0b48",
+    f"{MINOR_ISLANDS}.dbf": "f3ecdcdffe964cfbb855c107c0ea39fff38072ad2d5362a06544145a386bc81b",
+    f"{MINOR_ISLANDS}.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
     f"{COUNTRIES_AND_EEZ}.shp": "7f8b0513c5ba11e6fb1f24176d52f5e3b3942afb5300388833e8bc62d1e5cd68",
     f"{COUNTRIES_AND_EEZ}.dbf": "5de9d94ec1535948385dbe388d4bf4c16a0a4cf714176526f5ed588cf3278ed1",
     f"{COUNTRIES_AND_EEZ}.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
@@ -111,6 +120,10 @@ def check_available(names: Sequence[str], directory: Path | None = None) -> None
         )
 
 
+def _url(name: str) -> str:
+    return (MINOR_ISLANDS_SOURCE if name.startswith(MINOR_ISLANDS) else SOURCE) + name
+
+
 def fetch(
     directory: Path | None = None,
     *,
@@ -128,7 +141,7 @@ def fetch(
         log(f"fetching {name}")
         partial = target.with_name(target.name + ".part")
         sha = hashlib.sha256()
-        with opener(SOURCE + name) as response, partial.open("wb") as out:
+        with opener(_url(name)) as response, partial.open("wb") as out:
             for block in iter(lambda: response.read(1 << 20), b""):
                 sha.update(block)
                 out.write(block)
@@ -309,7 +322,8 @@ def degrees(distance_km: float) -> float:
 
 ATTRIBUTION = """\
 Data licences and credits:
-  Natural Earth (ne_10m_land, ne_10m_admin_1_states_provinces, admin-0 countries): public domain.
+  Natural Earth (ne_10m_land, ne_10m_minor_islands, ne_10m_admin_1_states_provinces, admin-0
+    countries): public domain.
     Credit: Natural Earth. Free vector and raster map data @ naturalearthdata.com.
   Exclusive Economic Zones: World EEZ v11, licensed CC BY 4.0
     (https://creativecommons.org/licenses/by/4.0/); the CC BY provisions prevail over the
