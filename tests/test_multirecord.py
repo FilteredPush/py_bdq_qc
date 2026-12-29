@@ -59,8 +59,8 @@ def _registry() -> Registry:
         ],
     ) -> DQResponse[CompletenessValue]:
         if all(r.result == ComplianceValue.COMPLIANT for r in outcomes):
-            return DQResponse(ResultState.RUN_HAS_RESULT, CompletenessValue.COMPLETE)
-        return DQResponse(ResultState.RUN_HAS_RESULT, CompletenessValue.NOT_COMPLETE)
+            return DQResponse(ResultState.RUN_HAS_RESULT, CompletenessValue.COMPLETE, "fixture")
+        return DQResponse(ResultState.RUN_HAS_RESULT, CompletenessValue.NOT_COMPLETE, "fixture")
 
     registry = Registry()
     registry.register(validation_x_notempty)
@@ -113,8 +113,8 @@ def test_rdf_round_trip_preserves_aggregates_and_types(tmp_path):
 
 def test_measure_function_runs_on_typed_responses():
     function = _registry().lookup("MULTIRECORD_MEASURE_QA_X_NOTEMPTY")
-    ok = DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
-    bad = DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT)
+    ok = DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT, "fixture")
+    bad = DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT, "fixture")
     assert function([ok, ok]).result is CompletenessValue.COMPLETE
     assert function([ok, bad]).result is CompletenessValue.NOT_COMPLETE
 

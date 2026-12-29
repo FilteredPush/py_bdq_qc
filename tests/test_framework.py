@@ -37,6 +37,7 @@ def example(
     return DQResponse(
         ResultState.RUN_HAS_RESULT,
         ComplianceValue.COMPLIANT if value == source else ComplianceValue.NOT_COMPLIANT,
+        "fixture",
     )
 
 
@@ -157,17 +158,18 @@ def bound(
         ComplianceValue.COMPLIANT
         if (value, source) == ("x", "default")
         else ComplianceValue.NOT_COMPLIANT,
+        "fixture",
     )
 
 
 @amendment(label="AMENDMENT_BOUND", guid="2", version="https://example.org/v2", specification="s")
 def amended(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
-    return DQResponse(ResultState.AMENDED, {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"})
+    return DQResponse(ResultState.AMENDED, {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"}, "fixture")
 
 
 @measure(label="MEASURE_BOUND", guid="3", version="https://example.org/v3", specification="s")
 def measured(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
-    return DQResponse(ResultState.RUN_HAS_RESULT, 86400.0)
+    return DQResponse(ResultState.RUN_HAS_RESULT, 86400.0, "fixture")
 
 
 def test_binding_keeps_strings_and_defaults():
@@ -259,7 +261,7 @@ def test_registry_rejects_bad_registrations():
 
 @validation(label="VALIDATION_OTHER", guid="123", version="v", specification="s")
 def _same_guid_other_label(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
-    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
+    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT, "fixture")
 
 
 def test_rdf_round_trip(tmp_path):
@@ -351,6 +353,17 @@ def test_run_row_isolates_implementation_failures():
     result = run_row(_row(Label="VALIDATION_MALFORMED", **{"dwc:eventDate": "x"}), registry)
     assert result["outcome"] == "error" and "DQResponse" in result["message"]
     assert result["code"] == "malformed_response"
+
+
+def test_run_row_rejects_a_response_without_a_comment():
+    @validation(label="VALIDATION_NOCOMMENT", guid="6", version="v6", specification="s")
+    def nocomment(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
+        return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
+
+    result = run_row(
+        _row(Label="VALIDATION_NOCOMMENT", **{"dwc:eventDate": "x"}), Registry([nocomment])
+    )
+    assert result["code"] == "malformed_response" and "comment" in result["message"]
 
 
 # --- CLI integration against real validation data --------------------------------------------

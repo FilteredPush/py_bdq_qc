@@ -39,7 +39,11 @@ def name_known(context: Context):
         scientific_name: Annotated[str | None, ActedUpon("dwc:scientificName")],
     ) -> DQResponse[ComplianceValue]:
         if is_empty(scientific_name):
-            return DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET)
+            return DQResponse(
+                ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+                None,
+                "No value provided for dwc:scientificName.",
+            )
         try:
             answer = context.provider("authority").fetch(
                 Request.of(LOOKUP_URL, {"name": scientific_name})
@@ -50,6 +54,7 @@ def name_known(context: Context):
         return DQResponse(
             ResultState.RUN_HAS_RESULT,
             ComplianceValue.COMPLIANT if known else ComplianceValue.NOT_COMPLIANT,
+            "The authority knows the name." if known else "The authority does not know the name.",
         )
 
     return validation_stub_name_known

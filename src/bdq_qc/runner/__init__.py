@@ -110,6 +110,8 @@ def _malformed(kind: str, response: Any) -> str | None:
         return f"returned {type(response).__name__}, not a DQResponse"
     if not isinstance(response.status, ResultState):
         return f"status {response.status!r} is not a ResultState"
+    if not isinstance(response.comment, str) or not response.comment.strip():
+        return "every response must carry a comment explaining it"
     result = response.result
     if result is None:
         return None

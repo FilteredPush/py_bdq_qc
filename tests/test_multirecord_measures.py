@@ -41,19 +41,19 @@ RULES = (STRICT, INTERNAL, COUNT)
 
 
 def compliant() -> DQResponse[ComplianceValue]:
-    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT)
+    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.COMPLIANT, "fixture")
 
 
 def not_compliant() -> DQResponse[ComplianceValue]:
-    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT)
+    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT, "fixture")
 
 
 def internal() -> DQResponse[ComplianceValue]:
-    return DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET)
+    return DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET, None, "fixture")
 
 
 def external() -> DQResponse[ComplianceValue]:
-    return DQResponse(ResultState.EXTERNAL_PREREQUISITES_NOT_MET)
+    return DQResponse(ResultState.EXTERNAL_PREREQUISITES_NOT_MET, None, "fixture")
 
 
 def sourced(
@@ -240,10 +240,10 @@ def test_invalid_mixed_collection_forms_are_rejected(registry: Registry, row) ->
         [DQResponse("RUN_HAS_RESULT", ComplianceValue.COMPLIANT)],
         [DQResponse(ResultState.RUN_HAS_RESULT, "COMPLIANT")],
         [DQResponse(ResultState.RUN_HAS_RESULT, None)],
-        [DQResponse(ResultState.RUN_HAS_RESULT, IssueValue.NOT_ISSUE)],
-        [DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT)],
-        [DQResponse(ResultState.EXTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT)],
-        [DQResponse(ResultState.AMENDED, {"dwc:year": "2020"})],
+        [DQResponse(ResultState.RUN_HAS_RESULT, IssueValue.NOT_ISSUE, "fixture")],
+        [DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture")],
+        [DQResponse(ResultState.EXTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture")],
+        [DQResponse(ResultState.AMENDED, {"dwc:year": "2020"}, "fixture")],
     ],
 )
 def test_null_and_malformed_responses_are_caller_errors(registry: Registry, row, responses) -> None:
