@@ -1,9 +1,16 @@
-"""Authorship comparison: a port of the Java ``ICZNAuthorNameComparator``.
+"""Authorship comparison: a port of the Java ``AuthorNameComparator`` family.
 
 The Taxon Tests of Step 12 compare the authorship of a record with that of an
-authority's name usage. The Java ``NameUsage`` constructor gives every usage the ICZN
-comparator and nothing in these Tests replaces it, so that is the one ported. The
-match types are the Java ``NameComparison`` strings.
+authority's name usage. ``compare`` is the ICZN comparator (animals), ``compare_icnafp``
+the ICNafp comparator (algae, fungi and plants), and ``comparator_code`` and
+``compare_for`` choose between them as the Java ``authorNameComparatorFactory`` does:
+ICNafp for dwc:kingdom Plantae or Fungi, or when the authorship has an ``ex`` or
+sanctioning (``:``) author, otherwise ICZN. The match types are the Java
+``NameComparison`` strings.
+
+The Java ICNafp comparator also asks the IPNI author service whether two citations are
+standard forms of the same author. That network lookup is not ported: the comparison
+falls back to the offline abbreviation rules the Java code uses when IPNI does not decide.
 """
 
 import re
@@ -29,6 +36,8 @@ MATCH_PARENYEARDIFFER = "Differ in Parenthesies and Year"
 MATCH_AUTHSIMILAR = "Author Similar"
 MATCH_ADDSAUTHOR = "Author Added"
 MATCH_SAMEBUTABBREVIATED = "Same Author, but abbreviated differently."
+MATCH_STRONGDISSIMILAR = "Author Strongly Dissimilar"
+MATCH_PARTSDIFFER = "Authorship botanical parts tokenize differently"
 
 _PLAUSIBLE = frozenset(
     {
@@ -278,4 +287,267 @@ def compare(an_author: str | None, to_other: str | None) -> Comparison:
         match = MATCH_PARENTHESIESDIFFER
     if not paren_same and year < 1.0 and alpha == 1.0:
         match = MATCH_PARENYEARDIFFER
+    return Comparison(match, similarity)
+
+
+# ---- ICNafp -------------------------------------------------------------------------
+
+_KNOWN_ABBREVIATIONS = {
+    "DC": "de Candolle",
+    "Mendoza-García": "M Mendoza G",
+    "L f": "C Linnaeus f",
+    "Müll Arg": "J. Müller Arg",
+    "Ruiz": "H Ruíz L",
+    "Germ": "J N E Germain S-P",
+    "Müll Berol": "K Müller Berol",
+    "Chick": "J W Chickering, Jr",
+    "Velez-Nauer": "C Vélez N",
+    "Ibarra-Manr": "G Ibarra M",
+    "Vera-Caletti": "P Vera C",
+    "Cházaro": "M J Chazaro B",
+    "Sahagun": "E Sahagún G",
+    "Marrero Rodr": "A Marrero R",
+    "Magalh": "C T Magalhães G",
+    "Lucas Rodr": "R L Rodriguez C",
+    "M Schultz": "Schultz, M",
+    "Hechav": "L Hechavarría S",
+    "FrancGut": "J A Francisco Gut",
+    "Karnk": "A Karnkowska-Ish",
+    "Sm": "J E Smith",
+    "Hue": "A-M Hue",
+    "Day": "M A Day",
+    "Fr": "E M Fries",
+}
+
+
+def comparator_code(authorship: str | None, kingdom: str | None) -> str:
+    """``"ICNafp"`` or ``"ICZN"``: the comparator the Java factory would choose."""
+    if kingdom is not None and kingdom.lower() in ("plantae", "fungi"):
+        return "ICNafp"
+    if authorship is not None and (" ex " in authorship or ":" in authorship):
+        animal = (
+            re.fullmatch(r"[0-9]{4}", authorship) is not None
+            or authorship.startswith("(")
+            and authorship.endswith(")")
+        )
+        if not animal:
+            return "ICNafp"
+    return "ICZN"
+
+
+def compare_for(taxon_authorship: str | None, other: str | None, kingdom: str | None) -> Comparison:
+    """Compare the record's authorship with an authority's, using the comparator for the taxon."""
+    if comparator_code(taxon_authorship, kingdom) == "ICNafp":
+        return compare_icnafp(taxon_authorship, other)
+    return compare(taxon_authorship, other)
+
+
+def without_year(authorship: str) -> str:
+    """Remove a year of publication: ``L. (1753)`` gives ``L.``, ``F.Muell., 1859`` ``F.Muell.``."""
+    text = re.sub(r"\s*\(\s*1[5-9][0-9]{2}\s*\)", "", authorship)
+    text = re.sub(r",?\s*\b1[5-9][0-9]{2}\b", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _java_split(text: str, separator: str) -> list[str]:
+    parts = text.split(separator)
+    while parts and parts[-1] == "":
+        parts.pop()
+    return parts or [text]
+
+
+def tokenize_authorship(authorship: str | None) -> list[str]:
+    """Split a botanical authorship on parenthetical, ex and sanctioning authors."""
+    if not authorship:
+        return []
+    bits: list[str] = []
+    if re.fullmatch(r"(?s)\(.*\).+", authorship):
+        parts = _java_split(authorship, ")")
+        bits.append(re.sub(r"^\(", "", parts[0], count=1))
+        bits.append(parts[1] if len(parts) > 1 else "")
+    else:
+        bits.append(authorship)
+    sub_bits: list[str] = []
+    for bit in bits:
+        if " ex " in bit:
+            ex_bits = bit.split(" ex ")
+            sub_bits.extend(ex_bits[:2])
+        else:
+            sub_bits.append(bit)
+    result: list[str] = []
+    for bit in sub_bits:
+        if ":" in bit:
+            colon_bits = bit.split(":")
+            result.extend(colon_bits[:2])
+        else:
+            result.append(bit)
+    return [bit.strip() for bit in result]
+
+
+def known_match(one: str, other: str) -> bool:
+    """A name and its unusual standard abbreviation (``DC.`` for de Candolle)."""
+    m1 = _KNOWN_ABBREVIATIONS.get(one.replace(".", ""))
+    m2 = _KNOWN_ABBREVIATIONS.get(other.replace(".", ""))
+    return (m1 is not None and m1 == other) or (m2 is not None and m2 == one)
+
+
+def extract_initials(name: str) -> str:
+    spaced = name.replace(".", ". ")
+    return "".join(
+        re.sub(r"[^A-Z]", "", m.group()) for m in re.finditer(r"(^| |\()[A-Z]\.", spaced)
+    )
+
+
+def initials_are_different(one: str, other: str) -> bool:
+    first, second = extract_initials(one), extract_initials(other)
+    return first != second and len(first) == len(second) and len(first) > 0
+
+
+def shorter_but_not_abbreviation(one: str, other: str) -> bool:
+    shorter, longer = (other, one) if len(one) > len(other) else (one, other)
+    return len(shorter) < len(longer) and not shorter.endswith(".") and "." not in longer
+
+
+def compare_same_or_starts_with(one: str, other: str) -> bool:
+    if one == other:
+        return True
+    shorter, longer = (other, one) if len(one) > len(other) else (one, other)
+    result = longer.replace(".", "").startswith(shorter.replace(".", ""))
+    if known_match(shorter.replace(".", ""), longer.replace(".", "")):
+        result = True
+    if shorter.replace(".", "") == "L" and longer == "Lamarck":
+        result = False
+    return result
+
+
+def _strip_single_letters(bit: str) -> str:
+    if not re.fullmatch(r"[A-Z]", bit.strip()):
+        bit = re.sub(r"^[A-Z] ", " ", bit)
+        bit = re.sub(r" [A-Z] ", " ", bit)
+        bit = re.sub(r" [A-Z]$", " ", bit)
+    return bit
+
+
+def matched_on_words_in_tokens(one: str, other: str) -> bool:
+    """Each part (parenthetical, ex, sanctioning author) is the same or an abbreviation."""
+    first, second = tokenize_authorship(one), tokenize_authorship(other)
+    if len(first) != len(second):
+        return False
+    mismatch = False
+    for bit_a, bit_b in zip(first, second, strict=True):
+        if shorter_but_not_abbreviation(bit_a, bit_b):
+            mismatch = True
+        if bit_a == bit_b:
+            continue
+        if initials_are_different(bit_a, bit_b):
+            mismatch = True
+        bit_a = re.sub(r"[^A-Za-z :]", " ", bit_a)
+        bit_b = re.sub(r"[^A-Za-z :]", " ", bit_b)
+        if (bit_a.strip() == "L" and bit_b == "Lamarck") or (
+            bit_a.strip() == "Lamarck" and bit_b == "L"
+        ):
+            mismatch = True
+        bit_a = _strip_single_letters(bit_a).strip().replace("  ", " ").strip()
+        bit_b = _strip_single_letters(bit_b).strip().replace("  ", " ").strip()
+        if known_match(bit_a, bit_b):
+            continue
+        words_a, words_b = bit_a.split(" "), bit_b.split(" ")
+        if len(words_a) != len(words_b):
+            mismatch = True
+        else:
+            for word_a, word_b in zip(words_a, words_b, strict=True):
+                if not compare_same_or_starts_with(word_a, word_b):
+                    mismatch = True
+    return not mismatch
+
+
+def authors_in_part(part: str) -> list[str]:
+    pieces = re.split(r"\s*(?:&|,|;|\s+et\s+)\s*", part.strip())
+    return [piece.strip() for piece in pieces if piece.strip()]
+
+
+def same_authors_botanical(one: str, other: str) -> bool:
+    first, second = authors_in_part(one), authors_in_part(other)
+    if not first or len(first) != len(second):
+        return False
+    return all(
+        same_authors_abbreviated(a, b) for a, b in zip(first, second, strict=True)
+    )
+
+
+def without_ex_and_sanctioning_authors(authorship: str) -> str:
+    """``Planch. ex F.Muell.`` gives ``F.Muell.``; ``(Pers. : Fr.) P.Kumm.`` ``(Pers.) P.Kumm.``."""
+    result = re.sub(r"\s*:\s*[^()]*", "", authorship)
+    result = re.sub(r"(^|\(|\)\s*)[^()]*?\s+ex\.?\s+", r"\1", result)
+    return re.sub(r"\s+", " ", result).strip()
+
+
+def same_or_abbreviated_parts(one: str, other: str) -> bool:
+    if re.sub(r"[ .,]", "", one.lower()) == re.sub(r"[ .,]", "", other.lower()):
+        return True
+    if (
+        has_paren(one) != has_paren(other)
+        or (" ex " in one) != (" ex " in other)
+        or (":" in one) != (":" in other)
+    ):
+        return False
+    first, second = tokenize_authorship(one), tokenize_authorship(other)
+    if len(first) != len(second):
+        return False
+    return all(same_authors_botanical(a, b) for a, b in zip(first, second, strict=True))
+
+
+def compare_icnafp(an_author: str | None, to_other: str | None) -> Comparison:
+    """Compare two authorships as the Java ICNafp comparator does (without IPNI lookups)."""
+    if an_author is None or to_other is None:
+        return Comparison(MATCH_ERROR)
+    if without_year(an_author) != an_author.strip() or without_year(to_other) != to_other.strip():
+        return compare_icnafp(without_year(an_author), without_year(to_other))
+    if an_author == to_other or re.sub(r"[ .,]", "", an_author.lower()) == re.sub(
+        r"[ .,]", "", to_other.lower()
+    ):
+        return Comparison(MATCH_EXACT, 1.0)
+    similarity = similarity_of_author(an_author, to_other)
+    if len(an_author) == 0 and len(to_other) > 0:
+        return Comparison(MATCH_ADDSAUTHOR, similarity)
+    if similarity > SIMILARITY_THRESHOLD:
+        match = MATCH_AUTHSIMILAR
+    elif similarity > WEAK_THRESHOLD:
+        match = MATCH_DISSIMILAR
+    else:
+        match = MATCH_STRONGDISSIMILAR
+    alpha = similarity_of_author_alpha(an_author, to_other)
+    paren_same = has_paren(an_author) == has_paren(to_other)
+    bits_a, bits_b = tokenize_authorship(an_author), tokenize_authorship(to_other)
+    if len(bits_a) != len(bits_b):
+        match = MATCH_PARTSDIFFER
+    elif matched_on_words_in_tokens(an_author, to_other):
+        match = MATCH_SAMEBUTABBREVIATED
+    if (
+        (" ex " in an_author and " ex " not in to_other)
+        or (":" in an_author and ":" not in to_other)
+        or ("(" in an_author and "(" not in to_other)
+    ):
+        match = MATCH_PARTSDIFFER
+    if not paren_same and alpha == 1.0:
+        match = MATCH_PARENTHESIESDIFFER
+    if (
+        paren_same
+        and not is_plausible_author_match(match)
+        and len(bits_a) == len(bits_b)
+        and (" ex " in an_author) == (" ex " in to_other)
+        and (":" in an_author) == (":" in to_other)
+        and all(same_authors_botanical(a, b) for a, b in zip(bits_a, bits_b, strict=True))
+    ):
+        match = MATCH_SAMEBUTABBREVIATED
+    core_a = without_ex_and_sanctioning_authors(an_author)
+    core_b = without_ex_and_sanctioning_authors(to_other)
+    has_optional_a = core_a != re.sub(r"\s+", " ", an_author.strip())
+    has_optional_b = core_b != re.sub(r"\s+", " ", to_other.strip())
+    if (
+        not is_plausible_author_match(match)
+        and has_optional_a != has_optional_b
+        and same_or_abbreviated_parts(core_a, core_b)
+    ):
+        match = MATCH_EXORSANCTIONINGOMITTED
     return Comparison(match, similarity)

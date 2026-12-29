@@ -40,7 +40,7 @@ from .authorship import (
     MATCH_L_EXACTYEAR,
     MATCH_SAMEBUTABBREVIATED,
     MATCH_SOWERBYEXACTYEAR,
-    compare,
+    compare_for,
 )
 from .name_usage import (
     LSID_PREFIX,
@@ -185,7 +185,7 @@ def _lookup_by_id(context: Context, source: Source, identifier: str) -> Usage | 
 def _authorship_ok(taxon: Taxon, usage: Usage, accepted: frozenset[str]) -> bool:
     if is_empty(taxon.authorship):
         return True  # no basis to compare
-    return compare(taxon.authorship, usage.authorship).match_type in accepted
+    return compare_for(taxon.authorship, usage.authorship, taxon.kingdom).match_type in accepted
 
 
 def split_name_authorship(text: str) -> tuple[str, str]:
@@ -278,7 +278,9 @@ def _unambiguous_matches(taxon: Taxon, candidates: list[Usage]) -> tuple[int, st
         if not match.guid or not _authorship_ok(taxon, match, _ACCEPTED_AUTHORSHIP_UNAMBIGUOUS):
             continue
         if not unique and count > 0:
-            comparison = compare(taxon.authorship, match.authorship).match_type
+            comparison = compare_for(
+                taxon.authorship, match.authorship, taxon.kingdom
+            ).match_type
             if (
                 match.accepted_key == matched_key
                 and match.status == "SYNONYM"

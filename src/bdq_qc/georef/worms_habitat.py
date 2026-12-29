@@ -77,7 +77,7 @@ def _matched(records: list[dict[str, Any]], name: str, authority: str) -> dict[s
         if found is not None and found == authority:
             return record
         if found is not None:
-            match = authorship.compare(authority, found).match_type
+            match = authorship.compare_for(authority, found, None).match_type
             if authorship.is_plausible_author_match(match):
                 return record
     return None
