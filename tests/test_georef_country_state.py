@@ -298,7 +298,8 @@ def test_unambiguous_country_is_matched_by_whole_words_and_single_match_without_
 
 
 def test_stateprovince_found_accepts_the_specified_literal_and_the_alias():
-    answers = {("81100", '"Queensland"'): _vocabulary(_subject("5", "Queensland (state)", "Australia (nation)"))}
+    match = _subject("5", "Queensland (state)", "Australia (nation)")
+    answers = {("81100", '"Queensland"'): _vocabulary(match)}
     for authority in ("The Getty Thesaurus of Geographic Names (TGN)", "Getty TGN", "GETTY TGN"):
         out = _run(
             Getty(answers),

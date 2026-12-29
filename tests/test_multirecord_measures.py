@@ -241,8 +241,16 @@ def test_invalid_mixed_collection_forms_are_rejected(registry: Registry, row) ->
         [DQResponse(ResultState.RUN_HAS_RESULT, "COMPLIANT")],
         [DQResponse(ResultState.RUN_HAS_RESULT, None)],
         [DQResponse(ResultState.RUN_HAS_RESULT, IssueValue.NOT_ISSUE, "fixture")],
-        [DQResponse(ResultState.INTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture")],
-        [DQResponse(ResultState.EXTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture")],
+        [
+            DQResponse(
+                ResultState.INTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture"
+            )
+        ],
+        [
+            DQResponse(
+                ResultState.EXTERNAL_PREREQUISITES_NOT_MET, ComplianceValue.COMPLIANT, "fixture"
+            )
+        ],
         [DQResponse(ResultState.AMENDED, {"dwc:year": "2020"}, "fixture")],
     ],
 )

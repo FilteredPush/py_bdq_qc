@@ -164,7 +164,8 @@ def bound(
 
 @amendment(label="AMENDMENT_BOUND", guid="2", version="https://example.org/v2", specification="s")
 def amended(value: Annotated[str | None, ActedUpon("dwc:eventDate")]):
-    return DQResponse(ResultState.AMENDED, {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"}, "fixture")
+    changes = {"dwc:month": "1", "dwc:year": "2020", "dwc:day": "2"}
+    return DQResponse(ResultState.AMENDED, changes, "fixture")
 
 
 @measure(label="MEASURE_BOUND", guid="3", version="https://example.org/v3", specification="s")

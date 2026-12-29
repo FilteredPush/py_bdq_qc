@@ -265,7 +265,8 @@ def test_filter_values_are_escaped_and_checksums_pinned():
     from bdq_qc.georef.countrylookup import escape_like, natural_earth_country_known
 
     assert escape_like("50%_x\\") == "50\\%\\_x\\\\"
-    layer = geodata.Layer(records=[{"f": "a_c"}, {"f": "abc"}, {"f": "O'Brien"}], geometries=[None] * 3)
+    records = [{"f": "a_c"}, {"f": "abc"}, {"f": "O'Brien"}]
+    layer = geodata.Layer(records=records, geometries=[None] * 3)
     assert layer.matching([("f", escape_like("a_c"))]) == [0]
     assert layer.matching([("f", escape_like("O'Brien"))]) == [2]
     assert layer.matching([("f", escape_like("a_c\\"))]) == []

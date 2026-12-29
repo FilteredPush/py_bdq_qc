@@ -94,7 +94,7 @@ _TGN = (
 
 
 def _edge_nonprinting(text: str) -> bool:
-    """Whether the first or last character is whitespace, a separator, a control or a format character."""
+    """Whether the first or last character is whitespace, separator, control or format."""
     return any(
         unicodedata.category(char) in ("Zs", "Zl", "Zp", "Cc", "Cf")
         for char in (text[0], text[-1])

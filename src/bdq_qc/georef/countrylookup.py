@@ -96,7 +96,7 @@ def lookup_code2(code_or_name: str | None) -> str | None:
 
 
 def escape_like(value: str) -> str:
-    """``value`` as a literal inside an ILIKE pattern: the escape character, ``%`` and ``_`` are escaped.
+    """``value`` as a literal inside an ILIKE pattern: the escape character, ``%``, ``_`` escaped.
 
     (Java's ``GEOUtil.escapeForILike`` also doubles apostrophes, which only matters in an ECQL
     string literal; there is none here.)
