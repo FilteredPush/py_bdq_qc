@@ -47,6 +47,8 @@ class ParsedName:
     phrase: str | None = None
     voucher: str | None = None
     code: str | None = None
+    authorship: str | None = None
+    unparsed: str | None = None
 
     def __setattr__(self, name: str, value: object) -> None:
         # the Java setters of the name parts drop a leading hybrid marker
@@ -817,7 +819,11 @@ class _Job:
         if self.is_indetermined():
             self.ignore_authorship = True
 
+        remainder = name[m.end() :]
+        if not _is_blank(remainder):
+            pn.unparsed = remainder
         if not self.ignore_authorship and m.group(14) is not None:
+            pn.authorship = _authorship_of(m)
             basionym_empty = m.group(15) is None and m.group(16) is None and m.group(18) is None
             if (
                 bracket_subrank_found
@@ -844,6 +850,74 @@ class _Job:
                 pn.specific = None
         elif pn.rank == "SPECIES" and pn.infraspecific is not None:
             pn.rank = "SUBSPECIES"
+
+
+def _team(authors: str | None) -> str:
+    """Render a team of authors: ``A&B&C`` as ``A, B & C`` (the Java ``Authorship.toString``)."""
+    names = [a.strip() for a in re.split(r"[&,]", authors or "") if a.strip()]
+    if len(names) > 1:
+        joiner = " et " if names[-1] == "al." else " & "
+        return ", ".join(names[:-1]) + joiner + names[-1]
+    return names[0] if names else ""
+
+
+def _authorship_part(
+    ex: str | None, authors: str | None, year: str | None, sanctioning: str | None = None
+) -> str:
+    text = _team(authors)
+    if sanctioning:
+        text = f"{text} : {_team(sanctioning)}"
+    if ex:
+        text = f"{_team(ex)} ex {text}" if text else _team(ex)
+    if year:
+        text = f"{text}, {year}" if text else year
+    return text
+
+
+def _authorship_of(m: re.Match[str]) -> str | None:
+    """The authorship of a NAME_PATTERN match, as ``ParsedName.authorshipComplete()`` renders it."""
+    basionym = _authorship_part(m.group(15), m.group(16), m.group(18))
+    combination = _authorship_part(m.group(19), m.group(20), m.group(22), m.group(21))
+    text = f"({basionym}) {combination}".strip() if basionym else combination
+    return text or None
+
+
+_MARKERS = {
+    "SUBSPECIES": "subsp.",
+    "VARIETY": "var.",
+    "SUBVARIETY": "subvar.",
+    "FORM": "f.",
+    "SUBFORM": "subf.",
+}
+
+
+def canonical_name(pn: ParsedName) -> str | None:
+    """The name without authorship, as ``canonicalNameWithoutAuthorship()`` renders it.
+
+    None where the rank or the parts are not ones this renders (hybrids, cultivars, phrase
+    names and the like); callers then fall back to their own splitting.
+    """
+    if pn.cultivar or pn.phrase or pn.voucher:
+        return None
+    if pn.uninomial and pn.rank in ("UNRANKED", "GENUS", "SPECIES") or (
+        pn.uninomial and not pn.genus and not pn.specific
+    ):
+        return pn.uninomial
+    if not pn.genus:
+        return None
+    if pn.specific is None:
+        return pn.genus if pn.infrageneric is None else None
+    parts = [pn.genus, pn.specific]
+    if pn.infraspecific:
+        marker = _MARKERS.get(pn.rank)
+        if pn.rank == "SUBSPECIES" and pn.code != "BOTANICAL":
+            marker = ""  # zoological subspecies carry no marker
+        if marker:
+            parts.append(marker)
+        elif marker is None and pn.rank not in ("INFRASPECIFIC_NAME", "INFRASUBSPECIFIC_NAME"):
+            return None
+        parts.append(pn.infraspecific)
+    return " ".join(parts)
 
 
 def _capitalize(s: str) -> str:

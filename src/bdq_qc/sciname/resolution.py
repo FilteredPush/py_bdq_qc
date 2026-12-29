@@ -52,6 +52,8 @@ from .name_usage import (
     col_synonyms,
     id_from_scientific_name_id,
 )
+from .parser import UnparsableName, canonical_name
+from .parser import parse as parse_name
 
 _VERSION = "https://rs.tdwg.org/bdqtest/terms/version/{guid}-2026-12-16"
 _TAIL = (
@@ -191,9 +193,34 @@ def _authorship_ok(taxon: Taxon, usage: Usage, accepted: frozenset[str]) -> bool
 def split_name_authorship(text: str) -> tuple[str, str]:
     """Split a scientific name string into the name and its authorship.
 
-    The name is the capitalised genus, an optional subgenus in parentheses, and the
-    following lowercase epithets with their rank markers; the remainder is the authorship.
+    The GBIF name parser (the one the Java Test uses once GNI has no answer) separates them,
+    so authors with particles (de Haan), ex, sanctioning and parenthetical authors, teams, years
+    and the like are not mistaken for epithets. Where the parser cannot give a name and an
+    authorship that account for the text (hybrids, cultivars, partial parses), a heuristic is
+    used: a capitalised genus, an optional subgenus in parentheses, and the following lowercase
+    epithets with their rank markers are the name; the remainder is the authorship.
     """
+    parsed = _parser_split(text)
+    return parsed if parsed is not None else _heuristic_split(text)
+
+
+def _parser_split(text: str) -> tuple[str, str] | None:
+    if "×" in text:
+        return None
+    try:
+        parsed = parse_name(text)
+    except UnparsableName:
+        return None
+    name = canonical_name(parsed)
+    if name is None or parsed.unparsed:
+        return None
+    words = {w.rstrip(",;") for w in text.split()}
+    if not all(w in words or re.fullmatch(_RANK_MARKERS, w) for w in name.split()):
+        return None
+    return name, parsed.authorship or ""
+
+
+def _heuristic_split(text: str) -> tuple[str, str]:
     tokens = text.split()
     if not tokens or not re.fullmatch(r"[×x]?[A-Z][a-zë-]+", tokens[0]):
         return text.strip(), ""
@@ -202,6 +229,10 @@ def split_name_authorship(text: str) -> tuple[str, str]:
         end += 1
     while end < len(tokens):
         token = tokens[end]
+        hybrid_epithet = tokens[end + 1] if end + 1 < len(tokens) else ""
+        if token == "×" and re.fullmatch(r"[a-z][a-z-]+", hybrid_epithet):
+            end += 2
+            continue
         if re.fullmatch(_RANK_MARKERS, token) and end + 1 < len(tokens):
             end += 1
             continue
@@ -216,7 +247,13 @@ def _found_in_authority(context: Context, source: Source, text: str) -> DQRespon
     name, authorship = split_name_authorship(text)
     hits = _candidates(context, source, name)
     exact = [
-        h for h in hits if h.canonical == name and (not authorship or h.authorship == authorship)
+        h
+        for h in hits
+        if h.canonical == name
+        and (
+            not authorship
+            or compare_for(authorship, h.authorship, None).match_type == MATCH_EXACT
+        )
     ]
     if exact or (len(hits) > 1 and not authorship and source.kind is Kind.COL):
         return DQResponse(
