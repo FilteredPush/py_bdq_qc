@@ -14,7 +14,14 @@ from pathlib import Path
 
 import pytest
 
-from bdq_qc.ffdq import ConfigurationError, Context, Request, Response, ServiceUnavailable
+from bdq_qc.ffdq import (
+    ConfigurationError,
+    Context,
+    Request,
+    Response,
+    ResultState,
+    ServiceUnavailable,
+)
 from bdq_qc.georef import geodata, shapefile, space_consistency, worms_habitat
 from bdq_qc.georef import registry as georef_registry
 from bdq_qc.providers import WORMS
@@ -329,3 +336,15 @@ def test_habitat_matching_and_no_match():
         worms_habitat.habitat_of(
             Context({WORMS: _Worms({"A%20b": {"unexpected": 1}}, {})}), "A b", ""
         )
+
+
+@pytest.mark.parametrize("code", ["USA", "us", "United States", "U", " US", "ZZ"])
+def test_coordinates_countrycode_only_a_two_letter_code_is_valid(code):
+    response = _COUNTRY("40", "-100", code)
+    assert response.status is ResultState.INTERNAL_PREREQUISITES_NOT_MET
+    assert response.comment
+
+
+def test_coordinates_countrycode_out_of_range_coordinates_are_invalid():
+    assert _COUNTRY("91", "-100", "US").status is ResultState.INTERNAL_PREREQUISITES_NOT_MET
+    assert _COUNTRY("40", "181", "US").status is ResultState.INTERNAL_PREREQUISITES_NOT_MET

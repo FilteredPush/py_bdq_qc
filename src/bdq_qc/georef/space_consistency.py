@@ -8,6 +8,8 @@ code differs from the Tests' text, see the discrepancies recorded in ``IMPLEMENT
 (Step 16a).
 """
 
+import math
+import re
 from collections.abc import Callable
 from typing import Annotated, Any
 
@@ -105,7 +107,10 @@ def validation_coordinatescountrycode_consistent(
     authority = _authority(source_authority, _COUNTRY_AUTHORITY)
     if authority is None:
         return _external("Invalid bdqval:sourceAuthority.")
+    # an uninterpretable, negative or non-finite buffer falls back to the default
     buffer_km = _buffer_km(spatial_buffer_in_meters)
+    if not 0.0 <= buffer_km < math.inf:
+        buffer_km = _buffer_km(None)
     if is_empty(decimal_latitude):
         return _internal("dwc:decimalLatitude is empty.")
     if is_empty(decimal_longitude):
@@ -114,14 +119,22 @@ def validation_coordinatescountrycode_consistent(
         return _internal("dwc:countryCode is empty.")
     if authority is not Authority.ADM1_UNION_EEZ:
         return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
-    code3 = countrylookup.lookup_code3(country_code)
+    # anything other than a two letter country code is invalid
+    code3 = (
+        countrylookup.lookup_code3(country_code) if re.fullmatch(r"[A-Z]{2}", country_code) else None
+    )
     if code3 is None:
-        return _internal(f"Unable to look up a country from dwc:countryCode [{country_code}].")
+        return _internal(
+            f"The value provided for dwc:countryCode [{country_code}] is not a valid two letter "
+            "country code."
+        )
     try:
-        latitude = parse_double(decimal_latitude or "")
-        longitude = parse_double(decimal_longitude or "")
+        latitude = parse_double((decimal_latitude or "").strip())
+        longitude = parse_double((decimal_longitude or "").strip())
     except ValueError:
         return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
+    if not (abs(latitude) <= 90.0 and abs(longitude) <= 180.0):
+        return _internal("dwc:decimalLatitude or dwc:decimalLongitude is out of range.")
     try:
         layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
     except ServiceUnavailable as error:
