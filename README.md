@@ -210,52 +210,83 @@ mismatch makes the exit status nonzero.
 
 ## Using the API
 
-Ninety-eight SingleRecord Tests are implemented so far. The nine TIME Validations,
-the two Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`
-and the four `dwc:eventDate` Tests (standard, in range, standardized, duration in
-seconds), the four `dwc:eventDate` construction Amendments, `VALIDATION_EVENT_CONSISTENT` and the three `dwc:dateIdentified` Tests (standard, in range, standardized) (`bdq_qc.date`) cover presence, day, month, year, day-of-year, eventDate and dateIdentified. In the
-metadata domain (`bdq_qc.metadata`): seven `NotEmpty` Tests, `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`,
-the four counting Measures (`MEASURE_VALIDATIONTESTS_*`, `MEASURE_AMENDMENTS_PROPOSED`,
-which take a sequence of `SourcedResponse`, one per Test GUID) and the dc:type, basisOfRecord,
-occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence, pathway,
-sex and typeStatus pairs (all but dc:type, basisOfRecord and licence use the
-`gbif-vocabularies` provider). In the name domain (`bdq_qc.sciname`): the seven
-scientific-name `NotEmpty` Tests, `VALIDATION_SCIENTIFICNAMEID_COMPLETE` and
-`VALIDATION_POLYNOMIAL_CONSISTENT`, which uses a port of the GBIF name parser;
-`VALIDATION_TAXONRANK_STANDARD` and `AMENDMENT_TAXONRANK_STANDARDIZED` (GBIF rank
-vocabulary, provider `gbif-rank-vocabulary`); and the six `*_FOUND` Tests for
-kingdom to genus (Catalogue of Life through `catalogue-of-life` by default; GBIF
-checklists, WoRMS and IRMNG through `gbif-species`, `worms` and `irmng` when named
-in `bdqval:sourceAuthority`); and the name-resolution Tests `VALIDATION_SCIENTIFICNAME_FOUND`,
-`VALIDATION_TAXON_UNAMBIGUOUS`, `VALIDATION_CLASSIFICATION_CONSISTENT`,
-`AMENDMENT_SCIENTIFICNAMEID_FROM_TAXON` and `AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID`
-(Catalogue of Life by default, WoRMS and IRMNG when named; the classification Test supports
-Catalogue of Life only). In the space domain (`bdq_qc.georef`): the six `NotEmpty` Tests
-for location, country, countryCode, geodeticDatum and the decimal coordinates, the
-latitude, longitude, uncertainty, depth and elevation range Tests, `VALIDATION_COORDINATES_NOTZERO`
-the min-less-than-max depth and elevation Tests, `VALIDATION_COUNTRYCODE_STANDARD` and the
-geodetic datum Tests (`VALIDATION_GEODETICDATUM_STANDARD`,
-`AMENDMENT_GEODETICDATUM_STANDARDIZED`, `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT`, with the
-EPSG tables bundled as data) and the three Amendments from verbatim values
-(`AMENDMENT_COORDINATES_FROM_VERBATIM`, `AMENDMENT_MINDEPTHMAXDEPTH_FROM_VERBATIM`,
-`AMENDMENT_MINELEVATIONMAXELEVATION_FROM_VERBATIM`; their numbers are written as Java's
-`Double.toString` does, and Java's thousands separators are not copied), and the country and state
-Tests (`VALIDATION_COUNTRY_FOUND`, `VALIDATION_STATEPROVINCE_FOUND`,
-`VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT`, `VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS` and
-`AMENDMENT_COUNTRYCODE_STANDARDIZED`), and the spatial Tests
-(`VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT`, `VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT`,
-`VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT` and `ISSUE_COORDINATES_CENTEROFCOUNTRY`) and
-the two coordinate Amendments (`AMENDMENT_COUNTRYCODE_FROM_COORDINATES`,
-`AMENDMENT_COORDINATES_TRANSPOSED`; the authority is chosen inside the Test),
-which need the optional `geo` extra (Shapely) and the datasets fetched by `bdq-qc-data fetch`
-(about 55 MB, not in the wheel for reasons of size and provenance; the licences and credits
-are in `docs/dependencies.md` and printed by `bdq-qc-data fetch`; the terrestrial/marine Test also
-needs the `worms` provider). The first four country and state Tests consult the Getty Thesaurus of Geographic
-Names (provider `getty-tgn`, which the Tests require); the ISO 3166, datahub and Natural Earth
-admin-0 country names are small tables inside the wheel. `ISSUE_ANNOTATION_NOTEMPTY` consults AnnoSys and the
-GBIF occurrence API (providers `annosys`, `gbif-occurrences`, `web-annotation`; chosen inside the Test, live by
-default). Numbers are read as Java does
-(ASCII digits, `.` and `-` only):
+All 110 SingleRecord Tests are implemented, in four domain modules:
+
+- **TIME** (`bdq_qc.date`, 23 Tests): presence, day, month, year, day-of-year,
+  `dwc:eventDate` and `dwc:dateIdentified`.
+  - The nine TIME Validations.
+  - The Amendments `AMENDMENT_DAY_STANDARDIZED` and `AMENDMENT_MONTH_STANDARDIZED`.
+  - The four `dwc:eventDate` Tests: standard, in range, standardized, and duration
+    in seconds.
+  - The four `dwc:eventDate` construction Amendments.
+  - `VALIDATION_EVENT_CONSISTENT`.
+  - The three `dwc:dateIdentified` Tests: standard, in range, standardized.
+- **OTHER** (`bdq_qc.metadata`, 31 Tests):
+  - Seven `NotEmpty` Tests and `AMENDMENT_OCCURRENCESTATUS_ASSUMEDDEFAULT`.
+  - The four counting Measures (`MEASURE_VALIDATIONTESTS_*`,
+    `MEASURE_AMENDMENTS_PROPOSED`). They take a sequence of `SourcedResponse`,
+    one per Test GUID.
+  - The Validation and Amendment pairs for dc:type, basisOfRecord,
+    occurrenceStatus, establishmentMeans, degreeOfEstablishment, licence,
+    pathway, sex and typeStatus. All but dc:type, basisOfRecord and licence use
+    the `gbif-vocabularies` provider.
+  - `ISSUE_ANNOTATION_NOTEMPTY`, which consults AnnoSys and the GBIF occurrence
+    API (providers `annosys`, `gbif-occurrences` and `web-annotation`, chosen
+    inside the Test, live by default).
+- **NAME** (`bdq_qc.sciname`, 22 Tests):
+  - The seven scientific-name `NotEmpty` Tests.
+  - `VALIDATION_SCIENTIFICNAMEID_COMPLETE`.
+  - `VALIDATION_POLYNOMIAL_CONSISTENT`, which uses a port of the GBIF name parser.
+  - `VALIDATION_TAXONRANK_STANDARD` and `AMENDMENT_TAXONRANK_STANDARDIZED`
+    (GBIF rank vocabulary, provider `gbif-rank-vocabulary`).
+  - The six `*_FOUND` Tests for kingdom to genus: Catalogue of Life
+    (`catalogue-of-life`) by default; GBIF checklists, WoRMS and IRMNG
+    (`gbif-species`, `worms`, `irmng`) when named in `bdqval:sourceAuthority`.
+  - The name-resolution Tests `VALIDATION_SCIENTIFICNAME_FOUND`,
+    `VALIDATION_TAXON_UNAMBIGUOUS`, `VALIDATION_CLASSIFICATION_CONSISTENT`,
+    `AMENDMENT_SCIENTIFICNAMEID_FROM_TAXON` and
+    `AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID`: Catalogue of Life by
+    default, WoRMS and IRMNG when named. The classification Test supports
+    Catalogue of Life only.
+- **SPACE** (`bdq_qc.georef`, 34 Tests):
+  - The six `NotEmpty` Tests for location, country, countryCode, geodeticDatum
+    and the decimal coordinates.
+  - The latitude, longitude, uncertainty, depth and elevation range Tests,
+    `VALIDATION_COORDINATES_NOTZERO`, and the min-less-than-max depth and
+    elevation Tests.
+  - `VALIDATION_COUNTRYCODE_STANDARD`.
+  - The geodetic datum Tests `VALIDATION_GEODETICDATUM_STANDARD`,
+    `AMENDMENT_GEODETICDATUM_STANDARDIZED` and
+    `AMENDMENT_GEODETICDATUM_ASSUMEDDEFAULT`, with the EPSG tables bundled as
+    data.
+  - The three Amendments from verbatim values
+    (`AMENDMENT_COORDINATES_FROM_VERBATIM`,
+    `AMENDMENT_MINDEPTHMAXDEPTH_FROM_VERBATIM`,
+    `AMENDMENT_MINELEVATIONMAXELEVATION_FROM_VERBATIM`). Their numbers are
+    written as Java's `Double.toString` does; Java's thousands separators are
+    not copied.
+  - The country and state Tests `VALIDATION_COUNTRY_FOUND`,
+    `VALIDATION_STATEPROVINCE_FOUND`, `VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT`,
+    `VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS` and
+    `AMENDMENT_COUNTRYCODE_STANDARDIZED`. The first four consult the Getty
+    Thesaurus of Geographic Names (provider `getty-tgn`, which they require);
+    the ISO 3166, datahub and Natural Earth admin-0 country names are small
+    tables inside the wheel.
+  - The spatial Tests `VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT`,
+    `VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT`,
+    `VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT` and
+    `ISSUE_COORDINATES_CENTEROFCOUNTRY`, and the coordinate Amendments
+    `AMENDMENT_COUNTRYCODE_FROM_COORDINATES` and
+    `AMENDMENT_COORDINATES_TRANSPOSED` (the authority is chosen inside the
+    Test). These six need the optional `geo` extra (Shapely) and the datasets
+    fetched by `bdq-qc-data fetch` (about 55 MB, not in the wheel for reasons of
+    size and provenance; the licences and credits are in `docs/dependencies.md`
+    and printed by `bdq-qc-data fetch`). The terrestrial/marine Test also needs
+    the `worms` provider.
+
+The 144 MultiRecord Measures are in `bdq_qc.multirecord` (see "Implementing and
+discovering tests"). Numbers are read as Java does (ASCII digits, `.` and `-`
+only):
 
 ```python
 from bdq_qc.ffdq import discover, is_empty, parse_int
@@ -327,7 +358,7 @@ transport. `replay_context({name: fixture})` is strict development-only replay.
 ## Dependencies, versions and benchmark
 
 Core use needs no dependencies; the `rdf` extra supplies Jinja2 and rdflib
-for the generator and RDF export. Spatial Tests will need the optional
+for the generator and RDF export. The six spatial Tests need the optional
 `geo` extra (`pip install 'py-bdq-qc[geo]'`); see
 [docs/dependencies.md](docs/dependencies.md) for dependency and dataset
 decisions. `bdq_qc.__version__` and `bdq_qc.BDQ_BASELINE` give the package and
