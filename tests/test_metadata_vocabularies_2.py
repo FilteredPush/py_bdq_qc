@@ -155,6 +155,7 @@ def test_validations(bound, label, value, result):
 def test_amendments(bound, label, value, expected):
     term = "dwc:pathway" if "PATHWAY" in label else "dwc:sex"
     assert amended(bound, label, value, term) == expected
+    assert f"[{expected}]" in run(bound, label, value).comment
 
 
 @pytest.mark.parametrize(

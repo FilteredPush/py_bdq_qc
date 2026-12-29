@@ -139,7 +139,9 @@ def _amend(
             return _status(ResultState.NOT_AMENDED, f"{term} already matches the source authority.")
         if amended == value:
             return _status(ResultState.NOT_AMENDED, f"No amendment of {term} [{value}] found.")
-        return DQResponse(ResultState.AMENDED, {term: amended}, f"{term} [{value}] conformed.")
+        return DQResponse(
+        ResultState.AMENDED, {term: amended}, f"{term} [{value}] conformed to [{amended}]."
+    )
     if value in vocabulary:
         return _status(ResultState.NOT_AMENDED, f"{term} is already a term of the authority.")
     standard = _standardize(vocabulary, value, kind)
@@ -147,7 +149,9 @@ def _amend(
         return _status(
             ResultState.NOT_AMENDED, f"Unable to conform {term} [{value}] to the source authority."
         )
-    return DQResponse(ResultState.AMENDED, {term: standard}, f"{term} [{value}] conformed.")
+    return DQResponse(
+        ResultState.AMENDED, {term: standard}, f"{term} [{value}] conformed to [{standard}]."
+    )
 
 
 def _spec_validation(term: str, tail: str) -> str:

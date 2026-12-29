@@ -63,5 +63,5 @@ def amendment_occurrencestatus_assumeddefault(
     return DQResponse(
         ResultState.FILLED_IN,
         {"dwc:occurrenceStatus": default},
-        f"Set dwc:occurrenceStatus to the default value {default}",
+        f"Set dwc:occurrenceStatus to the default value [{default}].",
     )
