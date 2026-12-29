@@ -95,6 +95,15 @@ def lookup_code2(code_or_name: str | None) -> str | None:
     return _alpha_2_of(code_or_name, first=False)
 
 
+def escape_like(value: str) -> str:
+    """``value`` as a literal inside an ILIKE pattern: the escape character, ``%`` and ``_`` are escaped.
+
+    (Java's ``GEOUtil.escapeForILike`` also doubles apostrophes, which only matters in an ECQL
+    string literal; there is none here.)
+    """
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 @functools.cache
 def _like_pattern(pattern: str) -> re.Pattern[str] | None:
     """The GeoTools ``ILIKE`` pattern (``%`` any string, ``_`` any character, ``\\`` escape).
@@ -121,10 +130,7 @@ def _like_pattern(pattern: str) -> re.Pattern[str] | None:
 
 def natural_earth_country_known(country: str) -> bool:
     """Does ``NAME ILIKE country`` match a Natural Earth admin-0 name (``isCountryKnown``)?"""
-    text = country.replace("''", "")
-    if "'" in text:
-        return False
-    pattern = _like_pattern(country.replace("''", "'"))
+    pattern = _like_pattern(escape_like(country))
     return pattern is not None and any(pattern.fullmatch(name) for name in natural_earth_names())
 
 

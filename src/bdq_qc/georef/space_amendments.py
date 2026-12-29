@@ -22,6 +22,7 @@ from bdq_qc.ffdq import (
     is_empty,
 )
 from bdq_qc.georef import countrylookup, geodata
+from bdq_qc.georef.countrylookup import escape_like
 from bdq_qc.georef.geodata import CqlError
 from bdq_qc.georef.javanum import parse_double
 from bdq_qc.georef.source_authority import Authority, parse_authority
@@ -112,7 +113,7 @@ def near_country_plus_eez(
 ) -> bool:
     """``GEOUtil.isPointNearCountryPlusEEZ``: ``ISO_SOV1 ILIKE`` the code and ``DWITHIN``."""
     try:
-        among = layer.matching([("ISO_SOV1", country_code3)])
+        among = layer.matching([("ISO_SOV1", escape_like(country_code3))])
         return layer.near(longitude, latitude, geodata.degrees(distance_km), among)
     except (CqlError, ValueError):
         return False

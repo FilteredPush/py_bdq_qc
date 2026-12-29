@@ -181,17 +181,6 @@ def ecql_point(longitude: str | None, latitude: str | None) -> tuple[float, floa
     return _value(found.group(1)), _value(found.group(2))
 
 
-def cql_literal(text: str) -> str:
-    """The value of the ECQL string literal Java builds around ``text`` without escaping it.
-
-    A doubled apostrophe is one apostrophe; a single one ends the literal, so the query is
-    malformed (or, with more text after it, would run as injected ECQL; the port rejects it).
-    """
-    if any(len(run) % 2 for run in re.findall(r"'+", text)):
-        raise CqlError("Unbalanced apostrophe in a string literal")
-    return text.replace("''", "'")
-
-
 @dataclass
 class Layer:
     """The attributes and geometries of one dataset, with Java's ``ILIKE`` and ``DWITHIN``."""

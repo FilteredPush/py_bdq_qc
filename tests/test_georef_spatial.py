@@ -258,10 +258,15 @@ def test_fetch_verifies_checksums(tmp_path, monkeypatch):
     assert not list(tmp_path.glob("*.part"))
 
 
-def test_cql_literal_and_pinned_checksums():
-    assert geodata.cql_literal("O''Brien") == "O'Brien"
-    with pytest.raises(geodata.CqlError):
-        geodata.cql_literal("O'Brien")
+def test_filter_values_are_escaped_and_checksums_pinned():
+    from bdq_qc.georef.countrylookup import escape_like, natural_earth_country_known
+
+    assert escape_like("50%_x\\") == "50\\%\\_x\\\\"
+    layer = geodata.Layer(records=[{"f": "a_c"}, {"f": "abc"}, {"f": "O'Brien"}], geometries=[None] * 3)
+    assert layer.matching([("f", escape_like("a_c"))]) == [0]
+    assert layer.matching([("f", escape_like("O'Brien"))]) == [2]
+    assert layer.matching([("f", escape_like("a_c\\"))]) == []
+    assert not natural_earth_country_known("Un%") and not natural_earth_country_known("x\\")
     assert len(geodata.CHECKSUMS) == 12
     assert all(len(v) == 64 for v in geodata.CHECKSUMS.values())
 

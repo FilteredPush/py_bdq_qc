@@ -26,6 +26,7 @@ from bdq_qc.ffdq import (
     validation,
 )
 from bdq_qc.georef import countrylookup, geodata
+from bdq_qc.georef.countrylookup import escape_like
 from bdq_qc.georef.geodata import CqlError
 from bdq_qc.georef.javanum import parse_double
 from bdq_qc.georef.source_authority import Authority, parse_authority
@@ -126,7 +127,7 @@ def validation_coordinatescountrycode_consistent(
     except ServiceUnavailable as error:
         return _unavailable(error)
     try:
-        among = layer.matching([("ISO_SOV1", code3)])
+        among = layer.matching([("ISO_SOV1", escape_like(code3))])
         near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
     except CqlError:
         near = False
@@ -297,7 +298,7 @@ def _center_of_country(
         longitude = parse_double(longitude_text)
     except ValueError:
         return _internal(comment + "Unable to read the coordinates as numbers.")
-    pattern = geodata.cql_literal(country_code)
+    pattern = escape_like(country_code)
     among = layer.matching([("iso2", pattern)])
     degrees = geodata.degrees(buffer_km)
     if layer.near(longitude, latitude, degrees, among, negative_fails=True):
@@ -317,7 +318,7 @@ def _center_of_country(
 def _area_of_country(layer: geodata.Layer, country_code: str) -> float | None:
     """The ``area_sqkm`` of the first centroid of the country; None where Java's query fails."""
     try:
-        found = layer.matching([("iso2", geodata.cql_literal(country_code))])
+        found = layer.matching([("iso2", escape_like(country_code))])
     except (CqlError, ValueError):
         return None
     if not found:
@@ -455,8 +456,9 @@ def _coordinate(text: str | None, limit: float) -> float | None:
 
 def _states_named(layer: geodata.Layer, name: str) -> list[int]:
     """The admin-1 records Java's ``isPrimaryAloneKnown`` finds for ``name``."""
-    tests = [(field, name) for field in _STATE_FIELDS]
-    tests += [(field, f"{name}%") for field in _STATE_PREFIX_FIELDS]
+    literal = escape_like(name)
+    tests = [(field, literal) for field in _STATE_FIELDS]
+    tests += [(field, f"{literal}%") for field in _STATE_PREFIX_FIELDS]
     return layer.matching(tests)
 
 
