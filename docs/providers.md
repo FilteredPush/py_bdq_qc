@@ -168,3 +168,12 @@ Replay them with `bdq-run --replay gbif-rank-vocabulary=... --replay catalogue-o
 take precedence). Without a provider a row is reported `unconfigured`, not run.
 The Catalogue of Life changes with each release, so a refreshed fixture can change the
 expected TG2 rows; the diff shows it.
+
+## Global Names parser
+
+`VALIDATION_SCIENTIFICNAME_FOUND` splits a name string into name and authorship as the Java Test
+does: first the Global Names parser (`https://parser.globalnames.org/api/v1/`, provider
+`global-names-parser`, in the standard context), then the ported GBIF name parser. A parser that
+cannot be reached or does not parse the string only means the next splitter is used. Set
+`BDQ_QC_GLOBAL_NAMES=false` to split without the service; the test suite does so. In a bound
+(replay) context without that provider the step is skipped.

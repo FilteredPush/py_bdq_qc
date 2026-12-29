@@ -30,6 +30,7 @@ from bdq_qc.ffdq import (
     validation,
 )
 
+from . import global_names, name_match
 from .authority import DEFAULT_AUTHORITY, Kind, Source, UnsupportedAuthority, parse_source
 from .authorship import (
     MATCH_DIFFERANDEXACTYEAR,
@@ -204,6 +205,16 @@ def split_name_authorship(text: str) -> tuple[str, str]:
     return parsed if parsed is not None else _heuristic_split(text)
 
 
+def split_with_global_names(context: Context, text: str) -> tuple[str, str]:
+    """Split a name string as the Java Test does: the Global Names parser, then the GBIF parser.
+
+    A Global Names parser that is unavailable or has no parse leaves the split to
+    :func:`split_name_authorship`.
+    """
+    parsed = global_names.parse_name_authorship(context, text)
+    return parsed if parsed is not None else split_name_authorship(text)
+
+
 def _parser_split(text: str) -> tuple[str, str] | None:
     if "×" in text:
         return None
@@ -244,28 +255,41 @@ def _heuristic_split(text: str) -> tuple[str, str]:
 
 
 def _found_in_authority(context: Context, source: Source, text: str) -> DQResponse[ComplianceValue]:
-    name, authorship = split_name_authorship(text)
-    hits = _candidates(context, source, name)
-    exact = [
-        h
-        for h in hits
-        if h.canonical == name
-        and (
-            not authorship
-            or compare_for(authorship, h.authorship, None).match_type == MATCH_EXACT
+    name, authorship = split_with_global_names(context, text)
+    match = name_match.validate(context, source, name, authorship, None)
+    if match is None:
+        return DQResponse(
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.NOT_COMPLIANT,
+            f"No Match found for dwc:scientificName [{text}] parsed as name=[{name}], "
+            f"authorship=[{authorship}] in {source.name}",
         )
-    ]
-    if exact or (len(hits) > 1 and not authorship and source.kind is Kind.COL):
+    if match.description == name_match.MATCH_EXACT:
         return DQResponse(
             ResultState.RUN_HAS_RESULT,
             ComplianceValue.COMPLIANT,
-            f"Exact match found for [{text}] in {source.name}.",
+            f"Exact Match found for [{text}] to [{match.usage.guid}]",
         )
-    return DQResponse(
-        ResultState.RUN_HAS_RESULT,
-        ComplianceValue.NOT_COMPLIANT,
-        f"No exact match found for [{text}] in {source.name}.",
+    if (
+        match.description.startswith(name_match.MATCH_MULTIPLE)
+        and not authorship.strip()
+        and match.name_description == name_match.MATCH_EXACT
+    ):
+        return DQResponse(
+            ResultState.RUN_HAS_RESULT,
+            ComplianceValue.COMPLIANT,
+            f"Exact Match found for [{text}] where authorship is empty to "
+            f"[{match.usage.canonical} {match.usage.authorship}]",
+        )
+    comment = (
+        f"No Exact Match found for [{text}] in {source.name}. "
+        f"Non-Exact match [{match.usage.canonical} {match.usage.authorship}]. "
+        f"{match.description}. Match on canonical name is: {match.name_description}. "
+        f"Match on canonical name+authorship is {match.description}. "
+        f"Canonical name string edit distance is {match.name_distance}. "
+        f"Authorship string edit distance is {match.authorship_distance}"
     )
+    return DQResponse(ResultState.RUN_HAS_RESULT, ComplianceValue.NOT_COMPLIANT, comment)
 
 
 def scientificname_found(context: Context) -> Callable[..., Any]:

@@ -33,6 +33,7 @@ WORMS = "worms"
 IRMNG = "irmng"
 GETTY_TGN = "getty-tgn"
 IPNI = "ipni"
+GLOBAL_NAMES_PARSER = "global-names-parser"
 ANNOSYS = "annosys"
 GBIF_OCCURRENCES = "gbif-occurrences"
 WEB_ANNOTATION = "web-annotation"
@@ -191,6 +192,9 @@ register_standard_provider(WORMS)
 register_standard_provider(IRMNG)
 register_standard_provider(GETTY_TGN, _getty_builder)
 register_standard_provider(IPNI, _json_builder(15.0, "application/json", _USER_AGENT))
+register_standard_provider(
+    GLOBAL_NAMES_PARSER, _json_builder(15.0, "application/json", _USER_AGENT)
+)
 register_standard_provider(ANNOSYS, _json_builder(30.0, "application/json"))
 register_standard_provider(GBIF_OCCURRENCES, _json_builder(30.0, "application/json"))
 register_standard_provider(WEB_ANNOTATION, _json_builder(15.0, _WEB_ANNOTATION_ACCEPT))
