@@ -77,6 +77,7 @@ class TestMetadata:
     version: str
     specification: str
     resource_type: str = DEFAULT_RESOURCE_TYPE
+    datasets: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,7 @@ class TestInfo:
     resource_type: str
     arguments: tuple[ArgumentInfo, ...]
     providers: tuple[str, ...] = ()  # names of the Context providers the Test consults
+    datasets: tuple[str, ...] = ()  # names of local datasets the Test consults
 
     def terms(self, role: str) -> tuple[str, ...]:
         """The terms of the given role (``"ActedUpon"``, ``"Consulted"``, ``"Parameter"``)."""
@@ -119,10 +121,17 @@ def _decorator(kind: str) -> Callable[..., Callable[[F], F]]:
         version: str,
         specification: str,
         resource_type: str = DEFAULT_RESOURCE_TYPE,
+        datasets: Iterable[str] = (),
     ) -> Callable[[F], F]:
         def attach(func: F) -> F:
             func.bdq_metadata = TestMetadata(  # type: ignore[attr-defined]
-                kind, label, guid, version, specification, resource_type
+                kind,
+                label,
+                guid,
+                version,
+                specification,
+                resource_type,
+                tuple(dict.fromkeys(datasets)),
             )
             return func
 
@@ -212,6 +221,8 @@ def _validate(function: Callable[..., Any]) -> TestMetadata:
             raise ValueError(f"{name}: BDQ {field} is empty")
     if meta.resource_type not in RESOURCE_TYPES:
         raise ValueError(f"{name}: unknown resource type {meta.resource_type!r}")
+    if any(not isinstance(dataset, str) or not dataset.strip() for dataset in meta.datasets):
+        raise ValueError(f"{name}: dataset names must be non-empty strings")
     terms = set()
     for argument, annotation in arguments(function):
         if annotation.term in terms:
@@ -354,6 +365,25 @@ class Registry:
                 "missing provider(s) for the selected Tests: " + ", ".join(missing)
             )
 
+    def required_datasets(self, labels: Iterable[str] | None = None) -> tuple[str, ...]:
+        """The sorted local dataset names needed by the given Tests (all if omitted)."""
+        functions = (
+            list(self._tests.values()) if labels is None else [self.lookup(x) for x in labels]
+        )
+        return tuple(sorted({d for function in functions for d in metadata_of(function).datasets}))
+
+    def check_datasets(self, labels: Iterable[str] | None = None) -> None:
+        """Raise :class:`ConfigurationError` with the remedy for missing local data.
+
+        Nothing is downloaded and no Test is run. Frameworks can call this during
+        preflight instead of receiving EXTERNAL_PREREQUISITES_NOT_MET record by record.
+        """
+        required = self.required_datasets(labels)
+        if required:
+            from bdq_qc.georef.geodata import check_available
+
+            check_available(required)
+
     def update(self, other: "Registry") -> None:
         """Add every Test of another registry, keeping provider factories."""
         for label, function in other._tests.items():
@@ -422,6 +452,7 @@ class Registry:
             meta.resource_type,
             tuple(declared),
             self._requires.get(meta.label, ()),
+            meta.datasets,
         )
 
     def unimplemented(self) -> list[StandardTest]:

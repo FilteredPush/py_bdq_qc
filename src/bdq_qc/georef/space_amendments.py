@@ -122,6 +122,7 @@ def near_country_plus_eez(
     label="AMENDMENT_COUNTRYCODE_FROM_COORDINATES",
     guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae",
     version=_VERSION.format(guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae", date="2026-11-21"),
+    datasets=(geodata.COUNTRIES_AND_EEZ,),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
     "INTERNAL_PREREQUISITES_NOT_MET if either dwc:decimalLatitude or dwc:decimalLongitude is "
     "bdqval:Empty, or if dwc:countryCode is bdqval:NotEmpty; FILLED_IN dwc:countryCode if "
@@ -198,6 +199,7 @@ def _flip(text: str) -> str:
     label="AMENDMENT_COORDINATES_TRANSPOSED",
     guid="f2b4a50a-6b2f-4930-b9df-da87b6a21082",
     version=_VERSION.format(guid="f2b4a50a-6b2f-4930-b9df-da87b6a21082", date="2026-11-23"),
+    datasets=(geodata.COUNTRIES_AND_EEZ,),
     specification="INTERNAL_PREREQUISITES_NOT_MET if any of dwc:decimalLatitude or "
     "dwc:decimalLongitude or dwc:countryCode are bdqval:Empty; AMENDED dwc:decimalLatitude and "
     "dwc:decimalLongitude if the coordinates were transposed or one or more of the signs of the "

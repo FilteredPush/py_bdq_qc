@@ -78,6 +78,7 @@ def _unavailable(error: ServiceUnavailable) -> DQResponse[Any]:
     label="VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT",
     guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9",
     version=_VERSION.format(guid="adb27d29-9f0d-4d52-b760-a77ba57a69c9", date="2026-11-20"),
+    datasets=(geodata.COUNTRIES_AND_EEZ,),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
     "INTERNAL_PREREQUISITES_NOT_MET if one or more of dwc:decimalLatitude, "
     "dwc:decimalLongitude, or dwc:countryCode are bdqval:Empty or invalid; COMPLIANT "
@@ -147,6 +148,7 @@ def validation_coordinatescountrycode_consistent(
     label="VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT",
     guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c",
     version=_VERSION.format(guid="f18a470b-3fe1-4aae-9c65-a6d3db6b550c", date="2026-11-20"),
+    datasets=(geodata.ADMIN_1,),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
     "INTERNAL_PREREQUISITES_NOT_MET if the values of dwc:decimalLatitude or "
     "dwc:decimalLongitude are bdqval:Empty or invalid, or dwc:stateProvince is "
@@ -210,6 +212,7 @@ def validation_coordinatesstateprovince_consistent(
     label="ISSUE_COORDINATES_CENTEROFCOUNTRY",
     guid="256e51b3-1e08-4349-bb7e-5186631c3f8e",
     version=_VERSION.format(guid="256e51b3-1e08-4349-bb7e-5186631c3f8e", date="2026-11-20"),
+    datasets=(geodata.CENTROIDS,),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; "
     "INTERNAL_PREREQUISITES_NOT_MET if any of dwc:countryCode, dwc:decimalLatitude, "
     "dwc:decimalLongitude are bdqval:Empty; POTENTIAL_ISSUE if (1) the geographic "
@@ -328,6 +331,7 @@ def coordinates_terrestrialmarine_consistent(context: Context) -> Callable[..., 
         label="VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT",
         guid="b9c184ce-a859-410c-9d12-71a338200380",
         version=_VERSION.format(guid="b9c184ce-a859-410c-9d12-71a338200380", date="2026-11-21"),
+        datasets=(geodata.LAND,),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if either bdqval:taxonIsMarine or "
         "bdqval:geospatialLand are not available; INTERNAL_PREREQUISITES_NOT_MET if (1) "
         "dwc:scientificName is bdqval:Empty or (2) the values of dwc:decimalLatitude or "

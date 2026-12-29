@@ -7,16 +7,25 @@ SingleRecord Tests and all 144 MultiRecord Measures (254 of 254).
 
 ## Installation
 
-Requires Python 3.10 or later:
+Requires Python 3.10 or later. For a complete development installation,
+including the spatial Tests and their mandatory local datasets:
 
 ```sh
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test,geo]'
+bdq-qc-data fetch
+bdq-qc-data status
 python -m pytest
 ```
 
-The library has no required dependencies. The extra `rdf` (Jinja2, rdflib) is
-needed for `bdq-generate` and `registry.to_rdf()`; `geo` (Shapely, pyproj) is
-for spatial Tests.
+`bdq-qc-data fetch` downloads and verifies about 55 MB of pinned shapefiles
+into `~/.local/share/bdq-qc` (or `$BDQ_QC_DATA`); they are not bundled or
+downloaded automatically. `bdq-qc-data status` must report `complete` before
+running the six spatial Tests. Without Shapely or these files those Tests
+return `EXTERNAL_PREREQUISITES_NOT_MET`.
+
+The core library has no required dependencies. The extra `rdf` (Jinja2,
+rdflib) is needed for `bdq-generate` and `registry.to_rdf()`; `geo` (Shapely,
+pyproj) is for spatial Tests.
 
 ## Implementing and discovering tests
 
@@ -29,8 +38,11 @@ Register functions with a domain `registry.register` decorator. Registration
 validates the metadata: kind, non-empty fields, resource type, a term bound
 once, a default for every `Parameter`, and unique labels and GUIDs. A
 `Registry` offers `len()`, `in`, `get(label)`, `labels()`, `registry[label]`
-and iteration. Decorators preserve the decorated function's signature, and the
-package ships `py.typed`.
+and iteration. `TestInfo.providers` and `TestInfo.datasets` declare required
+services and local datasets; `check_providers()` and `check_datasets()` let an
+execution framework fail preflight with an actionable configuration error,
+without downloading anything or running a Test. Decorators preserve the
+decorated function's signature, and the package ships `py.typed`.
 
 Other distributions can expose a `Registry` through a `bdq.tests` entry point.
 `bdq_qc.ffdq.discover()` loads all installed registries and rejects duplicate
@@ -307,6 +319,7 @@ API and compatibility policy (experimental until 1.0).
 
 ```sh
 pip install -e '.[dev]'
+bdq-qc-data fetch
 ruff check . && ruff format --check .
 mypy
 pytest
