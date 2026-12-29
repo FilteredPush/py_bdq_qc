@@ -307,6 +307,17 @@ def test_unambiguous_country_is_matched_by_whole_words_and_single_match_without_
     assert run("Agadez") == ["RUN_HAS_RESULT", "COMPLIANT"]
 
 
+def test_stateprovince_found_accepts_the_specified_literal_and_the_alias():
+    answers = {("81100", '"Queensland"'): _vocabulary(_subject("5", "Queensland (state)", "Australia (nation)"))}
+    for authority in ("The Getty Thesaurus of Geographic Names (TGN)", "Getty TGN", "GETTY TGN"):
+        out = _run(
+            Getty(answers),
+            "VALIDATION_STATEPROVINCE_FOUND",
+            **{"dwc:stateProvince": "Queensland", "bdqval:sourceAuthority": authority},
+        )
+        assert _state(out) == ["RUN_HAS_RESULT", "COMPLIANT"], authority
+
+
 def test_parentage_contains_country():
     assert parentage_contains_country("Niger (nation), Africa (continent)", "Niger")
     assert parentage_contains_country("Georgia (state), United States (nation)", "United States")
