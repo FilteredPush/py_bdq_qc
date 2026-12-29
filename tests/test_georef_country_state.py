@@ -228,17 +228,28 @@ def test_consistent_local_rules():
     assert run("Australia", "AU") == ["RUN_HAS_RESULT", "COMPLIANT"]
     assert run("Australia ", "AU") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
     assert run("Australia\xa0", "AU")[1] == "NOT_COMPLIANT"
-    assert getty.requests == ["TGNGetTermMatch"]
+    assert getty.requests == []
     assert run("High Seas", "XZ") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
     assert run("Australia", "ZZZ") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
     assert run("", "AU")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
     assert run("Australia", "")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
 
 
-def test_java_strip_is_not_python_strip():
-    assert country_state._java_strip("\x1fa\x1c") == "a"
-    assert country_state._java_strip("\xa0a\x85") == "\xa0a\x85"
-    assert country_state._java_strip("\u2003a\u3000") == "a"
+def test_edge_nonprinting_characters():
+    for text in ("a ", "\x1fa", "\xa0a", "a\x85", "\u200ba", "a\u2003", "a\u3000"):
+        assert country_state._edge_nonprinting(text), text
+    assert not country_state._edge_nonprinting("a b")
+
+
+def test_consistent_whitespace_in_either_term_is_not_compliant():
+    getty = Getty({})
+    for c, code in (("Australia", "AU "), ("Australia", "\xa0AU"), ("\u200bAustralia", "AU")):
+        response = _run(
+            getty,
+            "VALIDATION_COUNTRYCOUNTRYCODE_CONSISTENT",
+            **{"dwc:country": c, "dwc:countryCode": code},
+        )
+        assert _state(response) == ["RUN_HAS_RESULT", "NOT_COMPLIANT"], (c, code)
 
 
 def test_unambiguous_uses_the_parentage_of_each_subdivision():

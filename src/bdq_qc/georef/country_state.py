@@ -86,23 +86,14 @@ _TGN = (
     ' bdqval:sourceAuthority default = "The Getty Thesaurus of Geographic Names (TGN)" '
     "{[https://www.getty.edu/research/tools/vocabularies/tgn/index.html]}"
 )
-_NOT_JAVA_WHITESPACE = "\xa0\u2007\u202f"
 
 
-def _java_strip(text: str) -> str:
-    """``String.strip()``: removes Java's whitespace, which is not Python's (no U+00A0, U+0085)."""
-
-    def blank(char: str) -> bool:
-        if char in "\t\n\x0b\x0c\r\x1c\x1d\x1e\x1f":
-            return True
-        return unicodedata.category(char) in ("Zs", "Zl", "Zp") and char not in _NOT_JAVA_WHITESPACE
-
-    start, end = 0, len(text)
-    while start < end and blank(text[start]):
-        start += 1
-    while end > start and blank(text[end - 1]):
-        end -= 1
-    return text[start:end]
+def _edge_nonprinting(text: str) -> bool:
+    """Whether the first or last character is whitespace, a separator, a control or a format character."""
+    return any(
+        unicodedata.category(char) in ("Zs", "Zl", "Zp", "Cc", "Cf")
+        for char in (text[0], text[-1])
+    )
 
 
 def _compliant(compliant: bool, comment: str) -> DQResponse[ComplianceValue]:
@@ -238,14 +229,21 @@ def countrycountrycode_consistent(context: Context) -> Callable[..., Any]:
             return DQResponse(_INTERNAL, None, "dwc:countryCode is empty.")
         if country is None or is_empty(country):
             return DQResponse(_INTERNAL, None, "dwc:country is empty.")
+        if _edge_nonprinting(country):
+            return _compliant(
+                False,
+                "dwc:country has leading or trailing whitespace or non-printing "
+                "characters, which is not compliant.",
+            )
+        if _edge_nonprinting(country_code):
+            return _compliant(
+                False,
+                "dwc:countryCode has leading or trailing whitespace or non-printing "
+                "characters, which is not compliant.",
+            )
         if country_code == "XZ":
             return _compliant(
                 False, "dwc:country is not empty but dwc:countryCode is XZ (high seas)."
-            )
-        if _java_strip(country) != country:
-            return _compliant(
-                False,
-                "dwc:country has leading or trailing whitespace, which is not compliant.",
             )
         found = countrylookup.lookup_country_from_code(country_code)
         if found is None:
