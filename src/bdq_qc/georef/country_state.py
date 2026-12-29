@@ -26,7 +26,12 @@ from bdq_qc.ffdq import (
     validation,
 )
 from bdq_qc.georef import countrylookup
-from bdq_qc.georef.gazetteer import Gazetteer, TgnGazetteer
+from bdq_qc.georef.gazetteer import (
+    Gazetteer,
+    TgnGazetteer,
+    nation_from_parentage,
+    parentage_contains_country,
+)
 from bdq_qc.georef.source_authority import GETTY_TGN_NAME, Authority, parse_authority
 
 _VERSION = "https://rs.tdwg.org/bdqtest/terms/version/{guid}-{date}"
@@ -341,7 +346,19 @@ def _unambiguous(tgn: Gazetteer, country: str, state: str) -> DQResponse[Complia
     with_parentage = [m for m in matches if m.preferred_parent is not None]
     if not with_parentage:
         return _compliant(False, f"No parentage for dwc:stateProvince [{state}] in the Getty TGN.")
-    count = sum(1 for m in with_parentage if preferred in (m.preferred_parent or ""))
+    count = sum(
+        1 for m in with_parentage if parentage_contains_country(m.preferred_parent, preferred)
+    )
+    if (
+        count == 0
+        and len(matches) == 1
+        and nation_from_parentage(with_parentage[0].preferred_parent) is None
+    ):
+        return _compliant(
+            True,
+            f"dwc:stateProvince [{state}] matches a single entity in the Getty TGN whose "
+            f"parentage has no nation level entry to compare with dwc:country [{country}].",
+        )
     return _compliant(
         count == 1,
         f"dwc:country [{country}] as [{preferred}] is in the parentage of {count} "

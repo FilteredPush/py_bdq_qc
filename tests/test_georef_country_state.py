@@ -15,7 +15,12 @@ import pytest
 
 from bdq_qc.ffdq import Response, ServiceUnavailable
 from bdq_qc.georef import country_state, countrylookup, registry
-from bdq_qc.georef.gazetteer import nation_from_parentage, parse_match, remove_place_type
+from bdq_qc.georef.gazetteer import (
+    nation_from_parentage,
+    parentage_contains_country,
+    parse_match,
+    remove_place_type,
+)
 from bdq_qc.providers import GETTY_TGN, replay_context, standard_context
 from bdq_qc.runner import bind, run_row
 
@@ -277,6 +282,39 @@ def test_unambiguous_uses_the_parentage_of_each_subdivision():
     assert run("", "")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
 
 
+def test_unambiguous_country_is_matched_by_whole_words_and_single_match_without_nation():
+    answers = {
+        ("81011", "Niger"): _vocabulary(_subject("1", "Niger (nation)", "Africa (continent)")),
+        ("81100", '"Tahoua"'): _vocabulary(
+            _subject("2", "Tahoua (department)", "Nigeria (nation), Africa (continent)")
+        ),
+        ("81100", '"Zinder"'): _vocabulary(
+            _subject("3", "Zinder (department)", "Niger (nation), Africa (continent)")
+        ),
+        ("81100", '"Agadez"'): _vocabulary(_subject("4", "Agadez (region)", "Africa (continent)")),
+    }
+    run = lambda s: _state(  # noqa: E731
+        _run(
+            Getty(answers),
+            "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS",
+            **{"dwc:country": "Niger", "dwc:stateProvince": s},
+        )
+    )
+    assert run("Zinder") == ["RUN_HAS_RESULT", "COMPLIANT"]
+    # Niger is not a prefix match of Nigeria
+    assert run("Tahoua") == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    # one match with no nation entry in its parentage is allowed
+    assert run("Agadez") == ["RUN_HAS_RESULT", "COMPLIANT"]
+
+
+def test_parentage_contains_country():
+    assert parentage_contains_country("Niger (nation), Africa (continent)", "Niger")
+    assert parentage_contains_country("Georgia (state), United States (nation)", "United States")
+    assert not parentage_contains_country("Lagos (state), Nigeria (nation)", "Niger")
+    assert not parentage_contains_country("Georgia (state), United States (nation)", "States")
+    assert not parentage_contains_country(None, "Niger")
+
+
 def test_missing_parentage_comes_from_the_parent_services():
     answers = {
         ("81011", "Australia"): _vocabulary(AUSTRALIA),
@@ -288,7 +326,8 @@ def test_missing_parentage_comes_from_the_parent_services():
         "VALIDATION_COUNTRYSTATEPROVINCE_UNAMBIGUOUS",
         **{"dwc:country": "Australia", "dwc:stateProvince": "Victoria"},
     )
-    assert _state(out) == ["RUN_HAS_RESULT", "NOT_COMPLIANT"]
+    # the fake parent has no nation entry, a single match without one is allowed
+    assert _state(out) == ["RUN_HAS_RESULT", "COMPLIANT"]
     assert "TGNGetParents" in getty.requests and "TGNGetSubject" in getty.requests
 
 

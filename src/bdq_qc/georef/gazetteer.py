@@ -80,6 +80,24 @@ def remove_place_type(value: str) -> str:
     return re.sub(r"\s*\[[^]]*\]", "", without_type, count=1).strip(_JAVA_BLANK)
 
 
+def parentage_contains_country(parentage: str | None, country: str | None) -> bool:
+    """Does an atom of the parentage start with the whole words of ``country``?
+
+    Text after the name (the place type) is allowed, a longer name is not: Niger is not found
+    in ``Nigeria (nation)``. Java: ``GEOUtil.parentageContainsCountry``.
+    """
+    if not parentage or not parentage.strip() or not country or not country.strip():
+        return False
+    wanted = country.strip().lower()
+    for atom in parentage.split(","):
+        candidate = atom.strip().lower()
+        if candidate == wanted or (
+            candidate.startswith(wanted) and not candidate[len(wanted)].isalnum()
+        ):
+            return True
+    return False
+
+
 def nation_from_parentage(parentage: str | None) -> str | None:
     """The name of the first ``(nation)`` entry in a parentage string, if any."""
     if parentage is None or not parentage.strip(_JAVA_BLANK):
