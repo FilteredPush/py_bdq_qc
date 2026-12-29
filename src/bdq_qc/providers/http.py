@@ -23,11 +23,17 @@ def urllib_transport(request: Request, timeout: float) -> Response:
     return _send(request, timeout, {})
 
 
-def accepting(accept: str) -> Transport:
-    """A urllib transport that sends ``Accept: accept`` (for services that negotiate content)."""
+def accepting(accept: str, user_agent: str | None = None) -> Transport:
+    """A urllib transport that sends ``Accept: accept`` (for services that negotiate content).
+
+    ``user_agent`` names the client for services that refuse urllib's default.
+    """
+    headers = {"Accept": accept}
+    if user_agent:
+        headers["User-Agent"] = user_agent
 
     def transport(request: Request, timeout: float) -> Response:
-        return _send(request, timeout, {"Accept": accept})
+        return _send(request, timeout, headers)
 
     return transport
 

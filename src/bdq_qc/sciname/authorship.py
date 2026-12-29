@@ -8,14 +8,16 @@ ICNafp for dwc:kingdom Plantae or Fungi, or when the authorship has an ``ex`` or
 sanctioning (``:``) author, otherwise ICZN. The match types are the Java
 ``NameComparison`` strings.
 
-The Java ICNafp comparator also asks the IPNI author service whether two citations are
-standard forms of the same author. That network lookup is not ported: the comparison
-falls back to the offline abbreviation rules the Java code uses when IPNI does not decide.
+The ICNafp comparator, like the Java one, asks IPNI (``ipni.py``) whether two citations
+are standard forms of the same author; where IPNI does not decide (unreachable, or neither
+citation is a standard form) it uses the offline abbreviation rules.
 """
 
 import re
 import unicodedata
 from typing import NamedTuple
+
+from . import ipni
 
 MATCH_EXACT = "Exact Match"
 MATCH_ERROR = "Error in making comparison"
@@ -65,6 +67,7 @@ WEAK_THRESHOLD = 0.5
 class Comparison(NamedTuple):
     match_type: str
     similarity: float = 0.0
+    remark: str = ""
 
 
 def levenshtein(a: str, b: str) -> int:
@@ -466,13 +469,65 @@ def authors_in_part(part: str) -> list[str]:
     return [piece.strip() for piece in pieces if piece.strip()]
 
 
+def _surname_agrees(author: ipni.IPNIAuthor, citation: str) -> bool | None:
+    parts = _author_parts(citation)
+    if len(parts) != 1:
+        return False
+    surname, initials = parts[0]
+    if surname.endswith("."):
+        # an abbreviation that is not a standard form in IPNI: IPNI does not decide
+        return None
+    if initials and author.forename and initials[0].upper() != author.forename[0].upper():
+        return False
+    return _same_or_abbreviated_surname(surname, author.surname)
+
+
+def ipni_same_author(one: str, other: str) -> bool | None:
+    """Do both citations name one IPNI author? None if IPNI does not decide."""
+    first, second = ipni.lookup_standard_form(one), ipni.lookup_standard_form(other)
+    if first is not None and second is not None:
+        return first.id == second.id
+    if first is not None:
+        return _surname_agrees(first, other)
+    if second is not None:
+        return _surname_agrees(second, one)
+    return None
+
+
 def same_authors_botanical(one: str, other: str) -> bool:
+    """Same authors by IPNI standard forms where IPNI decides, else allowing abbreviation."""
     first, second = authors_in_part(one), authors_in_part(other)
     if not first or len(first) != len(second):
         return False
-    return all(
-        same_authors_abbreviated(a, b) for a, b in zip(first, second, strict=True)
-    )
+    for a, b in zip(first, second, strict=True):
+        decided = ipni_same_author(a, b)
+        if decided is not None:
+            if not decided:
+                return False
+        elif not same_authors_abbreviated(a, b):
+            return False
+    return True
+
+
+def ipni_contradiction(one: str, other: str) -> str | None:
+    """Why IPNI shows corresponding authors of two parts to be different people, if it does."""
+    first, second = authors_in_part(one), authors_in_part(other)
+    if len(first) != len(second):
+        return None
+    for a, b in zip(first, second, strict=True):
+        if ipni_same_author(a, b) is False:
+            x, y = ipni.lookup_standard_form(a), ipni.lookup_standard_form(b)
+            return (
+                f"Different authors by IPNI standard forms: {a}"
+                + (f" is {_describe(x)}" if x else "")
+                + f"; {b}"
+                + (f" is {_describe(y)}" if y else "")
+            )
+    return None
+
+
+def _describe(author: ipni.IPNIAuthor) -> str:
+    return f"{author.standard_form} ({author.forename} {author.surname}, ipni:{author.id})"
 
 
 def without_ex_and_sanctioning_authors(authorship: str) -> str:
@@ -498,7 +553,7 @@ def same_or_abbreviated_parts(one: str, other: str) -> bool:
 
 
 def compare_icnafp(an_author: str | None, to_other: str | None) -> Comparison:
-    """Compare two authorships as the Java ICNafp comparator does (without IPNI lookups)."""
+    """Compare two authorships as the Java ICNafp comparator does with its IPNI lookups."""
     if an_author is None or to_other is None:
         return Comparison(MATCH_ERROR)
     if without_year(an_author) != an_author.strip() or without_year(to_other) != to_other.strip():
@@ -540,6 +595,13 @@ def compare_icnafp(an_author: str | None, to_other: str | None) -> Comparison:
         and all(same_authors_botanical(a, b) for a, b in zip(bits_a, bits_b, strict=True))
     ):
         match = MATCH_SAMEBUTABBREVIATED
+    remark = ""
+    if match == MATCH_SAMEBUTABBREVIATED and len(bits_a) == len(bits_b):
+        for a, b in zip(bits_a, bits_b, strict=True):
+            contradiction = ipni_contradiction(a, b)
+            if contradiction is not None:
+                match, remark = MATCH_DISSIMILAR, contradiction
+                break
     core_a = without_ex_and_sanctioning_authors(an_author)
     core_b = without_ex_and_sanctioning_authors(to_other)
     has_optional_a = core_a != re.sub(r"\s+", " ", an_author.strip())
@@ -550,4 +612,4 @@ def compare_icnafp(an_author: str | None, to_other: str | None) -> Comparison:
         and same_or_abbreviated_parts(core_a, core_b)
     ):
         match = MATCH_EXORSANCTIONINGOMITTED
-    return Comparison(match, similarity)
+    return Comparison(match, similarity, remark)

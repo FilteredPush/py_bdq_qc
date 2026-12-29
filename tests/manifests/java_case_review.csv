@@ -21,7 +21,7 @@ geo_ref_qc,SharedShapefilesTest,tests/test_georef_spatial.py,adapted: shared sha
 geo_ref_qc,TGNWebServicesIT,tests/test_georef_country_state.py;tests/test_providers.py,adapted: TGN service behavior is covered by strict recordings and provider tests
 rec_occur_qc,DwCMetadataDQTest,tests/test_metadata_notempty.py;tests/test_metadata_vocabularies.py;tests/test_metadata_vocabularies_2.py;tests/test_metadata_counting.py;tests/test_metadata_annotation.py,adapted: metadata behavior is covered by Python domain suites and TG2 rows
 sci_name_qc,AISandbox,,excluded: experimental sandbox not an authoritative Test case
-sci_name_qc,AuthorshipIPNI_IT,tests/test_sciname_resolution.py;tests/test_sciname_polynomial.py,adapted: authorship behavior is covered offline without live IPNI calls
+sci_name_qc,AuthorshipIPNI_IT,tests/test_sciname_ipni.py;tests/test_sciname_resolution.py;tests/test_sciname_polynomial.py,adapted: IPNI lookups are ported and tested with a fake lookup or transport instead of live IPNI calls
 sci_name_qc,DwCSciNameDQ_COL_IT,tests/test_sciname_resolution.py;tests/test_sciname_rank_lookup.py;tests/test_source_authorities.py,adapted: name resolution is covered by strict recorded-authority Python tests
 sci_name_qc,DwCSciNameDQ_IT,tests/test_sciname_resolution.py;tests/test_sciname_rank_lookup.py;tests/test_source_authorities.py,adapted: name resolution is covered by strict recorded-authority Python tests
 sci_name_qc,GBIFServiceTestIT,tests/test_sciname_resolution.py;tests/test_source_authorities.py,adapted: GBIF name-service behavior is covered by strict recordings
