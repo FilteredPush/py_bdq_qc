@@ -64,18 +64,10 @@ def test_recorded_java_results():
         if op == "SIMPLIFY":
             assert ["RUN_HAS_RESULT", vc.simplify_verbatim_coordinate(args[0])] == java, args
             continue
-        actual = _run(row)
-        if java[0] == "EXCEPTION":
-            assert java[1] in (
-                "NumberFormatException",
-                "NullPointerException",
-                "IllegalStateException",
-            )
-            assert actual == _NOT_AMENDED, row
-            kinds.add("exception")
-        else:
-            assert actual == java, row
-    assert kinds == {"parse-exception", "exception"}
+        # The Amendments no longer throw on unreadable text: they report NOT_AMENDED.
+        assert java[0] != "EXCEPTION", row
+        assert _run(row) == java, row
+    assert kinds == {"parse-exception"}
 
 
 def test_registered_with_the_published_metadata():
