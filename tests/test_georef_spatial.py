@@ -126,13 +126,9 @@ def test_land_and_primary_helpers_match_java(data):
     for row in _rows("KNOWNPRIMARY"):
         (name,) = row["args"]
         if name is None:
-            assert row["java"][0] == "EXCEPTION"
+            assert row["java"] == ["BOOLEAN", "true"], row
             continue
-        try:
-            found = bool(space_consistency._states_named(states, name))
-        except ValueError:
-            assert row["java"][0] == "EXCEPTION"
-            continue
+        found = bool(space_consistency._states_named(states, name))
         assert row["java"] == ["BOOLEAN", str(found).lower()], row
 
 
