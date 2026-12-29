@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from bdq_qc.ffdq import ServiceUnavailable
+from bdq_qc.ffdq import ConfigurationError, ServiceUnavailable
 from bdq_qc.georef import shapefile
 from bdq_qc.georef.countrylookup import _like_pattern
 
@@ -86,6 +86,29 @@ def is_available(directory: Path | None = None) -> bool:
         return False
     base = directory or data_dir()
     return all((base / name).is_file() for name in CHECKSUMS)
+
+
+def check_available(names: Sequence[str], directory: Path | None = None) -> None:
+    """Check local prerequisites without downloading; raise an actionable configuration error."""
+    problems = []
+    try:
+        import shapely  # noqa: F401
+    except ImportError:
+        problems.append("Shapely is not installed (run: pip install 'py-bdq-qc[geo]')")
+    base = directory or data_dir()
+    missing = [
+        name
+        for name in names
+        if not all((base / f"{name}.{extension}").is_file() for extension in ("shp", "dbf"))
+    ]
+    if missing:
+        problems.append(
+            f"spatial dataset(s) not found in {base}: {', '.join(missing)} (run: bdq-qc-data fetch)"
+        )
+    if problems:
+        raise ConfigurationError(
+            "missing prerequisites for the selected spatial Tests: " + "; ".join(problems)
+        )
 
 
 def fetch(

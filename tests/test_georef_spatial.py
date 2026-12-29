@@ -14,8 +14,9 @@ from pathlib import Path
 
 import pytest
 
-from bdq_qc.ffdq import Context, Request, Response, ServiceUnavailable
+from bdq_qc.ffdq import ConfigurationError, Context, Request, Response, ServiceUnavailable
 from bdq_qc.georef import geodata, shapefile, space_consistency, worms_habitat
+from bdq_qc.georef import registry as georef_registry
 from bdq_qc.providers import WORMS
 
 _DATA = Path(__file__).parent / "data" / "spatial_java_parity.jsonl"
@@ -41,6 +42,31 @@ def data():
 def _rows(op):
     with _DATA.open(encoding="utf-8") as handle:
         return [row for row in map(json.loads, handle) if row["op"] == op]
+
+
+def test_spatial_dataset_requirements_are_public(tmp_path, monkeypatch):
+    expected = {
+        "VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT": geodata.COUNTRIES_AND_EEZ,
+        "VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT": geodata.ADMIN_1,
+        "ISSUE_COORDINATES_CENTEROFCOUNTRY": geodata.CENTROIDS,
+        "VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT": geodata.LAND,
+        "AMENDMENT_COUNTRYCODE_FROM_COORDINATES": geodata.COUNTRIES_AND_EEZ,
+        "AMENDMENT_COORDINATES_TRANSPOSED": geodata.COUNTRIES_AND_EEZ,
+    }
+    for label, dataset in expected.items():
+        assert georef_registry.info(label).datasets == (dataset,)
+
+    monkeypatch.setenv("BDQ_QC_DATA", str(tmp_path))
+    with pytest.raises(ConfigurationError) as caught:
+        georef_registry.check_datasets(["VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT"])
+    message = str(caught.value)
+    assert geodata.COUNTRIES_AND_EEZ in message
+    assert str(tmp_path) in message and "bdq-qc-data fetch" in message
+
+    for extension in ("shp", "dbf"):
+        (tmp_path / f"{geodata.COUNTRIES_AND_EEZ}.{extension}").touch()
+    georef_registry.check_datasets(["VALIDATION_COORDINATESCOUNTRYCODE_CONSISTENT"])
+    georef_registry.check_datasets(["VALIDATION_COUNTRYCODE_NOTEMPTY"])
 
 
 def _check(function, rows, reorder=lambda args: args):
@@ -109,7 +135,7 @@ def test_missing_data_is_external_prerequisites(tmp_path, monkeypatch):
     for response in (
         _COUNTRY("-41", "-71", "AR"),
         _STATE("-42", "147", "Tasmania"),
-        _CENTER("-25", "134", "AU"),
+        _CENTER("-25", "134", "AU", None),
     ):
         assert response.status.value == "EXTERNAL_PREREQUISITES_NOT_MET"
     geodata.clear_cache()
@@ -128,7 +154,7 @@ def test_invalid_authority_is_external_before_anything_else():
 def test_empty_inputs_are_internal_prerequisites(tmp_path, monkeypatch):
     monkeypatch.setenv("BDQ_QC_DATA", str(tmp_path))
     assert _outcome(_COUNTRY("", "1", "AU"))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
-    assert _outcome(_CENTER("1", None, "AU"))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+    assert _outcome(_CENTER("1", None, "AU", None))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
     assert _outcome(_STATE("1", "1", " "))[0] == "INTERNAL_PREREQUISITES_NOT_MET"
 
 

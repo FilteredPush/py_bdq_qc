@@ -187,21 +187,20 @@ _ELEVATION_PARAMETERS = (
     label="VALIDATION_MINDEPTH_INRANGE",
     guid="04b2c8f3-c71b-4e95-8e43-f70374c5fb92",
     version=_VERSION.format(guid="04b2c8f3-c71b-4e95-8e43-f70374c5fb92", date="2026-11-21"),
-    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:minimumDepthInMeters is bdqval:Empty, "
-    "or the value is not interpretable as number greater than or equal to zero; COMPLIANT if "
-    "the value of dwc:minimumDepthInMeters is within the range of "
-    "bdqval:minimumValidDepthInMeters to bdqval:maximumValidDepthInMeters inclusive; otherwise "
-    'NOT_COMPLIANT. bdqval:minimumValidDepthInMeters default = "0",'
-    'bdqval:maximumValidDepthInMeters default = "11000"',
+    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:minimumDepthInMeters is "
+    "bdqval:Empty, or the value is not interpretable as number greater than "
+    "or equal to zero; COMPLIANT if the value of dwc:minimumDepthInMeters is "
+    "within the range of bdqval:minimumValidDepthInMeters to "
+    "bdqval:maximumValidDepthInMeters inclusive; otherwise NOT_COMPLIANT",
 )
 def validation_mindepth_inrange(
     minimum_depth_in_meters: Annotated[str | None, ActedUpon("dwc:minimumDepthInMeters")],
     minimum_valid_depth_in_meters: Annotated[
         str | None, Parameter("bdqval:minimumValidDepthInMeters")
-    ] = None,
+    ] = "0",
     maximum_valid_depth_in_meters: Annotated[
         str | None, Parameter("bdqval:maximumValidDepthInMeters")
-    ] = None,
+    ] = "11000",
 ) -> DQResponse[ComplianceValue]:
     bounds = _bounds(
         minimum_valid_depth_in_meters,
@@ -218,21 +217,20 @@ def validation_mindepth_inrange(
     label="VALIDATION_MAXDEPTH_INRANGE",
     guid="3f1db29a-bfa5-40db-9fd1-fde020d81939",
     version=_VERSION.format(guid="3f1db29a-bfa5-40db-9fd1-fde020d81939", date="2026-11-21"),
-    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:maximumDepthInMeters is bdqval:Empty or "
-    "is not interpretable as a number greater than or equal to zero; COMPLIANT if the value of "
-    "dwc:maximumDepthInMeters is within the range of bdqval:minimumValidDepthInMeters to "
-    "bdqval:maximumValidDepthInMeters inclusive; otherwise NOT_COMPLIANT. "
-    'bdqval:minimumValidDepthInMeters default = "0",'
-    'bdqval:maximumValidDepthInMeters default = "11000"',
+    specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:maximumDepthInMeters is "
+    "bdqval:Empty or is not interpretable as a number greater than or equal "
+    "to zero; COMPLIANT if the value of dwc:maximumDepthInMeters is within "
+    "the range of bdqval:minimumValidDepthInMeters to "
+    "bdqval:maximumValidDepthInMeters inclusive; otherwise NOT_COMPLIANT",
 )
 def validation_maxdepth_inrange(
     maximum_depth_in_meters: Annotated[str | None, ActedUpon("dwc:maximumDepthInMeters")],
     minimum_valid_depth_in_meters: Annotated[
         str | None, Parameter("bdqval:minimumValidDepthInMeters")
-    ] = None,
+    ] = "0",
     maximum_valid_depth_in_meters: Annotated[
         str | None, Parameter("bdqval:maximumValidDepthInMeters")
-    ] = None,
+    ] = "11000",
 ) -> DQResponse[ComplianceValue]:
     bounds = _bounds(
         minimum_valid_depth_in_meters,
@@ -252,18 +250,17 @@ def validation_maxdepth_inrange(
     specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:minimumElevationInMeters is "
     "bdqval:Empty or the value is not a number; COMPLIANT if the value of "
     "dwc:minimumElevationInMeters is within the range of "
-    "bdqval:minimumValidElevationInMeters to bdqval:maximumValidElevationInMeters inclusive; "
-    'otherwise NOT_COMPLIANT. bdqval:minimumValidElevationInMeters default = "-430",'
-    'bdqval:maximumValidElevationInMeters default = "8850"',
+    "bdqval:minimumValidElevationInMeters to "
+    "bdqval:maximumValidElevationInMeters inclusive; otherwise NOT_COMPLIANT",
 )
 def validation_minelevation_inrange(
     minimum_elevation_in_meters: Annotated[str | None, ActedUpon("dwc:minimumElevationInMeters")],
     minimum_valid_elevation_in_meters: Annotated[
         str | None, Parameter("bdqval:minimumValidElevationInMeters")
-    ] = None,
+    ] = "-430",
     maximum_valid_elevation_in_meters: Annotated[
         str | None, Parameter("bdqval:maximumValidElevationInMeters")
-    ] = None,
+    ] = "8850",
 ) -> DQResponse[ComplianceValue]:
     bounds = _bounds(
         minimum_valid_elevation_in_meters,
@@ -281,20 +278,19 @@ def validation_minelevation_inrange(
     guid="c971fe3f-84c1-4636-9f44-b1ec31fd63c7",
     version=_VERSION.format(guid="c971fe3f-84c1-4636-9f44-b1ec31fd63c7", date="2026-11-21"),
     specification="INTERNAL_PREREQUISITES_NOT_MET if dwc:maximumElevationInMeters is "
-    "bdqval:Empty or the value cannot be interpreted as a number; COMPLIANT if the value of "
-    "dwc:maximumElevationInMeters is within the range of "
-    "bdqval:minimumValidElevationInMeters to bdqval:maximumValidElevationInMeters inclusive; "
-    'otherwise NOT_COMPLIANT. bdqval:minimumValidElevationInMeters default = "-430",'
-    'bdqval:maximumValidElevationInMeters default = "8850"',
+    "bdqval:Empty or the value cannot be interpreted as a number; COMPLIANT "
+    "if the value of dwc:maximumElevationInMeters is within the range of "
+    "bdqval:minimumValidElevationInMeters to "
+    "bdqval:maximumValidElevationInMeters inclusive; otherwise NOT_COMPLIANT",
 )
 def validation_maxelevation_inrange(
     maximum_elevation_in_meters: Annotated[str | None, ActedUpon("dwc:maximumElevationInMeters")],
     minimum_valid_elevation_in_meters: Annotated[
         str | None, Parameter("bdqval:minimumValidElevationInMeters")
-    ] = None,
+    ] = "-430",
     maximum_valid_elevation_in_meters: Annotated[
         str | None, Parameter("bdqval:maximumValidElevationInMeters")
-    ] = None,
+    ] = "8850",
 ) -> DQResponse[ComplianceValue]:
     bounds = _bounds(
         minimum_valid_elevation_in_meters,

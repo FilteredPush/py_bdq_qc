@@ -87,7 +87,9 @@ def validation_eventdate_inrange(
     earliest_valid_date: Annotated[
         str | None, Parameter("bdqval:earliestValidDate")
     ] = _DEFAULT_EARLIEST,
-    latest_valid_date: Annotated[str | None, Parameter("bdqval:latestValidDate")] = None,
+    latest_valid_date: Annotated[
+        str | None, Parameter("bdqval:latestValidDate")
+    ] = "{current year}",
 ) -> DQResponse[ComplianceValue]:
     if is_empty(event_date):
         return DQResponse(_IPNM, None, "No value provided for dwc:eventDate.")
@@ -97,7 +99,7 @@ def validation_eventdate_inrange(
     earliest = _DEFAULT_EARLIEST if is_empty(earliest_valid_date) else earliest_valid_date
     latest = (
         f"{temporal._current_year():04d}-12-31"
-        if is_empty(latest_valid_date)
+        if is_empty(latest_valid_date) or latest_valid_date == "{current year}"
         else latest_valid_date
     )
     bounds = _parse(f"{earliest}/{latest}")

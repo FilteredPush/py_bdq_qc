@@ -30,6 +30,7 @@ _ACCEPTED = {
     RANK_AUTHORITY_NAME.lower(),
     RANK_URL.lower(),
     "taxonomic rank gbif vocabulary",
+    "gbif taxonrank vocabulary",
 }
 _TAIL = (
     " bdqval:sourceAuthority default = 'GBIF Vocabulary: Taxonomic Rank' "
@@ -54,14 +55,15 @@ def taxonrank_standard(context: Context) -> Callable[..., Any]:
         guid="7bdb13a4-8a51-4ee5-be7f-20693fdb183e",
         version=_VERSION.format(guid="7bdb13a4-8a51-4ee5-be7f-20693fdb183e"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:taxonRank is EMPTY; COMPLIANT if the "
-        "value of dwc:taxonRank is in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT." + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:taxonRank is "
+        "bdqval:Empty; COMPLIANT if the value of dwc:taxonRank is in the "
+        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT.",
     )
     def validation_taxonrank_standard(
         taxon_rank: Annotated[str | None, ActedUpon("dwc:taxonRank")],
         source_authority: Annotated[
             str | None, Parameter("bdqval:sourceAuthority")
-        ] = RANK_AUTHORITY_NAME,
+        ] = "GBIF TaxonRank Vocabulary",
     ) -> DQResponse[ComplianceValue]:
         if is_empty(taxon_rank):
             return DQResponse(
@@ -94,15 +96,16 @@ def taxonrank_standardized(context: Context) -> Callable[..., Any]:
         guid="e39098df-ef46-464c-9aef-bcdeee2a88cb",
         version=_VERSION.format(guid="e39098df-ef46-464c-9aef-bcdeee2a88cb"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL PREREQUISITES_NOT_MET if dwc:taxonRank is EMPTY; AMENDED the "
-        "value of dwc:taxonRank if it can be unambiguously matched to a term in "
-        "bdqval:sourceAuthority; otherwise NOT_AMENDED" + _TAIL,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:taxonRank is "
+        "bdqval:Empty; AMENDED the value of dwc:taxonRank if it can be "
+        "unambiguously matched to a term in the bdqval:sourceAuthority; otherwise "
+        "NOT_AMENDED",
     )
     def amendment_taxonrank_standardized(
         taxon_rank: Annotated[str | None, ActedUpon("dwc:taxonRank")],
         source_authority: Annotated[
             str | None, Parameter("bdqval:sourceAuthority")
-        ] = RANK_AUTHORITY_NAME,
+        ] = "GBIF TaxonRank Vocabulary",
     ) -> DQResponse[AmendmentValue]:
         if is_empty(taxon_rank):
             return DQResponse(

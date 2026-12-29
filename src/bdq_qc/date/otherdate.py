@@ -89,11 +89,15 @@ def validation_dateidentified_inrange(
     earliest_valid_date: Annotated[
         str | None, Parameter("bdqval:earliestValidDate")
     ] = _DEFAULT_EARLIEST,
-    latest_valid_date: Annotated[str | None, Parameter("bdqval:latestValidDate")] = None,
+    latest_valid_date: Annotated[str | None, Parameter("bdqval:latestValidDate")] = "{current day}",
     include_event_date: Annotated[str | None, Parameter("bdqval:includeEventDate")] = "true",
 ) -> DQResponse[ComplianceValue]:
     earliest = _DEFAULT_EARLIEST if is_empty(earliest_valid_date) else earliest_valid_date
-    latest = temporal._clock().isoformat() if is_empty(latest_valid_date) else latest_valid_date
+    latest = (
+        temporal._clock().isoformat()
+        if is_empty(latest_valid_date) or latest_valid_date == "{current day}"
+        else latest_valid_date
+    )
     # Java: any value other than "false" (any case, not trimmed) is treated as true.
     include = (include_event_date or "").lower() != "false"
 

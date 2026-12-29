@@ -38,12 +38,10 @@ _STRIPPED = "".join(map(chr, range(0x21)))
     guid="fec5ffe6-3958-4312-82d9-ebcca0efb350",
     version=_VERSION.format(guid="fec5ffe6-3958-4312-82d9-ebcca0efb350", date="2026-11-23"),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-    "available; INTERNAL_PREREQUISITES_NOT_MET if the value of dwc:countryCode is "
-    "bdqval:Empty; AMENDED the value of dwc:countryCode if it can be unambiguously "
-    "interpreted to a value in the bdqval:sourceAuthority; otherwise NOT_AMENDED"
-    ' bdqval:sourceAuthority = "ISO 3166-1-alpha-2" '
-    "{[https://www.iso.org/iso-3166-country-codes.html]} "
-    "{ISO 3166-1-alpha-2 Country Code search [https://www.iso.org/obp/ui/#search]}",
+    "available; INTERNAL_PREREQUISITES_NOT_MET if the value of "
+    "dwc:countryCode is bdqval:Empty; AMENDED the value of dwc:countryCode if "
+    "it can be unambiguously interpreted to a value in the "
+    "bdqval:sourceAuthority; otherwise NOT_AMENDED",
 )
 def amendment_countrycode_standardized(
     country_code: Annotated[str | None, ActedUpon("dwc:countryCode")],
@@ -138,13 +136,16 @@ def country_found(context: Context) -> Callable[..., Any]:
         guid="69b2efdc-6269-45a4-aecb-4cb99c2ae134",
         version=_VERSION.format(guid="69b2efdc-6269-45a4-aecb-4cb99c2ae134", date="2026-11-20"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:country is bdqval:Empty; COMPLIANT "
-        'if value of dwc:country is a place type equivalent to administrative entity of "nation" '
-        "in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT" + _TGN,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:country is "
+        "bdqval:Empty; COMPLIANT if value of dwc:country is a place type "
+        'equivalent to administrative entity of "nation" in the '
+        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT",
     )
     def validation_country_found(
         country: Annotated[str | None, ActedUpon("dwc:country")],
-        source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+        source_authority: Annotated[
+            str | None, Parameter("bdqval:sourceAuthority")
+        ] = "The Getty Thesaurus of Geographic Names (TGN)",
     ) -> DQResponse[ComplianceValue]:
         authority = _authority(source_authority, default_if_blank=True)
         if authority is None:
@@ -186,14 +187,17 @@ def stateprovince_found(context: Context) -> Callable[..., Any]:
         guid="4daa7986-d9b0-4dd5-ad17-2d7a771ea71a",
         version=_VERSION.format(guid="4daa7986-d9b0-4dd5-ad17-2d7a771ea71a", date="2026-11-20"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:stateProvince is bdqval:Empty; "
-        "COMPLIANT if the value of dwc:stateProvince occurs as an administrative entity that "
-        "is a child to at least one entity representing an ISO 3166 country-like entity in the "
-        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT" + _TGN,
+        "available; INTERNAL_PREREQUISITES_NOT_MET if dwc:stateProvince is "
+        "bdqval:Empty; COMPLIANT if the value of dwc:stateProvince occurs as an "
+        "administrative entity that is a child to at least one entity "
+        "representing an ISO 3166 country-like entity in the "
+        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT",
     )
     def validation_stateprovince_found(
         state_province: Annotated[str | None, ActedUpon("dwc:stateProvince")],
-        source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+        source_authority: Annotated[
+            str | None, Parameter("bdqval:sourceAuthority")
+        ] = "The Getty Thesaurus of Geographic Names (TGN)",
     ) -> DQResponse[ComplianceValue]:
         authority = _authority(source_authority, default_if_blank=True)
         if authority is None:
@@ -221,10 +225,10 @@ def countrycountrycode_consistent(context: Context) -> Callable[..., Any]:
         guid="b23110e7-1be7-444a-a677-cdee0cf4330c",
         version=_VERSION.format(guid="b23110e7-1be7-444a-a677-cdee0cf4330c", date="2026-11-23"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        "available; INTERNAL_PREREQUISITES_NOT_MET if either of the terms dwc:country or "
-        "dwc:countryCode are bdqval:Empty; COMPLIANT if the values of dwc:country and "
-        "dwc:countryCode match national-level country name and matching country code "
-        "respectively in the bdqval:sourceAuthority" + _TGN.replace(" default", ""),
+        "available; INTERNAL_PREREQUISITES_NOT_MET if either of the terms "
+        "dwc:country or dwc:countryCode are bdqval:Empty; COMPLIANT if the values "
+        "of dwc:country and dwc:countryCode match national-level country name and "
+        "matching country code respectively in the bdqval:sourceAuthority",
     )
     def validation_countrycountrycode_consistent(
         country: Annotated[str | None, ActedUpon("dwc:country")],
@@ -273,16 +277,19 @@ def countrystateprovince_unambiguous(context: Context) -> Callable[..., Any]:
         version=_VERSION.format(guid="d257eb98-27cb-48e5-8d3c-ab9fca4edd11", date="2026-11-20"),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
         "available; INTERNAL_PREREQUISITES_NOT_MET if the terms dwc:country and "
-        "dwc:stateProvince are bdqval:Empty; COMPLIANT if the combination of values of "
-        "dwc:country and dwc:stateProvince are unambiguously resolved to a single result with "
-        "a child-parent relationship in the bdqval:sourceAuthority and the entity matching the "
-        "value of dwc:country in the bdqval:sourceAuthority is an ISO 3166 country-like "
-        "administrative entity in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT" + _TGN,
+        "dwc:stateProvince are bdqval:Empty; COMPLIANT if the combination of "
+        "values of dwc:country and dwc:stateProvince are unambiguously resolved "
+        "to a single result with a child-parent relationship in the "
+        "bdqval:sourceAuthority and the entity matching the value of dwc:country "
+        "in the bdqval:sourceAuthority is an ISO 3166 country-like administrative "
+        "entity in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT",
     )
     def validation_countrystateprovince_unambiguous(
         country: Annotated[str | None, ActedUpon("dwc:country")],
         state_province: Annotated[str | None, ActedUpon("dwc:stateProvince")],
-        source_authority: Annotated[str | None, Parameter("bdqval:sourceAuthority")] = None,
+        source_authority: Annotated[
+            str | None, Parameter("bdqval:sourceAuthority")
+        ] = "The Getty Thesaurus of Geographic Names (TGN)",
     ) -> DQResponse[ComplianceValue]:
         authority = _authority(source_authority, default_if_blank=True)
         if authority is None:

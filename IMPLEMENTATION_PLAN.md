@@ -1,11 +1,13 @@
 # BDQ Test implementation plan
 
-Status: active, revised after the Step 17 implementation. Steps 0,
-1a-1d, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a, 16b, 17 and 18 are implemented: all 110
-SingleRecord Tests and all 144 MultiRecord Measures are registered (254 of the full 254-Test
-inventory). The remaining SingleRecord work is the final inventory step (19). The companion
-workbench has W0-W5 machinery, but WB-B remains open until real Measures pass
-through its separate W5b integration work.
+Status: active, Step 19 release readiness in progress. Steps 0, 1a-1d, 2,
+3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a, 16b, 17 and 18
+are implemented: all 110 SingleRecord Tests and all 144 MultiRecord Measures
+are registered (254 of the full 254-Test inventory). The companion workbench
+has completed W0-W11b and met WB-B; its W12 parity and release-readiness work
+is in progress. Step 19 currently includes documentation and public
+spatial-data preflight support prompted by the first complete live validation
+run.
 
 ## Repository write boundary (hard constraint)
 
@@ -558,10 +560,16 @@ reviewed rather than hand-typed:
   `@Test` methods (including parameterized and helper-called assertions), and
   it follows calls from annotated BDQ methods into the underlying generic
   layer to propose the related label or helper. People then review and
-  complete: Python test node/case ID and status `ported`, `adapted`, or
-  `excluded`. Every adaptation or exclusion needs a reason. Live-service cases
-  should normally be **adapted** to recorded responses, not excluded; ALA/APNI
-  cases are `excluded: out of scope`.
+  complete: Python test node/case ID, or the Python test module(s) for a
+  data-driven behavioral suite, and status `ported`, `adapted`, or `excluded`.
+  Every adaptation or exclusion needs a reason. The reviewed class-level
+  mappings live in `tests/manifests/java_case_review.csv`;
+  `tools/java_case_inventory.py` merges them into every regenerated manifest,
+  so a baseline update cannot silently erase the review. Python suites are
+  organized by behavior rather than Java method, so class-to-module
+  traceability is used instead of inventing false one-to-one method mappings.
+  Live-service cases should normally be **adapted** to recorded responses, not
+  excluded; ALA/APNI cases are `excluded: out of scope`.
 
 Use pytest case IDs such as
 `DwCOtherDateDQTestDefinitions.testValidationDateidentifiedStandard.case-03`.
@@ -2267,16 +2275,17 @@ library-only implementation can complete before the separate WB-B acceptance.
 | WB-D | Release 0.5 | Real-world relational input with cached-live authority runs; ingest unit tests remain offline. |
 | WB-E | Release 1.0 (Step 19) | Parallel and distinct-tuple-deduplicated execution (§6.2, 6.6.1) at the scale of Section 1.3, with responses identical to sequential runs. |
 
-**Marker status (2026-12-28):** WB-A is met by workbench W2. WB-B is open:
-workbench W5 supplies selection and aggregation machinery with fake Measures,
-but Step 18 must supply the real registrations and workbench W5b must verify
-them before the marker is met. WB-C machinery exists, but each domain's marker
-requires a real domain-fixture run rather than fake Amendments alone. WB-D and
-WB-E are open.
+**Marker status (2026-12-28):** WB-A is met by workbench W2 and WB-B by W5b.
+WB-C conformance is met for TIME, NAME and SPACE by W9b; the W12 parity audit
+still includes the recorded Java workbench comparison for Amendment
+application. WB-D is met by W7 and WB-E by W9a. The workbench installs the
+library's `geo` extra, while the mandatory local spatial datasets remain an
+explicit `bdq-qc-data fetch` setup step checked at preflight.
 
-**Revision needed (issue #43):** the workbench plan's provider section assumes
-the caller supplies a context; Tests now resolve their own live providers when
-unbound, so the workbench needs no provider configuration for normal runs.
+**Resolved (issue #43; workbench W11b):** Tests resolve their own live
+providers when unbound, so the workbench needs no provider configuration for
+normal runs. Local spatial data are separate prerequisites, exposed as
+`TestInfo.datasets` and checked with `Registry.check_datasets()`.
 
 Failures at a marker that trace to a Test depending on an undeclared field,
 or to an API gap, are `py_bdq_qc` defects. Reporting and export components
@@ -2308,3 +2317,5 @@ The library is ready for a stable implementation release when:
 *2026-12-28: Step 11 implemented (taxonRank against the GBIF rank vocabulary; kingdom-to-genus lookups in Catalogue of Life, GBIF, WoRMS and IRMNG).*
 *2026-12-28: Step 12 implemented (scientific-name resolution, classification consistency and the scientificNameID/scientificName amendments; Catalogue of Life, WoRMS and IRMNG).*
 *2026-12-28: Step 13a implemented (SPACE presence, range, zero and ordering Tests; Java oracle parity).*
+*2026-12-28: Step 19 documentation and spatial-data preflight support implemented. `TestInfo.datasets` declares local data requirements for the six spatial Tests, and `Registry.check_datasets()` reports missing Shapely or shapefiles with the exact remedy. The README now includes the complete `geo` plus `bdq-qc-data fetch/status` setup. Live validation on another machine at `05691e2` initially returned 40 external-prerequisite failures; after `bdq-qc-data fetch`, all 31 spatial rows passed and only the 9 `ISSUE_ANNOTATION_NOTEMPTY` rows failed while AnnoSys was down. Strict recorded-provider replay passed all 1,350 rows.*
+*2026-12-29: Step 19 compatibility evidence completed. Five readiness tests reconcile all 254 registrations with the pinned RDF, including Expected Responses, required Acted Upon and Consulted information elements, and exposed Parameter defaults. Fixed source authorities need not be exposed as Parameters (guide §4.3.1). All 480 Java cases have reviewed dispositions in the regenerable `java_case_review.csv` mapping. Python strict replay passes all 1,350 rows. Fresh Java runs produced 1,144/1,151 main and 197/199 non-printing passes, with only the nine AnnoSys outages; normalized comparison has zero unledgered disagreements. Clean installation of both wheels discovered all 254 Tests and executed seven real records through SingleRecord and MultiRecord APIs. The workbench differential has 900/910 equal Responses plus ten documented upstream Java working-copy discrepancies.*

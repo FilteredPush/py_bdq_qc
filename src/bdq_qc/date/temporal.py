@@ -226,7 +226,9 @@ def _current_year() -> int:
 def validation_year_inrange(
     year: Annotated[str | None, ActedUpon("dwc:year")],
     earliest_valid_date: Annotated[str | None, Parameter("bdqval:earliestValidDate")] = "1582",
-    latest_valid_date: Annotated[str | None, Parameter("bdqval:latestValidDate")] = None,
+    latest_valid_date: Annotated[
+        str | None, Parameter("bdqval:latestValidDate")
+    ] = "{current year}",
 ) -> DQResponse[ComplianceValue]:
     if is_empty(year):
         return _prerequisites("No value provided for dwc:year.")
@@ -236,7 +238,7 @@ def validation_year_inrange(
     lower = _int_or_none(earliest_valid_date if earliest_valid_date is not None else "1582")
     if lower is None:
         return _prerequisites("bdqval:earliestValidDate is not interpretable as an integer.")
-    if latest_valid_date is None:
+    if latest_valid_date is None or latest_valid_date == "{current year}":
         upper: int | None = _current_year()
     else:
         upper = _int_or_none(latest_valid_date)

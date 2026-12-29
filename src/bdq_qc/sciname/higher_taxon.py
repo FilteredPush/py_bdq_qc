@@ -27,11 +27,7 @@ from bdq_qc.ffdq import (
 from .authority import DEFAULT_AUTHORITY, UnsupportedAuthority, found_at_rank, parse_source
 
 _VERSION = "https://rs.tdwg.org/bdqtest/terms/version/{guid}-2026-12-16"
-_TAIL = (
-    ' bdqval:sourceAuthority default = "CatalogOfLife:Latest" {[https://www.catalogueoflife.org/]} '
-    "{API endpoint [https://api.checklistbank.org/dataset/3LR/nameusage/search"
-    "?type=EXACT&content=SCIENTIFIC_NAME&q=]}"
-)
+_SPEC_RANKS = {"phylum": "Phylum", "class": "Class", "order": "Order", "family": "Family"}
 
 
 def found_test(label: str, guid: str, term: str, rank: str, context: Context) -> Callable[..., Any]:
@@ -64,9 +60,10 @@ def found_test(label: str, guid: str, term: str, rank: str, context: Context) ->
         guid=guid,
         version=_VERSION.format(guid=guid),
         specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
-        f"available; INTERNAL_PREREQUISITES_NOT_MET if dwc:{term} is EMPTY; COMPLIANT if the "
-        f"value of dwc:{term} was found as a value at the rank of {rank} by the "
-        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT" + _TAIL,
+        f"available; INTERNAL_PREREQUISITES_NOT_MET if dwc:{term} is bdqval:Empty; COMPLIANT if "
+        f"the value of dwc:{term} is found as a value at the rank of "
+        f"{_SPEC_RANKS.get(rank, rank)} in the "
+        "bdqval:sourceAuthority; otherwise NOT_COMPLIANT",
     )
     def found(
         value: Annotated[str | None, ActedUpon(f"dwc:{term}")],

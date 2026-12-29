@@ -1,0 +1,45 @@
+library,test_class,python_test,disposition
+event_date_qc,DateUtilsTest,tests/test_date_interval.py;tests/test_date_eventdate.py;tests/test_date_construct.py;tests/test_date_numeric.py;tests/test_date_temporal.py,adapted: helper assertions are covered by data-driven date behavior suites
+event_date_qc,DwCEventDQTestDefinitions,tests/test_date_eventdate.py;tests/test_date_amendments.py;tests/test_date_construct.py;tests/test_date_temporal.py;tests/test_date_numeric.py;tests/test_date_consistency.py,adapted: Test behavior is covered by Python domain suites and TG2 rows
+event_date_qc,DwCOtherDateDQTest,tests/test_date_consistency.py;tests/test_date_amendments.py;tests/test_date_temporal.py,adapted: other-date behavior is covered by Python domain suites and TG2 rows
+event_date_qc,DwCOtherDateDQTestDefinitions,tests/test_date_consistency.py;tests/test_date_amendments.py;tests/test_date_temporal.py,adapted: other-date behavior is covered by Python domain suites and TG2 rows
+event_date_qc,DwcEventDQTest,tests/test_date_eventdate.py;tests/test_date_amendments.py;tests/test_date_construct.py;tests/test_date_temporal.py;tests/test_date_numeric.py;tests/test_date_consistency.py,adapted: Test behavior is covered by Python domain suites and TG2 rows
+event_date_qc,LocalDateIntervalTest,tests/test_date_interval.py,adapted: interval behavior is covered by the Python interval suite
+event_date_qc,NumberUtilsTest,tests/test_date_numeric.py,adapted: Java-compatible numeric behavior is covered by the Python numeric suite
+geo_ref_qc,CountryLookupTest,tests/test_georef_country_state.py,adapted: country lookup behavior is covered by recorded-authority Python tests
+geo_ref_qc,DwCGeoRefDQDefinitionsIT,tests/test_georef_space.py;tests/test_georef_spatial.py;tests/test_georef_country_state.py;tests/test_georef_datum.py;tests/test_georef_amendments.py;tests/test_georef_verbatim.py,adapted: spatial behavior is covered by Python domain suites and Java oracle parity data
+geo_ref_qc,DwCGeoRefDQDefinitionsTest,tests/test_georef_space.py;tests/test_georef_spatial.py;tests/test_georef_country_state.py;tests/test_georef_datum.py;tests/test_georef_amendments.py;tests/test_georef_verbatim.py,adapted: spatial behavior is covered by Python domain suites and Java oracle parity data
+geo_ref_qc,DwCGeoRefDQTestTemporary,,excluded: temporary scaffolding superseded by definitions tests and recorded Java oracle parity
+geo_ref_qc,GeoTesterTest,tests/test_geospatial_spike.py;tests/test_georef_spatial.py,adapted: geometry behavior is covered by the geospatial spike and spatial suites
+geo_ref_qc,GeoUtilShapefileTest,tests/test_georef_spatial.py,adapted: shapefile behavior is covered by synthetic data and pinned spatial datasets
+geo_ref_qc,GeoUtilSingletonTest,tests/test_georef_spatial.py,adapted: dataset loading and caching behavior is covered by the Python spatial suite
+geo_ref_qc,GeoUtilsTestIT,tests/test_georef_spatial.py;tests/test_georef_country_state.py,adapted: geographic utility behavior is covered by recorded Python spatial tests
+geo_ref_qc,GeoUtiltsTest,tests/test_georef_spatial.py;tests/test_georef_country_state.py,adapted: geographic utility behavior is covered by recorded Python spatial tests
+geo_ref_qc,GettyLookupTest,tests/test_georef_country_state.py,adapted: Getty lookup behavior is covered by strict recorded-provider tests
+geo_ref_qc,RemoteServiceClientTest,tests/test_providers.py;tests/test_standard_context.py,adapted: HTTP and resilience behavior is covered by fake-transport Python tests
+geo_ref_qc,SharedShapefilesTest,tests/test_georef_spatial.py,adapted: shared shapefile loading is covered by pinned-dataset Python tests
+geo_ref_qc,TGNWebServicesIT,tests/test_georef_country_state.py;tests/test_providers.py,adapted: TGN service behavior is covered by strict recordings and provider tests
+rec_occur_qc,DwCMetadataDQTest,tests/test_metadata_notempty.py;tests/test_metadata_vocabularies.py;tests/test_metadata_vocabularies_2.py;tests/test_metadata_counting.py;tests/test_metadata_annotation.py,adapted: metadata behavior is covered by Python domain suites and TG2 rows
+sci_name_qc,AISandbox,,excluded: experimental sandbox not an authoritative Test case
+sci_name_qc,AuthorshipIPNI_IT,tests/test_sciname_resolution.py;tests/test_sciname_polynomial.py,adapted: authorship behavior is covered offline without live IPNI calls
+sci_name_qc,DwCSciNameDQ_COL_IT,tests/test_sciname_resolution.py;tests/test_sciname_rank_lookup.py;tests/test_source_authorities.py,adapted: name resolution is covered by strict recorded-authority Python tests
+sci_name_qc,DwCSciNameDQ_IT,tests/test_sciname_resolution.py;tests/test_sciname_rank_lookup.py;tests/test_source_authorities.py,adapted: name resolution is covered by strict recorded-authority Python tests
+sci_name_qc,GBIFServiceTestIT,tests/test_sciname_resolution.py;tests/test_source_authorities.py,adapted: GBIF name-service behavior is covered by strict recordings
+sci_name_qc,GNIServiceTest_IT,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: name parsing behavior is covered by the Java parser oracle and Python suites
+sci_name_qc,GbifToCol_IT,tests/test_sciname_resolution.py;tests/test_source_authorities.py,adapted: cross-authority resolution behavior is covered by recorded providers
+sci_name_qc,IRMNGServiceIT,tests/test_source_authorities.py;tests/test_sciname_resolution.py,adapted: IRMNG behavior is covered by strict recorded-provider tests
+sci_name_qc,SciNameUtils_IT,tests/test_sciname_polynomial.py;tests/test_sciname_notempty_identifier.py,adapted: scientific-name utility behavior is covered by Python name suites
+sci_name_qc,ScientificNameComparatorTest,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: name comparison behavior is covered by parser and resolution suites
+sci_name_qc,TaxonTest,tests/test_sciname_resolution.py,adapted: taxon input behavior is covered by the Python resolution suite
+sci_name_qc,TestAuthorNameComparator,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: author comparison behavior is covered by parser and resolution suites
+sci_name_qc,TestAuthorshipVariants,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: authorship variants are covered by parser and resolution suites
+sci_name_qc,TestCOLService,tests/test_sciname_resolution.py;tests/test_source_authorities.py,adapted: Catalogue of Life behavior is covered by strict recordings
+sci_name_qc,TestDwCSciNameDQ,tests/test_sciname_notempty_identifier.py;tests/test_sciname_polynomial.py;tests/test_sciname_rank_lookup.py;tests/test_sciname_resolution.py,adapted: scientific-name Test behavior is covered by Python domain suites and TG2 rows
+sci_name_qc,TestICNafpAuthorNameComparator,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: botanical author comparison is covered by parser and resolution suites
+sci_name_qc,TestICZNAuthorNameComparator,tests/test_sciname_polynomial.py;tests/test_sciname_resolution.py,adapted: zoological author comparison is covered by parser and resolution suites
+sci_name_qc,TestLookupResult,tests/test_sciname_resolution.py,adapted: lookup result handling is covered by the Python resolution suite
+sci_name_qc,TestRFC8141URN,tests/test_sciname_notempty_identifier.py,adapted: URN identifier behavior is covered by the Python identifier suite
+sci_name_qc,TestSciNameUtils,tests/test_sciname_polynomial.py,adapted: scientific-name utility behavior is covered by the Python polynomial suite
+sci_name_qc,TestServiceClientSupport,tests/test_providers.py;tests/test_standard_context.py,adapted: service-client support behavior is covered by fake-transport provider tests
+sci_name_qc,TestServiceResilience,tests/test_providers.py;tests/test_standard_context.py,adapted: resilience behavior is covered by fault-injection provider tests
+sci_name_qc,WoRMSServiceTestIT,tests/test_source_authorities.py;tests/test_sciname_resolution.py;tests/test_georef_spatial.py,adapted: WoRMS behavior is covered by strict recorded-provider tests
