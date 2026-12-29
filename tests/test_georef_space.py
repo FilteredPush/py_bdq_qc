@@ -37,10 +37,6 @@ _LOCATION_JAVA = [
     "decimalLongitude",
     "footprintWKT",
 ]
-_LESS_THAN = (
-    "VALIDATION_MINDEPTH_LESSTHAN_MAXDEPTH",
-    "VALIDATION_MINELEVATION_LESSTHAN_MAXELEVATION",
-)
 _IPNM = ["INTERNAL_PREREQUISITES_NOT_MET", None]
 
 
@@ -72,15 +68,7 @@ def test_recorded_java_results():
         actual = _outcome(_FUNCTIONS[row["op"]](*_python_args(row)))
         if actual != [row["java"][0], row["java"][1]]:
             different.append((row, actual))
-    # Discrepancy: Java reads the maximum of the ordered pair with Double.parseDouble alone, so
-    # 1e2, +5, NaN, Infinity or 5d pass there; here both values use the same strict reading.
-    for row, actual in different:
-        assert row["op"] in _LESS_THAN
-        maximum = row["args"][1]
-        with pytest.raises(ValueError):
-            number.read_number(maximum, "dwc:maximum")
-        assert actual == _IPNM
-    assert different
+    assert not different
 
 
 def test_parameters_default_and_reject_unreadable_values():

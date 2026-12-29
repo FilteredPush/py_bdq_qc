@@ -41,13 +41,6 @@ def _run(row):
     return _elevation(a[0], a[2], a[1])
 
 
-def _ungrouped(value):
-    """Java's NumberFormat inserts thousands separators; the port does not."""
-    if isinstance(value, dict):
-        return {key: text.replace(",", "") for key, text in value.items()}
-    return value
-
-
 def test_recorded_java_results():
     rows = [json.loads(line) for line in _DATA.open(encoding="utf-8")]
     assert len(rows) > 30000
@@ -80,12 +73,9 @@ def test_recorded_java_results():
             )
             assert actual == _NOT_AMENDED, row
             kinds.add("exception")
-        elif actual != java:
-            assert actual[0] == java[0] == "FILLED_IN", row
-            assert actual[1] == _ungrouped(java[1]), row
-            assert actual[1] != java[1]
-            kinds.add("grouping")
-    assert kinds == {"parse-exception", "exception", "grouping"}
+        else:
+            assert actual == java, row
+    assert kinds == {"parse-exception", "exception"}
 
 
 def test_registered_with_the_published_metadata():
@@ -128,8 +118,9 @@ def test_coordinates_exact_strings():
     assert _outcome(f(None, None, None, "10, 200", None, None, None, None)) == _NOT_AMENDED
 
 
-def test_leading_minus_degrees_minutes_is_read_as_java_does():
-    assert vc.parse_verbatim_lat_long("-10 20") == -27.0
+def test_leading_minus_degrees_minutes():
+    assert vc.parse_verbatim_lat_long("-10 20") == pytest.approx(-(10 + 20 / 60))
+    assert vc.parse_verbatim_lat_long("-10°20.5'") == pytest.approx(-(10 + 20.5 / 60))
     assert vc.parse_verbatim_lat_long("10 20") == pytest.approx(10 + 20 / 60)
 
 
@@ -142,7 +133,7 @@ def test_depth_exact_strings():
         "FILLED_IN",
         {"dwc:minimumDepthInMeters": "10", "dwc:maximumDepthInMeters": "10"},
     ]
-    assert _depth("1.1 cm")[1]["dwc:minimumDepthInMeters"] == "0.01100000023841858"
+    assert _depth("1.1 cm")[1]["dwc:minimumDepthInMeters"] == "0.011"
     assert _depth("5000-6000 ft")[1] == {
         "dwc:minimumDepthInMeters": "1524",
         "dwc:maximumDepthInMeters": "1828.8",
@@ -152,6 +143,13 @@ def test_depth_exact_strings():
     assert _depth("x") == _NOT_AMENDED
     assert _depth("1--2m") == _NOT_AMENDED
     assert _depth("")[0] == "INTERNAL_PREREQUISITES_NOT_MET"
+
+
+def test_long_digit_strings_do_not_backtrack():
+    digits = "0123456789" * 50
+    for text in (digits + " xyz", "1-" + digits + " xyz"):
+        assert _depth(text) == _NOT_AMENDED
+        assert _elevation(text) == _NOT_AMENDED
 
 
 def test_elevation_exact_strings():

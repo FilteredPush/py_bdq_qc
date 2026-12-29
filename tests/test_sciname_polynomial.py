@@ -90,7 +90,7 @@ def test_polynomial_examples(args, status, result):
     assert response.result is result
 
 
-def test_unparsable_name_is_not_compliant_unlike_java():
+def test_unparsable_name_is_not_compliant():
     response = polynomial.validation_polynomial_consistent("(Abies alba", None, "alba", None)
     assert response.result is ComplianceValue.NOT_COMPLIANT
     assert response.comment == "Unable to parse dwc:scientificName."

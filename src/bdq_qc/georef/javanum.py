@@ -3,8 +3,7 @@
 The verbatim coordinate, depth and elevation Tests of ``DwCGeoRefDQ`` read numbers with
 ``Double.parseDouble`` and ``Float.parseFloat`` and write them with ``Double.toString`` and a
 ``NumberFormat`` of at most eight fraction digits. Their exact decimal strings, including the
-digits that come from single-precision reading (``Float.parseFloat("1.1") / 100d`` is
-``0.01100000023841858``), are part of the recorded behavior, so they are reproduced here with
+digits, are part of the recorded behavior, so they are reproduced here with
 integer and ``decimal`` arithmetic rather than Python's float formatting.
 """
 
@@ -110,8 +109,7 @@ def _digits(number: float) -> tuple[str, int]:
 def java_number_format(number: float) -> str:
     """``NumberFormat`` with at most eight fraction digits and no grouping separators.
 
-    Rounds half to even. Java's default instance also groups thousands with the default locale's
-    separator (``1,524.0`` in English); that is not reproduced (see the Step 14 discrepancies).
+    Rounds half to even. Java formats with ``Locale.ROOT`` and grouping off (geo_ref_qc#13).
     """
     if math.isnan(number):
         return "NaN"

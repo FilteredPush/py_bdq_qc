@@ -40,11 +40,7 @@ def test_recorded_java_results():
     kinds = set()
     for row, actual in different:
         op, java = row["op"], row["java"]
-        if op == "VALIDATION_COUNTRYCODE_STANDARD":
-            # Java's list has the typo "TLa" for Timor-Leste.
-            assert row["args"] == ["TL"] and actual == _COMPLIANT
-            kinds.add("TL")
-        elif op == "AMENDMENT_GEODETICDATUM_STANDARDIZED":
+        if op == "AMENDMENT_GEODETICDATUM_STANDARDIZED":
             # Java's branch for a bare 4326 compares to the literal "^4326$" and is never taken.
             assert row["args"] == ["^4326$"] and actual == ["NOT_AMENDED", None]
             kinds.add("4326")
@@ -54,13 +50,15 @@ def test_recorded_java_results():
             assert actual[1] == {"dwc:geodeticDatum": "EPSG:4326"}
             assert java[0] in ("EXCEPTION", "AMENDED")
             kinds.add("shift")
-    assert kinds == {"TL", "4326", "shift"}
+    assert kinds == {"4326", "shift"}
 
 
 def test_country_code():
     f = country.validation_countrycode_standard
     assert _outcome(f("ZZ")) == _COMPLIANT
     assert _outcome(f("XZ")) == _COMPLIANT
+    assert _outcome(f("TL")) == _COMPLIANT
+    assert _outcome(f("TLa")) == _NOT_COMPLIANT
     assert _outcome(f("us")) == _NOT_COMPLIANT
     assert _outcome(f(" US")) == _NOT_COMPLIANT
     assert _outcome(f(" ")) == _IPNM

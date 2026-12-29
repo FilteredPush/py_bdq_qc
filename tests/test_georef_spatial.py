@@ -141,6 +141,14 @@ def test_missing_data_is_external_prerequisites(tmp_path, monkeypatch):
     geodata.clear_cache()
 
 
+def test_centerofcountry_default_buffer_is_5000_metres():
+    assert space_consistency._buffer_km(None, space_consistency._CENTROID_BUFFER) == 5.0
+    assert space_consistency._buffer_km("", space_consistency._CENTROID_BUFFER) == 5.0
+    assert space_consistency._buffer_km("x", space_consistency._CENTROID_BUFFER) == 5.0
+    assert space_consistency._buffer_km("3000", space_consistency._CENTROID_BUFFER) == 3.0
+    assert space_consistency._buffer_km(None) == 3.0
+
+
 def test_invalid_authority_is_external_before_anything_else():
     assert _outcome(_COUNTRY(None, None, None, None, "https://invalid/invalidservice")) == [
         "EXTERNAL_PREREQUISITES_NOT_MET",

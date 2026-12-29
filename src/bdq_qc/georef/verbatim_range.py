@@ -3,13 +3,14 @@
 Java reference: ``DwCGeoRefDQ.amendmentMindepthMaxdepthFromVerbatim`` and
 ``amendmentMinelevationMaxelevationFromVerbatim``. The patterns, the clean-up of the matched text
 and the number writing (``Double.toString`` for single values, a ``NumberFormat`` of at most eight
-fraction digits for ranges, single-precision reading for metre ranges and centimetres) are ported
+fraction digits and no grouping for ranges) are ported
 branch by branch, including their quirks; see the Step 14 discrepancies in
 ``IMPLEMENTATION_PLAN.md``. Where the Java code throws, the Test reports NOT_AMENDED.
 """
 
 import re
 from collections.abc import Callable
+from decimal import Decimal
 from typing import Annotated
 
 from bdq_qc.ffdq import (
@@ -25,7 +26,6 @@ from bdq_qc.georef.javanum import (
     java_double_string,
     java_number_format,
     parse_double,
-    parse_float,
 )
 from bdq_qc.georef.verbatim_coordinates import java_split
 
@@ -37,7 +37,7 @@ _FEET_TO_METERS = 0.3048
 _YARDS_TO_METERS = 0.9144
 _MILES_TO_METERS = 1609.344
 
-_NUMBER = r"[0-9]+([.]{0,1}[0-9]*){0,1}"
+_NUMBER = r"[0-9]+([.][0-9]*){0,1}"
 _METERS = r"(m|m[.]|[mM](eter(s){0,1}))"
 _FATHOMS = r"([fF]tm|[fF]ms|[fF]ms" + _DOT + r"|[fF]ath(om){0,1}s{0,1}){1}"
 _FEET = r"([fF]eet|[Ff]oot|[fF]t[.]{0,1}){1}"
@@ -105,8 +105,8 @@ class _Parser:
     def float_range(self, cleaned: str) -> AmendmentValue:
         """A range read with single precision whose digits are written back unchanged."""
         bits = java_split(cleaned, "-")
-        minimum = parse_float(bits[0])
-        maximum = parse_float(bits[1]) if len(bits) > 1 else minimum
+        minimum = parse_double(bits[0])
+        maximum = parse_double(bits[1]) if len(bits) > 1 else minimum
         return self.ordered_text(bits, minimum, maximum, str)
 
     def converted_single(self, simplified: str, remove: str, factor: float) -> AmendmentValue:
@@ -171,7 +171,7 @@ def interpret_depth(verbatim_depth: str) -> tuple[AmendmentValue, str] | None:
         return parser.float_range(cleaned), "a depth range in meters"
     if patterns["centimeters"].fullmatch(simplified):
         cleaned = _strip_point(_java_trim(re.sub("[ cm]+", "", simplified)))
-        meters = java_double_string(parse_float(cleaned) / 100.0)
+        meters = java_double_string(float(Decimal(cleaned).scaleb(-2)))
         return parser.equal(meters), "a depth range in cm"
     if patterns["fathoms"].fullmatch(simplified):
         return (

@@ -63,7 +63,7 @@ _SECONDS_NEGATIVE_PARTS = re.compile(
     r"[-]{0,1}([0-9]{1,3})[ °d]+([0-9]{1,2})[' ]+([0-9]{1,2}([.][0-9]+){0,1})[\"SsWw ]*"
 )
 _DEGREE_SEPARATOR = re.compile("[ °d]")
-_DEGREE_PREFIX = re.compile("^[0-9]{1,3}[ °d]+")
+_DEGREE_PREFIX = re.compile("^-?[0-9]{1,3}[ °d]+")
 _REMOVE_POSITIVE = re.compile("[NnEe °d]")
 _REMOVE_NEGATIVE = re.compile("[-SsWw °d]")
 _REMOVE_POSITIVE_MINUTES = re.compile("[NnEe °d']")
@@ -103,8 +103,6 @@ def parse_verbatim_lat_long(text: str | None) -> float | None:
         value = degrees + (minutes / 60.0)
         return _checked(value, 180.0, "Nn", 90.0, text, True)
     if _MINUTES_NEGATIVE.fullmatch(text):
-        # A leading minus stops the prefix pattern matching, so the minutes part still holds the
-        # degrees (-10 20 reads as 10 + 1020/60).
         degrees = float(_REMOVE_NEGATIVE_MINUTES.sub("", _DEGREE_SEPARATOR.split(text)[0]))
         minutes = float(_REMOVE_NEGATIVE_MINUTES.sub("", _DEGREE_PREFIX.sub("", text, count=1)))
         value = -(degrees + (minutes / 60.0))

@@ -41,6 +41,7 @@ _COUNTRY_AUTHORITY = "10m-admin-1 boundaries UNION with Exclusive Economic Zones
 _STATE_AUTHORITY = "10m-admin-1 boundaries"
 _CENTROID_AUTHORITY = "GBIF Catalogue of Country Centroides"
 _DEFAULT_BUFFER = "3000"
+_CENTROID_BUFFER = "5000"
 _STATE_FIELDS = ("name", "name_alt", "name_local", "gn_name", "gns_name")
 _STATE_PREFIX_FIELDS = ("woe_label", "woe_name")
 
@@ -62,12 +63,13 @@ def _authority(text: str | None, default: str) -> Authority | None:
     return parse_authority(default if text is None or is_empty(text) else text)
 
 
-def _buffer_km(text: str | None) -> float:
-    """Java's buffer in kilometres: the parsed metres / 1000, 3 km where unreadable."""
+def _buffer_km(text: str | None, default: str = _DEFAULT_BUFFER) -> float:
+    """The buffer in kilometres: the parsed metres / 1000; the default where empty, and the
+    default's value where unreadable."""
     try:
-        return parse_double(_DEFAULT_BUFFER if text is None or is_empty(text) else text) / 1000.0
+        return parse_double(default if text is None or is_empty(text) else text) / 1000.0
     except ValueError:
-        return 3.0
+        return float(default) / 1000.0
 
 
 def _unavailable(error: ServiceUnavailable) -> DQResponse[Any]:
@@ -239,7 +241,7 @@ def issue_coordinates_centerofcountry(
     authority = _authority(source_authority, _CENTROID_AUTHORITY)
     if authority is None:
         return _external("Invalid bdqval:sourceAuthority.")
-    buffer_km = _buffer_km(spatial_buffer_in_meters)
+    buffer_km = _buffer_km(spatial_buffer_in_meters, _CENTROID_BUFFER)
     if is_empty(decimal_latitude):
         return _internal("dwc:decimalLatitude is empty.")
     if is_empty(decimal_longitude):
