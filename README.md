@@ -6,13 +6,30 @@ FilteredPush event date, scientific name, georeferencing, and
 record/occurrence quality libraries. The registry contains all 110
 SingleRecord Tests and all 144 MultiRecord Measures (254 of 254).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810797.svg)](https://doi.org/10.5281/zenodo.25810797)
+[![PyPI](https://img.shields.io/pypi/v/py-bdq-qc.svg)](https://pypi.org/project/py-bdq-qc/)
+
+The DOI is the Zenodo concept DOI, which always resolves to the latest release;
+each release also has its own version DOI.
+
 ## Installation
 
-Requires Python 3.10 or later. Until the first PyPI release, install from a
-checkout, preferably in a virtual environment. For a complete installation,
-including the spatial Tests and their mandatory local datasets:
+Requires Python 3.10 or later. Install from [PyPI](https://pypi.org/project/py-bdq-qc/),
+preferably in a virtual environment. For a complete installation, including the
+spatial Tests and their mandatory local datasets:
 
 ```sh
+python -m venv .venv && . .venv/bin/activate
+python -m pip install 'py-bdq-qc[geo,rdf]'
+bdq-qc-data fetch
+bdq-qc-data status
+```
+
+To work on the library, or to run the Tests from a source tree, install from a
+checkout instead:
+
+```sh
+git clone https://github.com/FilteredPush/py_bdq_qc.git && cd py_bdq_qc
 python -m venv .venv && . .venv/bin/activate
 python -m pip install -e '.[test,geo,rdf]'
 bdq-qc-data fetch
