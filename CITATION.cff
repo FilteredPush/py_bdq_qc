@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 title: "py_bdq_qc"
 type: software
-abstract: "A Python implementation of the TDWG Biodiversity Data Quality (BDQ) Tests: all 110 SingleRecord Tests and 144 MultiRecord Measures, with a registry, typed Responses and source-authority providers, validated against the BDQ validation data."
+abstract: "A Python implementation of the TDWG Biodiversity Data Quality (BDQ) Tests: all 110 SingleRecord Tests and 144 MultiRecord Measures, with a registry, typed Responses and source-authority providers, validated against the BDQ validation data. Developed with the assistance of generative AI tools (Claude Sonnet 5.5, Kimi K3.1 Pro, GPT-6 Luna and Claude Opus 5.5, through GitHub Copilot) under the direction and review of the authors; correctness is established by the BDQ validation data and the test suites."
 authors:
   - family-names: Morris
     given-names: Paul J.
