@@ -7,6 +7,8 @@ Java reference: ``DwCGeoRefDQ.amendmentCountrycodeFromCoordinates`` and
 discrepancies recorded in ``IMPLEMENTATION_PLAN.md`` (Step 16b).
 """
 
+import dataclasses
+import math
 import re
 from typing import Annotated
 
@@ -59,62 +61,80 @@ def _authority(text: str | None) -> Authority | None:
     return parse_authority(_AUTHORITY if text is None or is_empty(text) else text)
 
 
-def country_for_point(
-    layer: geodata.Layer, latitude: str | None, longitude: str | None
-) -> str | None:
-    """``GEOUtil.getCountryForPoint``: the one sovereign (alpha-3) of the point, else None.
+HIGH_SEAS_DISTANCE_M = 370400.0
 
-    Java writes the two texts, unparsed, into an ECQL ``POINT``; a text ECQL cannot read finds
-    nothing. A point on several features finds a country only if they all name the same
-    sovereign and none is a joint area (``ISO_SOV2`` is set).
+
+@dataclasses.dataclass(frozen=True)
+class CountryForPoint:
+    """The country a point is attributed to: ``code3``, or high seas, or why neither."""
+
+    code3: str | None = None
+    high_seas: bool = False
+    comment: str | None = None
+
+
+def country_for_point(layer: geodata.Layer, latitude: float, longitude: float) -> CountryForPoint:
+    """``GEOUtil.getCountryForPoint``: the single sovereign (alpha-3) the point is attributable to.
+
+    Each containing polygon has the code of ``ISO_SOV1``, or, where that is -99, the code looked
+    up from ``SOVEREIGNT``; a polygon whose code cannot be found makes the point unattributable.
+    Land wins: if any containing polygon is land (``SOVEREIGNT`` is set) only the land polygons
+    count, sea polygons (shared or not) are ignored. Among sea polygons only, one with an
+    ``ISO_SOV2`` makes the point unattributable. The codes must then all agree. A point in no
+    polygon is in the high seas only if it is 200 nautical miles or more from the land of
+    ``ne_10m_land`` and ``ne_10m_minor_islands``.
     """
-    try:
-        found = layer.containing(*geodata.ecql_point(longitude, latitude))
-    except CqlError:
-        return None
-    records = [layer.records[index] for index in found]
+    records = [layer.records[index] for index in layer.containing(longitude, latitude)]
     if not records:
-        return None
-    if any(not _is_blank(record.get("ISO_SOV2")) for record in records):
-        return None
-    first = records[0]["ISO_SOV1"]
-    if len(records) > 1:
-        return first if all(record["ISO_SOV1"] == first for record in records) else None
-    if first == "-99":
-        # A sovereign without an ISO code in the dataset: name it from the sovereignty text
-        matched = countrylookup.lookup_code3(records[0].get("SOVEREIGNT"))
-        return matched if matched is not None else first
-    return str(first)
+        if _farther_from_land(latitude, longitude, HIGH_SEAS_DISTANCE_M):
+            return CountryForPoint(high_seas=True)
+        return CountryForPoint(
+            comment="The coordinate lies in no boundary, but within 200 nautical miles of land."
+        )
+    land = [record for record in records if not _is_blank(record.get("SOVEREIGNT"))]
+    chosen = land or records
+    code: str | None = None
+    for record in chosen:
+        if not land and not _is_blank(record.get("ISO_SOV2")):
+            return CountryForPoint(
+                comment="The coordinate lies in a boundary shared by more than one country."
+            )
+        record_code = record.get("ISO_SOV1")
+        if record_code == "-99":
+            record_code = countrylookup.lookup_code3(record.get("SOVEREIGNT"))
+        if record_code is None:
+            return CountryForPoint(
+                comment="No country code could be found for the sovereign "
+                f"[{record.get('SOVEREIGNT')}] of the boundary containing the coordinate."
+            )
+        if code is None:
+            code = str(record_code)
+        elif code != record_code:
+            return CountryForPoint(
+                comment="The coordinate lies in the boundaries of more than one country."
+            )
+    return CountryForPoint(code3=code)
+
+
+def _farther_from_land(latitude: float, longitude: float, distance_m: float) -> bool:
+    """Is the point off land and at least ``distance_m`` (geodesic) from all of it?"""
+    land: list[object] = []
+    for name in (geodata.LAND, geodata.MINOR_ISLANDS):
+        land.extend(geometry for geometry in geodata.layer(name).geometries if geometry is not None)
+    return not geodata.within_geodesic(land, longitude, latitude, math.nextafter(distance_m, 0.0))
 
 
 def _is_blank(value: str | None) -> bool:
     return value is None or value.strip(_JAVA_BLANKS) == ""
 
 
-def is_high_seas(layer: geodata.Layer, latitude: str | None, longitude: str | None) -> bool:
-    """``GEOUtil.isHighSeas``: valid coordinates that no country or EEZ contains."""
-    if latitude is None or longitude is None or is_empty(latitude) or is_empty(longitude):
-        return False
-    try:
-        lat = parse_double(latitude)
-        lon = parse_double(longitude)
-    except ValueError:
-        return False
-    if lat < -90 or lat > 90 or lon < -180 or lon > 180:
-        return False
-    try:
-        return not layer.containing(*geodata.ecql_point(longitude, latitude))
-    except CqlError:
-        return False
-
-
 def near_country_plus_eez(
     layer: geodata.Layer, country_code3: str, latitude: float, longitude: float, distance_km: float
 ) -> bool:
-    """``GEOUtil.isPointNearCountryPlusEEZ``: ``ISO_SOV1 ILIKE`` the code and ``DWITHIN``."""
+    """``GEOUtil.isPointNearCountryPlusEEZ``: ``ISO_SOV1 ILIKE`` the code, geodesic distance."""
     try:
         among = layer.matching([("ISO_SOV1", escape_like(country_code3))])
-        return layer.near(longitude, latitude, geodata.degrees(distance_km), among)
+        return layer.near_geodesic(longitude, latitude, distance_km * 1000.0, among)
     except (CqlError, ValueError):
         return False
 
@@ -123,7 +143,7 @@ def near_country_plus_eez(
     label="AMENDMENT_COUNTRYCODE_FROM_COORDINATES",
     guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae",
     version=_VERSION.format(guid="8c5fe9c9-4ba9-49ef-b15a-9ccd0424e6ae", date="2026-11-21"),
-    datasets=(geodata.COUNTRIES_AND_EEZ,),
+    datasets=(geodata.COUNTRIES_AND_EEZ, geodata.LAND, geodata.MINOR_ISLANDS),
     specification="EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not "
     "available; INTERNAL_PREREQUISITES_NOT_MET if either dwc:decimalLatitude "
     "or dwc:decimalLongitude is bdqval:Empty, or if dwc:countryCode is "
@@ -141,10 +161,17 @@ def amendment_countrycode_from_coordinates(
     ] = "10m-admin-1 boundaries UNION with Exclusive Economic Zones",
 ) -> DQResponse[AmendmentValue]:
     internal = ResultState.INTERNAL_PREREQUISITES_NOT_MET
-    if _authority(source_authority) is None:
+    authority = _authority(source_authority)
+    if authority is None:
         return _no_amendment(
             ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
             "Error with specified Source Authority: Invalid Source Authority",
+        )
+    if authority != parse_authority(_AUTHORITY):
+        return _no_amendment(
+            ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
+            "Error with specified Source Authority: Unsupported sourceAuthority: "
+            f"[{source_authority}]",
         )
     if not is_empty(country_code):
         return _no_amendment(internal, "Not altering existing countryCode value.")
@@ -158,17 +185,29 @@ def amendment_countrycode_from_coordinates(
             internal,
             "No value supplied for dwc:decimalLongitude, unable to propose a dwc:countryCode .",
         )
-    try:
-        layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
-    except ServiceUnavailable as error:
-        return _unavailable(error)
     where = (
         f"the coordinate specified by dwc:decimalLatitude [{decimal_latitude}], "
         f"dwc:decimalLongitude [{decimal_longitude}]."
     )
-    code3 = country_for_point(layer, decimal_latitude, decimal_longitude)
-    if code3 is None:
-        if is_high_seas(layer, decimal_latitude, decimal_longitude):
+    try:
+        lat = parse_double(decimal_latitude.strip(_JAVA_BLANKS))
+        lon = parse_double(decimal_longitude.strip(_JAVA_BLANKS))
+    except ValueError:
+        lat = lon = math.nan
+    if not (abs(lat) <= 90.0 and abs(lon) <= 180.0):
+        return _no_amendment(
+            ResultState.NOT_AMENDED,
+            f"The values of dwc:decimalLatitude [{decimal_latitude}] and dwc:decimalLongitude "
+            f"[{decimal_longitude}] are not a valid coordinate, unable to propose a "
+            "dwc:countryCode.",
+        )
+    try:
+        layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
+        found = country_for_point(layer, lat, lon)
+    except ServiceUnavailable as error:
+        return _unavailable(error)
+    if found.code3 is None:
+        if found.high_seas:
             return DQResponse(
                 ResultState.FILLED_IN,
                 {"dwc:countryCode": "XZ"},
@@ -176,14 +215,15 @@ def amendment_countrycode_from_coordinates(
                 f"contains {where}",
             )
         return _no_amendment(
-            ResultState.NOT_AMENDED, f"No unique dwc:contryCode found containing {where}"
+            ResultState.NOT_AMENDED,
+            f"No unique dwc:countryCode found containing {where} {found.comment}",
         )
-    code2 = countrylookup.lookup_code2(code3)
+    code2 = countrylookup.lookup_code2(found.code3)
     if code2 is None:
         return _no_amendment(
             ResultState.NOT_AMENDED,
-            "Error finding dwc:contryCode in ISO 2 letter form from 3 letter form "
-            f"[{code3}] found containing {where}",
+            "Error finding dwc:countryCode in ISO 2 letter form from 3 letter form "
+            f"[{found.code3}] found containing {where}",
         )
     return DQResponse(
         ResultState.FILLED_IN,

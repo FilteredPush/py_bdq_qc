@@ -253,6 +253,13 @@ class Layer:
             return False
         return bool(shapely.dwithin(geoms, point, degrees).any())
 
+    def near_geodesic(
+        self, longitude: float, latitude: float, distance_m: float, among: list[int]
+    ) -> bool:
+        """Is the point on, or within a geodesic (WGS84) distance of, a geometry of ``among``?"""
+        geoms = [self.geometries[i] for i in among if self.geometries[i] is not None]
+        return within_geodesic(geoms, longitude, latitude, distance_m)
+
     def containing(self, longitude: float, latitude: float) -> list[int]:
         """Indices of the records whose geometry contains the point (``CONTAINS``).
 
@@ -318,6 +325,79 @@ def clear_cache() -> None:
 
 def degrees(distance_km: float) -> float:
     return distance_km / KM_PER_DEGREE
+
+
+_POLAR_RADIUS_M = 6356752.0
+_METERS_PER_DEGREE_LATITUDE = 110500.0
+_SEGMENT_DEGREES = 0.1
+
+
+def _window(longitude: float, latitude: float, distance_m: float) -> tuple[float, float]:
+    """Half-widths in degrees (latitude, longitude) of a window holding everything within range."""
+    half_lat = distance_m / _METERS_PER_DEGREE_LATITUDE + 0.1
+    extreme = min(abs(latitude) + half_lat, 90.0)
+    if extreme >= 89.0:
+        return half_lat, 180.0
+    half_lon = (
+        math.degrees(distance_m / (_POLAR_RADIUS_M * math.cos(math.radians(extreme)))) * 1.05 + 0.1
+    )
+    return half_lat, min(half_lon, 180.0)
+
+
+def within_geodesic(
+    geometries: Sequence[Any], longitude: float, latitude: float, distance_m: float
+) -> bool:
+    """Is the point on or within ``distance_m`` metres (geodesic, WGS84) of any geometry?
+
+    Distances are the same in every direction, and wrap at the antimeridian and over the poles.
+    A point on a boundary is within any distance (zero too); a negative distance matches nothing.
+    The geometries are in longitude and latitude. Those near the point are clipped to a window
+    around it, their segments cut to 0.1 degrees and projected into an azimuthal equidistant
+    plane centred on the point, where the distance to the point is the geodesic distance.
+    """
+    import numpy as np
+    import shapely
+
+    if not all(math.isfinite(value) for value in (longitude, latitude, distance_m)):
+        raise CqlError("NaN and Infinity are not numbers")
+    geoms = [g for g in geometries if g is not None]
+    if not geoms:
+        return False
+    point = shapely.Point(longitude, latitude)
+    if bool(shapely.intersects(geoms, point).any()):
+        return True
+    if distance_m <= 0 or not (abs(latitude) <= 90.0 and abs(longitude) <= 180.0):
+        return False
+    try:
+        from pyproj import Transformer
+    except ImportError as error:  # pragma: no cover - declared in the geo extra
+        raise ServiceUnavailable("pyproj is needed for geodesic distances") from error
+    half_lat, half_lon = _window(longitude, latitude, distance_m)
+    transformer = Transformer.from_crs(
+        "EPSG:4326",
+        f"+proj=aeqd +lat_0={latitude!r} +lon_0={longitude!r} +x_0=0 +y_0=0 +ellps=WGS84 +units=m",
+        always_xy=True,
+    )
+    shifts = (-360.0, 0.0, 360.0) if half_lon < 180.0 else (0.0,)
+    ymin, ymax = max(latitude - half_lat, -90.0), min(latitude + half_lat, 90.0)
+    origin = shapely.Point(0.0, 0.0)
+    tree = shapely.STRtree(geoms)
+    for shift in shifts:
+        xmin, xmax = longitude - half_lon + shift, longitude + half_lon + shift
+        if half_lon >= 180.0:
+            xmin, xmax = -180.0, 180.0
+        window = shapely.box(xmin, ymin, xmax, ymax)
+        for index in np.atleast_1d(tree.query(window)):
+            clipped = shapely.clip_by_rect(geoms[int(index)], xmin, ymin, xmax, ymax)
+            if clipped.is_empty:
+                continue
+            cut = shapely.segmentize(clipped, _SEGMENT_DEGREES)
+            projected = shapely.transform(
+                cut, lambda xy: np.column_stack(transformer.transform(xy[:, 0], xy[:, 1]))
+            )
+            if shapely.distance(origin, projected) <= distance_m:
+                return True
+    return False
 
 
 ATTRIBUTION = """\

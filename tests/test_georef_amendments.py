@@ -15,8 +15,10 @@ import pytest
 
 from bdq_qc.ffdq import ResultState
 from bdq_qc.georef import geodata, space_amendments
+from bdq_qc.georef.javanum import parse_double
 
 _DATA = Path(__file__).parent / "data" / "coordinate_amendment_java_parity.jsonl"
+_BLANKS = "".join(map(chr, range(0x21)))
 _FROM = space_amendments.amendment_countrycode_from_coordinates
 _TRANSPOSED = space_amendments.amendment_coordinates_transposed
 
@@ -31,6 +33,21 @@ def data():
     if not geodata.is_available():
         pytest.skip("the spatial datasets are not fetched (bdq-qc-data fetch)")
     return geodata.data_dir()
+
+
+def _country(layer, latitude, longitude):
+    """The alpha-3 code, XZ for the high seas, or None, for coordinates as texts (the oracle's)."""
+    if latitude is None or longitude is None:
+        return None
+    try:
+        lat = parse_double(latitude.strip(_BLANKS))
+        lon = parse_double(longitude.strip(_BLANKS))
+    except ValueError:
+        return None
+    if not (abs(lat) <= 90.0 and abs(lon) <= 180.0):
+        return None
+    found = space_amendments.country_for_point(layer, lat, lon)
+    return "XZ" if found.high_seas else found.code3
 
 
 def _rows():
@@ -48,7 +65,7 @@ def _java(row):
 def test_amendments_match_java(data):
     rows = _rows()
     ops = {row["op"] for row in rows}
-    assert ops == {"FROMCOORDINATES", "TRANSPOSED", "COUNTRYFORPOINT", "HIGHSEAS", "NEARCOUNTRY"}
+    assert ops == {"FROMCOORDINATES", "TRANSPOSED", "COUNTRYFORPOINT", "NEARCOUNTRY"}
     layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
     wrong = []
     counts = {}
@@ -59,9 +76,7 @@ def test_amendments_match_java(data):
         elif op == "TRANSPOSED":
             got = _outcome(_TRANSPOSED(*args))
         elif op == "COUNTRYFORPOINT":
-            got = ["STRING", space_amendments.country_for_point(layer, *args)]
-        elif op == "HIGHSEAS":
-            got = ["BOOLEAN", str(space_amendments.is_high_seas(layer, *args)).lower()]
+            got = ["STRING", _country(layer, *args)]
         else:
             code, lat, lon, km = args
             near = space_amendments.near_country_plus_eez(
@@ -184,40 +199,109 @@ def _layer(*features):
     return geodata.Layer(records, [shapely.box(*box) for _, box in features])
 
 
-def test_country_for_point_rules_over_a_synthetic_layer():
+def test_country_for_point_rules_over_a_synthetic_layer(monkeypatch):
     land = {"ISO_SOV1": "AAA", "ISO_SOV2": None, "SOVEREIGNT": "Aland"}
-    same = {"ISO_SOV1": "AAA", "ISO_SOV2": None, "SOVEREIGNT": None}
+    sea = {"ISO_SOV1": "AAA", "ISO_SOV2": None, "SOVEREIGNT": None}
+    other_sea = {"ISO_SOV1": "BBB", "ISO_SOV2": " ", "SOVEREIGNT": None}
     joint = {"ISO_SOV1": "AAA", "ISO_SOV2": "BBB", "SOVEREIGNT": None}
-    other = {"ISO_SOV1": "BBB", "ISO_SOV2": " ", "SOVEREIGNT": None}
+    other_land = {"ISO_SOV1": "BBB", "ISO_SOV2": None, "SOVEREIGNT": "Bland"}
     nameless = {"ISO_SOV1": "-99", "ISO_SOV2": None, "SOVEREIGNT": "Australia"}
+    nameless_sea = {"ISO_SOV1": "-99", "ISO_SOV2": None, "SOVEREIGNT": None}
     unknown = {"ISO_SOV1": "-99", "ISO_SOV2": None, "SOVEREIGNT": "Nowhere"}
     layer = _layer(
         (land, (0, 0, 10, 10)),
-        (same, (5, 0, 15, 10)),  # overlaps the first: the same sovereign
-        (other, (14, 0, 20, 10)),  # overlaps the second: two sovereigns
+        (sea, (5, 0, 15, 10)),  # overlaps the land: the same sovereign
+        (other_sea, (14, 0, 20, 10)),  # overlaps the sea: two sovereigns
         (joint, (30, 0, 40, 10)),  # a joint regime
         (nameless, (50, 0, 60, 10)),
         (unknown, (70, 0, 80, 10)),
+        (joint, (0, 20, 10, 30)),  # a joint regime over land of another country: land wins
+        (other_land, (0, 20, 10, 30)),
+        (nameless_sea, (50, 20, 60, 30)),  # no code, no sovereign: not attributable
+        (land, (0, 40, 10, 50)),  # land of two countries: not attributable
+        (other_land, (5, 40, 15, 50)),
     )
+    monkeypatch.setattr(space_amendments, "_farther_from_land", lambda lat, lon, metres: lat > 80)
     find = space_amendments.country_for_point
-    assert find(layer, "5", "2") == "AAA"
-    assert find(layer, "5", "12") == "AAA"
-    assert find(layer, "5", "17") == "BBB"
-    assert find(layer, "5", "14.5") is None  # AAA and BBB
-    assert find(layer, "5", "35") is None
-    assert find(layer, "5", "55") == "AUS"  # the "-99" sovereign is named by its sovereignty
-    assert find(layer, "5", "75") == "-99"
-    assert find(layer, "5", "100") is None
-    assert find(layer, "5", "0") is None  # on the boundary of a box: not contained
-    assert find(layer, "+5", "2") is None  # ECQL does not read a plus sign
-    assert find(layer, "5d", "2") is None
-    high_seas = space_amendments.is_high_seas
-    assert high_seas(layer, "5", "100")
-    assert not high_seas(layer, "5", "2")
-    assert not high_seas(layer, "91", "100")  # out of range
-    assert not high_seas(layer, "5d", "100")  # Java reads it, ECQL does not
-    assert not high_seas(layer, "NaN", "100")
-    assert not high_seas(layer, "", "100")
+    assert find(layer, 5, 2).code3 == "AAA"
+    assert find(layer, 5, 12).code3 == "AAA"
+    assert find(layer, 5, 17).code3 == "BBB"
+    assert find(layer, 5, 14.5).code3 is None  # sea of AAA and BBB
+    assert find(layer, 5, 35).code3 is None  # joint sea
+    assert find(layer, 5, 55).code3 == "AUS"  # the "-99" sovereign is named by its sovereignty
+    assert find(layer, 5, 75).code3 is None  # unresolved
+    assert find(layer, 25, 5).code3 == "BBB"  # land wins over the joint sea
+    assert find(layer, 25, 55).code3 is None
+    assert find(layer, 45, 7).code3 is None  # two land countries
+    assert find(layer, 5, 0).code3 is None  # on the boundary of a box: not contained
+    in_no_boundary = find(layer, 5, 100)
+    assert not in_no_boundary.high_seas and in_no_boundary.comment
+    assert find(layer, 85, 100).high_seas
+
+
+def test_amendment_rules_with_real_data(data):
+    table = [
+        (59.91, 10.75, "NO"),
+        (47.2, -1.7775, "FR"),
+        (58.2625, 6.425, "NO"),
+        (48.8566, 2.3522, "FR"),
+        (47.2, -5.2, "FR"),
+        (-35.3, 149.13, "AU"),
+        (-12.7856, 45.2774, "FR"),
+        (35.888, -5.316, "ES"),
+        (35.292, -2.938, "ES"),
+        (36.1203, -5.3429, "GI"),
+        (-51.3659, -59.7106, "FK"),
+        (-54.173, -36.6013, "GS"),
+        (43.4955, 146.1585, "RU"),
+        (22.5991, 36.262, "EG"),
+        (31.3997, 34.2966, "PS"),
+        (21.1677, -17.0502, "EH"),
+        (24.7312, -14.8885, "MA"),
+        (-80, 0, "AQ"),
+        (40.0, -60.0, "XZ"),
+        (30.0, -40.0, "XZ"),
+        (-35.0, -120.0, "XZ"),
+        (-38.280937, 72.047790, "XZ"),
+        (35.85, -5.355, None),  # land of two countries
+        (35.2844, 77.1786, None),  # Kashmir
+        (35.85, -5.2988, None),
+        (-52.5, -61.5, None),  # shared waters
+        (48.9, -2.425, None),
+        (59.3125, 5.4125, None),
+        (-67, 0, None),
+        (-57, 0, None),
+    ]
+    wrong = []
+    for lat, lon, expected in table:
+        response = _FROM(str(lat), str(lon), "")
+        got = (response.result or {}).get("dwc:countryCode")
+        if got != expected:
+            wrong.append((lat, lon, expected, got, response.comment))
+    assert not wrong
+
+
+def test_amendment_states():
+    default = "10m-admin-1 boundaries UNION with Exclusive Economic Zones"
+    states = {
+        ("59.91", "10.75", "NO", default): ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+        ("", "10.75", "", default): ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+        ("59.91", "", "", default): ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+        ("59.91", "10.75", "", "GADM"): ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
+        ("59.91", "10.75", "", "10m-admin-1 boundaries"): (
+            ResultState.EXTERNAL_PREREQUISITES_NOT_MET
+        ),
+        ("", "", "", "GADM"): ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
+    }
+    for (lat, lon, code, authority), state in states.items():
+        assert _FROM(lat, lon, code, authority).status is state, (lat, lon, code, authority)
+
+
+@pytest.mark.parametrize("lat", ["x", "0x10", "NaN", "Infinity", "91", "-91"])
+def test_amendment_unreadable_coordinates_are_not_amended(lat):
+    response = _FROM(lat, "10.75", "")
+    assert response.status is ResultState.NOT_AMENDED
+    assert "not a valid coordinate" in response.comment
 
 
 def test_ecql_point_reading():

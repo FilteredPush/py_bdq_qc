@@ -455,3 +455,57 @@ def test_state_unusable_buffer_falls_back_to_default(data, buffer):
 
 def test_state_zero_buffer_is_honoured(data):
     assert _STATE(*_IZMIR, "İstanbul", None, "0").result.value == "NOT_COMPLIANT"
+
+
+def _box(*bounds):
+    shapely = pytest.importorskip("shapely")
+    pytest.importorskip("pyproj")
+    return shapely.box(*bounds)
+
+
+def test_geodesic_buffer_inside_boundary_and_equator():
+    box = _box(10, 10, 20, 20)
+    assert geodata.within_geodesic([box], 15, 15, 0)
+    assert geodata.within_geodesic([box], 10, 15, 0)  # on the boundary
+    assert not geodata.within_geodesic([box], 9.9, 15, 0)
+    assert not geodata.within_geodesic([box], 9.9, 15, -1)
+    equator = _box(10, -5, 20, 5)
+    # a degree of longitude at the equator is 111.3 km
+    assert geodata.within_geodesic([equator], 21, 0, 112000)
+    assert not geodata.within_geodesic([equator], 21, 0, 110000)
+
+
+def test_geodesic_buffer_shrinks_east_west_at_high_latitude():
+    box = _box(10, 78, 20, 80)
+    # five degrees of longitude at 79 N are about 105 km; a planar buffer would need 555 km
+    assert geodata.within_geodesic([box], 25, 79, 110000)
+    assert not geodata.within_geodesic([box], 25, 79, 100000)
+
+
+def test_geodesic_buffer_wraps_the_antimeridian():
+    east = _box(170, -20, 179.8, -10)
+    west = _box(-179.8, -20, -170, -10)
+    # 0.3 degrees across the antimeridian at 15 S: about 32 km
+    assert geodata.within_geodesic([east], -179.9, -15, 40000)
+    assert not geodata.within_geodesic([east], -179.9, -15, 25000)
+    assert geodata.within_geodesic([west], 179.9, -15, 40000)
+    assert not geodata.within_geodesic([west], 179.9, -15, 25000)
+
+
+def test_geodesic_buffer_over_the_pole():
+    box = _box(0, 80, 10, 85)
+    # the shortest path from (180, 85) to the edge at 85 N runs over the pole: about 1111 km
+    assert geodata.within_geodesic([box], 180, 85, 1_200_000)
+    assert not geodata.within_geodesic([box], 180, 85, 1_000_000)
+
+
+def test_geodesic_buffer_of_a_country_plus_eez(data):
+    from bdq_qc.georef import space_amendments
+
+    layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
+    near = space_amendments.near_country_plus_eez
+    # Taveuni, Fiji, whose 180 degree meridian crosses the Fijian EEZ
+    assert near(layer, "FJI", -16.85, 179.99, 3)
+    assert near(layer, "FJI", -16.85, -179.99, 3)
+    assert not near(layer, "FJI", 0.0, 0.0, 3)
+    assert not near(layer, "FJI", 0.0, 0.0, -1)

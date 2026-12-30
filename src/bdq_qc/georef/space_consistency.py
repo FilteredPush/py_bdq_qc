@@ -145,7 +145,7 @@ def validation_coordinatescountrycode_consistent(
         return _unavailable(error)
     try:
         among = layer.matching([("ISO_SOV1", escape_like(code3))])
-        near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
+        near = layer.near_geodesic(longitude, latitude, buffer_km * 1000.0, among)
     except CqlError:
         near = False
     except ValueError as error:
