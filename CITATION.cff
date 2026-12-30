@@ -19,3 +19,46 @@ keywords:
   - BDQ
   - FFDQ
   - Darwin Core
+references:
+  - type: software
+    title: "geo_ref_qc: FilteredPush Java implementation of the BDQ georeference quality tests (all versions)"
+    authors:
+      - family-names: Morris
+        given-names: Paul J.
+      - family-names: Lowery
+        given-names: David
+      - family-names: Wieczorek
+        given-names: John
+    doi: "10.5281/zenodo.14064324"
+    repository-code: "https://github.com/FilteredPush/geo_ref_qc"
+    license: Apache-2.0
+  - type: software
+    title: "sci_name_qc: FilteredPush Java implementation of the BDQ scientific name quality tests (all versions)"
+    authors:
+      - family-names: Morris
+        given-names: Paul J.
+      - family-names: Dou
+        given-names: Lei
+    doi: "10.5281/zenodo.7026712"
+    repository-code: "https://github.com/FilteredPush/sci_name_qc"
+    license: Apache-2.0
+  - type: software
+    title: "event_date_qc: FilteredPush Java implementation of the BDQ event date quality tests (all versions)"
+    authors:
+      - family-names: Morris
+        given-names: Paul J.
+      - family-names: Lowery
+        given-names: David
+      - family-names: Johaadien
+        given-names: Rukaya
+    doi: "10.5281/zenodo.596795"
+    repository-code: "https://github.com/FilteredPush/event_date_qc"
+    license: Apache-2.0
+  - type: software
+    title: "rec_occur_qc: FilteredPush Java implementation of the BDQ record and occurrence quality tests (all versions)"
+    authors:
+      - family-names: Morris
+        given-names: Paul J.
+    doi: "10.5281/zenodo.14968501"
+    repository-code: "https://github.com/FilteredPush/rec_occur_qc"
+    license: Apache-2.0
