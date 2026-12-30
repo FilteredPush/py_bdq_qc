@@ -15,6 +15,10 @@ _POINT = (1, 11, 21)
 _POLYGON = (5, 15, 25)
 
 
+# GeoTools trims dBase text as Java's String.trim: every character up to the space
+_TRIMMED = "".join(map(chr, range(0x21)))
+
+
 def read_dbf(path: Path, encoding: str = "utf-8") -> list[dict[str, Any]]:
     """The records of a dBase file as dicts (numbers as float or int, text stripped)."""
     data = path.read_bytes()
@@ -42,7 +46,7 @@ def read_dbf(path: Path, encoding: str = "utf-8") -> list[dict[str, Any]]:
 
 
 def _value(raw: bytes, kind: str, decimals: int, encoding: str) -> Any:
-    text = raw.decode(encoding, errors="replace").strip(" \0")
+    text = raw.decode(encoding, errors="replace").strip(_TRIMMED)
     if kind in "NF":
         if not text or text.startswith("*"):
             return None

@@ -46,7 +46,7 @@ _CENTROID_AUTHORITY = "GBIF Catalogue of Country Centroides"
 _DEFAULT_BUFFER = "3000"
 _CENTROID_BUFFER = "5000"
 _STATE_FIELDS = ("name", "name_alt", "name_local", "gn_name", "gns_name")
-_STATE_PREFIX_FIELDS = ("woe_label", "woe_name")
+_STATE_LABEL_FIELDS = ("woe_label", "woe_name")
 
 
 def _external(comment: str) -> DQResponse[Any]:
@@ -188,15 +188,26 @@ def validation_coordinatesstateprovince_consistent(
         str | None, Parameter("bdqval:spatialBufferInMeters")
     ] = "3000",
 ) -> DQResponse[ComplianceValue]:
-    if _authority(source_authority, _STATE_AUTHORITY) is None:
+    authority = _authority(source_authority, _STATE_AUTHORITY)
+    if authority is None:
         return _external("Invalid bdqval:sourceAuthority.")
-    buffer_km = _buffer_km(spatial_buffer_in_meters)
+    if authority is not Authority.NE_ADMIN_1:
+        return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
+    # an uninterpretable, negative or non-finite buffer falls back to the default
+    buffer_km = _checked_buffer_km(spatial_buffer_in_meters)
     if is_empty(decimal_latitude):
         return _internal("dwc:decimalLatitude is empty.")
     if is_empty(decimal_longitude):
         return _internal("dwc:decimalLongitude is empty.")
     if state_province is None or is_empty(state_province):
         return _internal("dwc:stateProvince is empty.")
+    try:
+        latitude = parse_double((decimal_latitude or "").strip())
+        longitude = parse_double((decimal_longitude or "").strip())
+    except ValueError:
+        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
+    if not (abs(latitude) <= 90.0 and abs(longitude) <= 180.0):
+        return _internal("dwc:decimalLatitude or dwc:decimalLongitude is out of range.")
     try:
         layer = geodata.layer(geodata.ADMIN_1)
         among = _states_named(layer, state_province)
@@ -209,11 +220,6 @@ def validation_coordinatesstateprovince_consistent(
             f"dwc:stateProvince [{state_province}] is not a primary division in the "
             "bdqval:sourceAuthority."
         )
-    try:
-        latitude = parse_double(decimal_latitude or "")
-        longitude = parse_double(decimal_longitude or "")
-    except ValueError:
-        return _internal("Unable to read dwc:decimalLatitude or dwc:decimalLongitude as numbers.")
     try:
         near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
     except CqlError:
@@ -476,10 +482,20 @@ def _coordinate(text: str | None, limit: float) -> float | None:
 
 
 def _states_named(layer: geodata.Layer, name: str) -> list[int]:
-    """The admin-1 records Java's ``isPrimaryAloneKnown`` finds for ``name``."""
-    literal = escape_like(name)
+    """The admin-1 records the value names (``GEOUtil.primaryDivisionNameFilter`` in Java).
+
+    The trimmed value matches the whole of the name fields, the whole of ``name_alt`` or any one
+    entry of that ``|``-separated list (not for a value that contains ``|``), and the whole or
+    the leading name of the ``woe_`` labels (``Name, CC, Country``).
+    """
+    value = name.strip()
+    literal = escape_like(value)
     tests = [(field, literal) for field in _STATE_FIELDS]
-    tests += [(field, f"{literal}%") for field in _STATE_PREFIX_FIELDS]
+    if "|" not in value:
+        tests += [("name_alt", f"{literal}|%"), ("name_alt", f"%|{literal}")]
+        tests.append(("name_alt", f"%|{literal}|%"))
+    for field in _STATE_LABEL_FIELDS:
+        tests += [(field, literal), (field, f"{literal},%")]
     return layer.matching(tests)
 
 

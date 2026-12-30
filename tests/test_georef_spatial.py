@@ -383,3 +383,75 @@ def test_coordinates_countrycode_only_a_two_letter_code_is_valid(code):
 def test_coordinates_countrycode_out_of_range_coordinates_are_invalid():
     assert _COUNTRY("91", "-100", "US").status is ResultState.INTERNAL_PREREQUISITES_NOT_MET
     assert _COUNTRY("40", "181", "US").status is ResultState.INTERNAL_PREREQUISITES_NOT_MET
+
+
+# --- VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT: specification and name_alt ------------------
+
+_ISTANBUL = ("41.01", "28.97")
+_IZMIR = ("38.42", "27.14")
+
+
+@pytest.mark.parametrize(
+    ("name", "point", "expected"),
+    [
+        *[
+            (n, _ISTANBUL, "COMPLIANT")
+            for n in (
+                "İstanbul",
+                "İSTANBUL",
+                "Constantinople",
+                "Stamboul",
+                "Istanbul",
+                " Istanbul ",
+            )
+        ],
+        ("İzmir", _IZMIR, "COMPLIANT"),
+        ("İstanbul", _IZMIR, "NOT_COMPLIANT"),
+        ("Baku city", ("40.41", "49.87"), "COMPLIANT"),
+        *[
+            (n, _ISTANBUL, "INTERNAL_PREREQUISITES_NOT_MET")
+            for n in (
+                "stanbul",
+                "Constantinop",
+                "İstanbul|Constantinople",
+                "İstanbul|",
+                "|Constantinople",
+                "Ist%",
+                "İstanb_l",
+                "Constantinople\\",
+                "Calif",
+                "Istanbul,",
+            )
+        ],
+    ],
+)
+def test_state_name_alt_entries_and_whole_names(data, name, point, expected):
+    response = _STATE(*point, name)
+    assert (response.result.value if response.result else response.status.value) == expected
+
+
+@pytest.mark.parametrize(
+    "authority",
+    ["Getty TGN", "datahub", "NE_10m_admin_0_countries", "ADM1 boundaries union EEZ", "unknown"],
+)
+def test_state_rejects_other_authorities(data, authority):
+    response = _STATE(*_ISTANBUL, "Istanbul", authority)
+    assert response.status.value == "EXTERNAL_PREREQUISITES_NOT_MET"
+    assert response.comment
+
+
+@pytest.mark.parametrize(
+    ("latitude", "longitude"),
+    [("95", "28.97"), ("NaN", "28.97"), ("41.01", "200"), ("41.01", "Infinity"), ("x", "28.97")],
+)
+def test_state_invalid_coordinates_are_internal(data, latitude, longitude):
+    assert _STATE(latitude, longitude, "Istanbul").status.value == "INTERNAL_PREREQUISITES_NOT_MET"
+
+
+@pytest.mark.parametrize("buffer", ["-5", "NaN", "Infinity", "3 km", "", None])
+def test_state_unusable_buffer_falls_back_to_default(data, buffer):
+    assert _STATE(*_ISTANBUL, "Istanbul", None, buffer).result.value == "COMPLIANT"
+
+
+def test_state_zero_buffer_is_honoured(data):
+    assert _STATE(*_IZMIR, "İstanbul", None, "0").result.value == "NOT_COMPLIANT"
