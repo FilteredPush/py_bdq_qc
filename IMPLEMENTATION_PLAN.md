@@ -1,6 +1,6 @@
 # BDQ Test implementation plan
 
-Status: active, Step 19 release readiness in progress. Steps 0, 1a-1d, 2,
+Status: Step 19 complete (2026-12-30); version 1.0.0 is ready to tag. Steps 0, 1a-1d, 2,
 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16a, 16b, 17 and 18
 are implemented: all 110 SingleRecord Tests and all 144 MultiRecord Measures
 are registered (254 of the full 254-Test inventory). The companion workbench
@@ -2235,6 +2235,18 @@ Workbench W5b must verify real Measure integration before WB-B is marked met.
   release must not claim suite compliance for a Use Case unless it includes
   every SingleRecord Validation, Measure and Amendment Test of that suite, and
   a bulk or SQL-only execution path must not claim compliance.
+
+**Implementation record (2026-12-30):** version 1.0.0. The registry has exactly
+254 Tests (110 SingleRecord, 144 MultiRecord) and both manifests are complete.
+Python replay passes all 1151 main and 199 non-printing validation rows. Java
+(event_date_qc, geo_ref_qc, rec_occur_qc, sci_name_qc through a scratch
+bdqtestrunner build of the current SNAPSHOT libraries) passes 1144 of 1151 and
+197 of 199; the nine other rows are `ISSUE_ANNOTATION_NOTEMPTY` with AnnoSys
+unreachable (EXTERNAL_PREREQUISITES_NOT_MET). The full suite passes (11627),
+ruff and mypy are clean, and the built wheel installed in a clean environment
+discovers 254 Tests and runs both SingleRecord and MultiRecord Tests. Open
+ledger rows are the deliberate differences and the unrecorded AnnoSys fixture.
+Release notes: `CHANGELOG.md`.
 
 ## 7. Updating the baseline after a BDQ release
 

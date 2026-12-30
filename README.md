@@ -364,7 +364,7 @@ for the generator and RDF export. The six spatial Tests need the optional
 [docs/dependencies.md](docs/dependencies.md) for dependency and dataset
 decisions. `bdq_qc.__version__` and `bdq_qc.BDQ_BASELINE` give the package and
 BDQ baseline versions, and [docs/api-policy.md](docs/api-policy.md) states the
-API and compatibility policy (experimental until 1.0).
+API and compatibility policy (stable from 1.0).
 `python tools/benchmark.py` reproduces the 1,000,000-record baseline in
 `benchmarks/baseline-1m.json`.
 

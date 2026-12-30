@@ -1,7 +1,7 @@
 # Public API, compatibility and deprecation policy
 
-Status: **experimental until 1.0** (the plan's interim releases 0.x). The
-policy below applies from 1.0.
+Status: **stable from 1.0.0**. The policy below applies to 1.0.0 and later;
+the 0.x releases were experimental.
 
 ## Public API
 
