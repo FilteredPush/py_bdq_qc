@@ -1,6 +1,7 @@
 # py_bdq_qc
 
-A Python implementation of the BDQ quality Tests, reimplementing the
+A Python implementation of the TDWG Biodiversity Data Quality (BDQ) Tests
+(<https://bdq.tdwg.org/>), reimplementing the
 FilteredPush event date, scientific name, georeferencing, and
 record/occurrence quality libraries. The registry contains all 110
 SingleRecord Tests and all 144 MultiRecord Measures (254 of 254).
@@ -389,5 +390,5 @@ The design, framework code, and `IMPLEMENTATION_PLAN.md` of this project were
 developed with AI assistance, directed and reviewed by the maintainers. The
 models used so far, through GitHub Copilot, are Claude Sonnet 5.5
 (`claude-sonnet-5.5`), Kimi K3.1 Pro (`kimi-k3.1-pro`), and GPT-6 Luna
-(`gpt-6-luna`). Correctness is established by the tests and by the BDQ
+(`gpt-6-luna`); some commits also credit Claude Opus 5.5 (Anthropic). Correctness is established by the tests and by the BDQ
 conformance data, not by the assistance used to write the code.
