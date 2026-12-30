@@ -129,6 +129,39 @@ def test_validation_data_examples(data):
     assert _outcome(_TRANSPOSED("-25.46", "135.87", "AU"))[0] == "NOT_AMENDED"
 
 
+def test_transposed_candidates_values_and_comments(data):
+    def amended(lat, lon, code="AU"):
+        response = _TRANSPOSED(lat, lon, code)
+        outcome = _outcome(response)
+        return outcome[0], outcome[1], response.comment
+
+    state, value, comment = amended("25.46", "135.87")
+    assert state == "AMENDED"
+    assert comment == "dwc:decimalLatitude sign reversed to fit dwc:countryCode=AU"
+    # a leading plus is replaced by a minus
+    assert amended("+25.46", "135.87")[1] == {
+        "dwc:decimalLatitude": "-25.46",
+        "dwc:decimalLongitude": "135.87",
+    }
+    # a longitude that cannot be a latitude is still tried as the transposed value
+    assert amended("135.87", "-25.46")[2].startswith("dwc:decimalLatitude and dwc:decimalLongitude")
+    assert "transposed" in amended("135.87", "-25.46")[2]
+    assert "signs reversed" in amended("25.46", "-135.87")[2]
+    assert "dwc:decimalLongitude sign reversed" in amended("12.5", "70", "AW")[2]
+
+
+def test_transposed_reads_numbers_from_trimmed_text_and_looks_up_every_code(data):
+    assert _TRANSPOSED("-25.46", " 135.87 ", "AU").status is ResultState.NOT_AMENDED
+    for lat, lon in [("NaN", "135"), ("Infinity", "135"), ("x", "135"), ("-25", "")]:
+        assert _TRANSPOSED(lat, lon, "AU").status in (
+            ResultState.NOT_AMENDED,
+            ResultState.INTERNAL_PREREQUISITES_NOT_MET,
+        )
+    # a single capital letter is a code to look up like any other, and matches nothing
+    assert _TRANSPOSED("25.46", "135.87", "X").status is ResultState.NOT_AMENDED
+    assert _TRANSPOSED("25.46", "135.87", "XX").status is ResultState.NOT_AMENDED
+
+
 def test_unbound_authority_default_reaches_the_data_not_a_transport(data):
     response = _FROM("-25.23", "135.43", "", "https://invalid/invalidservice")
     assert response.status is ResultState.EXTERNAL_PREREQUISITES_NOT_MET
@@ -183,14 +216,15 @@ def test_ecql_number_reading():
 
 
 def test_sign_reversal_of_java():
+    # the text is trimmed before it is reversed: one leading minus goes, a plus becomes a minus
     flip = space_amendments._flip
     assert flip("12.5") == "-12.5"
-    assert flip(" 12.5 ") == "-12.5"  # trimmed only when a minus is put in front
     assert flip("-12.5") == "12.5"
-    assert flip(" -12.5 ") == " 12.5 "  # every minus is removed, nothing else
-    assert flip("1-2") == "12"
+    assert flip("+12.5") == "-12.5"
     assert flip("0") == "-0"
     assert flip("-0") == "0"
+    assert flip("+ 3") == "-3"
+    assert _TRANSPOSED(" -12.5 ", "70", "AW").status is ResultState.AMENDED
 
 
 def _layer(*features):

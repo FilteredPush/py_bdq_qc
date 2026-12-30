@@ -9,7 +9,6 @@ discrepancies recorded in ``IMPLEMENTATION_PLAN.md`` (Step 16b).
 
 import dataclasses
 import math
-import re
 from typing import Annotated
 
 from bdq_qc.ffdq import (
@@ -39,7 +38,6 @@ _AUTHORITY_TEXT = (
 )
 _BUFFER_KM = 3.0
 _JAVA_BLANKS = "".join(map(chr, range(0x21)))
-_SINGLE_CAPITAL = re.compile(r"[A-Z]")
 
 
 def _comment(*parts: str) -> str:
@@ -233,10 +231,12 @@ def amendment_countrycode_from_coordinates(
 
 
 def _flip(text: str) -> str:
-    """Java's sign reversal: every ``-`` removed, or ``-`` put in front of the trimmed text."""
-    if "-" in text:
-        return text.replace("-", "")
-    return "-" + text.strip(_JAVA_BLANKS)
+    """Reverse the sign of a number given as text: remove ``-``, replace ``+``, else add ``-``."""
+    if text.startswith("-"):
+        return text[1:].strip(_JAVA_BLANKS)
+    if text.startswith("+"):
+        return "-" + text[1:].strip(_JAVA_BLANKS)
+    return "-" + text
 
 
 @amendment(
@@ -266,36 +266,35 @@ def amendment_coordinates_transposed(
             ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
             "Error with specified Source Authority: Invalid Source Authority",
         )
+    if authority is not Authority.ADM1_UNION_EEZ:
+        return _no_amendment(
+            ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
+            "Error with specified Source Authority: Unsupported sourceAuthority: "
+            f"[{source_authority}]",
+        )
     if decimal_latitude is None or is_empty(decimal_latitude):
         return _no_amendment(internal, "The value provided for dwc:decimalLatitude is empty")
     if decimal_longitude is None or is_empty(decimal_longitude):
         return _no_amendment(internal, "The value provided for dwc:decimalLongitude is empty")
     if country_code is None or is_empty(country_code):
         return _no_amendment(internal, "The value provided for dwc:countryCode is empty")
-    if authority is not Authority.ADM1_UNION_EEZ:
-        return _no_amendment(
-            ResultState.EXTERNAL_PREREQUISITES_NOT_MET,
-            "Unsupported or unrecognized source authority.",
-        )
-    # Java skips the lookup for a single capital letter (its "^[A-Z]$" was meant to be the
-    # reverse) and then finds no country by that letter
-    if _SINGLE_CAPITAL.fullmatch(country_code):
-        code3: str | None = country_code
-    else:
-        code3 = countrylookup.lookup_code3(country_code)
+    code3 = countrylookup.lookup_code3(country_code.strip(_JAVA_BLANKS))
     if code3 is None:
         return _no_amendment(
-            ResultState.NOT_AMENDED,
-            f"Unable to look up country from provided country code [{country_code}].",
+            ResultState.NOT_AMENDED, f"dwc:countryCode [{country_code}] is uninterpretable"
         )
+    lat_text = decimal_latitude.strip(_JAVA_BLANKS)
+    lng_text = decimal_longitude.strip(_JAVA_BLANKS)
     try:
-        lat = parse_double(decimal_latitude)
-        lng = parse_double(decimal_longitude)
+        lat = parse_double(lat_text)
+        lng = parse_double(lng_text)
     except ValueError:
+        lat = lng = math.nan
+    if not (math.isfinite(lat) and math.isfinite(lng)):
         return _no_amendment(
             ResultState.NOT_AMENDED,
-            "Error parsing numeric latitude/longitude from provided dwc:decimalLatitude "
-            f"[{decimal_latitude}] or dwc:decimalLongitude [{decimal_longitude}].",
+            "Unable to read numeric values from dwc:decimalLatitude "
+            f"[{decimal_latitude}] and dwc:decimalLongitude [{decimal_longitude}].",
         )
     try:
         layer = geodata.layer(geodata.COUNTRIES_AND_EEZ)
@@ -303,6 +302,8 @@ def amendment_coordinates_transposed(
         return _unavailable(error)
 
     def near(latitude: float, longitude: float) -> bool:
+        # a latitude or longitude out of range is near nothing, so a latitude above 90 can
+        # only be amended by transposing it
         return near_country_plus_eez(layer, code3, latitude, longitude, _BUFFER_KM)
 
     if near(lat, lng):
@@ -311,40 +312,30 @@ def amendment_coordinates_transposed(
             "Provided coordinate lies within the bounds of the country specified by the "
             "country code.",
         )
-    outside = (
-        "Provided decimalLatitude and decimalLongitude fall outside the bounds of the country "
-        "specified by the countryCode"
-    )
-    moved = (
-        "Coordinate with dwc:decimalLatitude and dwc:decimalLongitude transposed lies within "
-        "the bounds of the country specified by the country code."
-    )
-    # Java's order: swapped, latitude sign, longitude sign, both signs
-    if lng <= 90 and near(lng, lat):
-        values = {
-            "dwc:decimalLatitude": decimal_longitude,
-            "dwc:decimalLongitude": decimal_latitude,
-        }
+    # swapped, latitude sign, longitude sign, both signs
+    if near(lng, lat):
+        values = {"dwc:decimalLatitude": lng_text, "dwc:decimalLongitude": lat_text}
+        how = "dwc:decimalLatitude and dwc:decimalLongitude transposed"
     elif near(-lat, lng):
-        values = {
-            "dwc:decimalLatitude": _flip(decimal_latitude),
-            "dwc:decimalLongitude": decimal_longitude,
-        }
+        values = {"dwc:decimalLatitude": _flip(lat_text), "dwc:decimalLongitude": lng_text}
+        how = "dwc:decimalLatitude sign reversed"
     elif near(lat, -lng):
-        values = {
-            "dwc:decimalLatitude": decimal_latitude,
-            "dwc:decimalLongitude": _flip(decimal_longitude),
-        }
+        values = {"dwc:decimalLatitude": lat_text, "dwc:decimalLongitude": _flip(lng_text)}
+        how = "dwc:decimalLongitude sign reversed"
     elif near(-lat, -lng):
         values = {
-            "dwc:decimalLatitude": _flip(decimal_latitude),
-            "dwc:decimalLongitude": _flip(decimal_longitude),
+            "dwc:decimalLatitude": _flip(lat_text),
+            "dwc:decimalLongitude": _flip(lng_text),
         }
+        how = "dwc:decimalLatitude and dwc:decimalLongitude signs reversed"
     else:
         return _no_amendment(
             ResultState.NOT_AMENDED,
-            outside,
             "Transformations of provided decimalLatitude and decimalLongitude do not place the "
             "coordinate inside the boundary for the countryCode.",
         )
-    return DQResponse(ResultState.AMENDED, values, _comment(outside, moved))
+    return DQResponse(
+        ResultState.AMENDED,
+        values,
+        f"{how} to fit dwc:countryCode={country_code.strip(_JAVA_BLANKS)}",
+    )

@@ -40,7 +40,6 @@ MINOR_ISLANDS_SOURCE = (
     "https://raw.githubusercontent.com/FilteredPush/geo_ref_qc/"
     "1e30cc1eeea5ee941b372f392aa3593b06935f1a/src/main/resources/org.filteredpush.kuration.services/"
 )
-KM_PER_DEGREE = 111.0
 
 ADMIN_1 = "ne_10m_admin_1_states_provinces"
 LAND = "ne_10m_land"
@@ -196,7 +195,7 @@ def ecql_point(longitude: str | None, latitude: str | None) -> tuple[float, floa
 
 @dataclass
 class Layer:
-    """The attributes and geometries of one dataset, with Java's ``ILIKE`` and ``DWITHIN``."""
+    """The attributes and geometries of one dataset, with Java's ``ILIKE`` and a geodesic buffer."""
 
     records: list[dict[str, Any]]
     geometries: list[Any]
@@ -229,29 +228,22 @@ class Layer:
         self,
         longitude: float,
         latitude: float,
-        degrees: float,
+        distance_m: float,
         among: list[int],
         *,
         negative_fails: bool = False,
     ) -> bool:
-        """Is the point within ``degrees`` (planar) of the geometry of any record of ``among``?
+        """Is the point on or within a geodesic distance of a geometry of ``among``?
 
-        A negative distance is an error where Java's query raises one (``negative_fails``) and
-        otherwise matches nothing.
+        The distance is in metres (WGS84), the same in every direction and wrapping at the
+        antimeridian. A negative distance is an error where Java's query raises one
+        (``negative_fails``) and otherwise matches only what contains the point.
         """
-        import shapely
-
-        if negative_fails and degrees < 0:
-            raise CqlError("DWITHIN needs a distance of zero or more")
-        if not all(math.isfinite(value) for value in (longitude, latitude, degrees)):
-            raise CqlError("NaN and Infinity are not numbers in ECQL")
+        if negative_fails and distance_m < 0:
+            raise CqlError("The buffer needs a distance of zero or more")
         if not among:
             return False
-        point = shapely.Point(longitude, latitude)
-        geoms = [self.geometries[i] for i in among if self.geometries[i] is not None]
-        if not geoms:
-            return False
-        return bool(shapely.dwithin(geoms, point, degrees).any())
+        return self.near_geodesic(longitude, latitude, distance_m, among)
 
     def near_geodesic(
         self, longitude: float, latitude: float, distance_m: float, among: list[int]
@@ -323,10 +315,6 @@ def clear_cache() -> None:
         _LAYERS.clear()
 
 
-def degrees(distance_km: float) -> float:
-    return distance_km / KM_PER_DEGREE
-
-
 _POLAR_RADIUS_M = 6356752.0
 _METERS_PER_DEGREE_LATITUDE = 110500.0
 _SEGMENT_DEGREES = 0.1
@@ -359,7 +347,7 @@ def within_geodesic(
     import shapely
 
     if not all(math.isfinite(value) for value in (longitude, latitude, distance_m)):
-        raise CqlError("NaN and Infinity are not numbers")
+        return False
     geoms = [g for g in geometries if g is not None]
     if not geoms:
         return False
@@ -379,11 +367,12 @@ def within_geodesic(
         always_xy=True,
     )
     shifts = (-360.0, 0.0, 360.0) if half_lon < 180.0 else (0.0,)
-    ymin, ymax = max(latitude - half_lat, -90.0), min(latitude + half_lat, 90.0)
+    # padded so that a point feature on the edge of the window, at a pole for one, is kept
+    ymin, ymax = max(latitude - half_lat, -90.0) - 1e-6, min(latitude + half_lat, 90.0) + 1e-6
     origin = shapely.Point(0.0, 0.0)
     tree = shapely.STRtree(geoms)
     for shift in shifts:
-        xmin, xmax = longitude - half_lon + shift, longitude + half_lon + shift
+        xmin, xmax = longitude - half_lon + shift - 1e-6, longitude + half_lon + shift + 1e-6
         if half_lon >= 180.0:
             xmin, xmax = -180.0, 180.0
         window = shapely.box(xmin, ymin, xmax, ymax)

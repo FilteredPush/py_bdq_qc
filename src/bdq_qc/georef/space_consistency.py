@@ -125,7 +125,9 @@ def validation_coordinatescountrycode_consistent(
         return _external(f"Unsupported bdqval:sourceAuthority [{source_authority}].")
     # anything other than a two letter country code is invalid
     code3 = (
-        countrylookup.lookup_code3(country_code) if re.fullmatch(r"[A-Z]{2}", country_code) else None
+        countrylookup.lookup_code3(country_code)
+        if re.fullmatch(r"[A-Z]{2}", country_code)
+        else None
     )
     if code3 is None:
         return _internal(
@@ -221,7 +223,7 @@ def validation_coordinatesstateprovince_consistent(
             "bdqval:sourceAuthority."
         )
     try:
-        near = layer.near(longitude, latitude, geodata.degrees(buffer_km), among)
+        near = layer.near(longitude, latitude, buffer_km * 1000.0, among)
     except CqlError:
         near = False
     return _compliant(
@@ -330,8 +332,7 @@ def _center_of_country(
                 )
     pattern = escape_like(country_code)
     among = layer.matching([("iso2", pattern)])
-    degrees = geodata.degrees(buffer_km)
-    if layer.near(longitude, latitude, degrees, among, negative_fails=True):
+    if layer.near(longitude, latitude, buffer_km * 1000.0, among, negative_fails=True):
         return DQResponse(
             _RESULT,
             IssueValue.POTENTIAL_ISSUE,
@@ -503,7 +504,6 @@ def _near_land(layer: geodata.Layer, longitude: float, latitude: float, buffer_m
     return layer.near(
         longitude,
         latitude,
-        geodata.degrees(buffer_m / 1000.0),
+        buffer_m,
         layer.everything(),
-        negative_fails=True,
     )

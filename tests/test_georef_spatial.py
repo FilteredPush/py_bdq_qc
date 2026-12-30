@@ -57,7 +57,11 @@ def test_spatial_dataset_requirements_are_public(tmp_path, monkeypatch):
         "VALIDATION_COORDINATESSTATEPROVINCE_CONSISTENT": geodata.ADMIN_1,
         "ISSUE_COORDINATES_CENTEROFCOUNTRY": geodata.CENTROIDS,
         "VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT": (geodata.LAND, geodata.MINOR_ISLANDS),
-        "AMENDMENT_COUNTRYCODE_FROM_COORDINATES": geodata.COUNTRIES_AND_EEZ,
+        "AMENDMENT_COUNTRYCODE_FROM_COORDINATES": (
+            geodata.COUNTRIES_AND_EEZ,
+            geodata.LAND,
+            geodata.MINOR_ISLANDS,
+        ),
         "AMENDMENT_COORDINATES_TRANSPOSED": geodata.COUNTRIES_AND_EEZ,
     }
     for label, dataset in expected.items():
@@ -118,9 +122,6 @@ def test_land_and_primary_helpers_match_java(data):
             near = space_consistency._near_land(layer, float(x), float(y), float(buffer))
         except geodata.CqlError:
             assert row["java"][0] == "EXCEPTION"
-            continue
-        if float(buffer) < 0:
-            assert row["java"][0] == "EXCEPTION", row
             continue
         assert row["java"] == ["BOOLEAN", str(near != (invert == "true")).lower()], row
     states = geodata.layer(geodata.ADMIN_1)
