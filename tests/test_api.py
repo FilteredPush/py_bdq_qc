@@ -293,6 +293,8 @@ def test_run_test_rejects_caller_errors(registry):
         registry.run_test("NOPE", {})
     with pytest.raises(ValueError, match="no parameter"):
         registry.run_test("VALIDATION_API_EXAMPLE", {}, {"bdqval:bogus": "x"})
+    with pytest.raises(ValueError, match="is a parameter"):
+        registry.run_test("VALIDATION_API_EXAMPLE", {"bdqval:sourceAuthority": "X"})
 
 
 def test_unexpected_exception_becomes_a_diagnostic_response(registry, caplog):

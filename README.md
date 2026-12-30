@@ -305,7 +305,8 @@ raises for a data or service condition. An unexpected exception in a
 registered Test is logged and returned as an `INTERNAL_PREREQUISITES_NOT_MET`
 Response whose comment starts with `bdq_qc.ffdq.DEFECT_COMMENT`; it is a
 defect to report, not a scientific result. A call whose arguments do not fit
-the signature, an unknown identifier or parameter, and registration errors
+the signature, an unknown identifier or parameter, a Parameter term passed in
+the record, and registration errors
 (including duplicate labels, GUIDs or version IRIs) do raise.
 
 `is_empty` / `is_not_empty` are the single evaluation of `bdqval:Empty` and

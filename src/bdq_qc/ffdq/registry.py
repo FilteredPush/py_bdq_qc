@@ -473,7 +473,8 @@ class Registry:
         Empty. ``parameters`` maps BDQ terms to values; an Empty value leaves
         the default. The inputs are not changed. This adds no workflow:
         ordering, aggregation and applying Amendments belong to the caller.
-        An unknown identifier or parameter term raises, as it is a caller error.
+        An unknown identifier or parameter term, or a Parameter term in
+         ``record``, raises, as it is a caller error.
         """
         function = self.lookup(identifier)
         info = self.info(identifier)
@@ -483,6 +484,12 @@ class Registry:
         unknown = set(given) - set(info.terms("Parameter"))
         if unknown:
             raise ValueError(f"{info.label} has no parameter {', '.join(sorted(unknown))}")
+        misplaced = set(record) & set(info.terms("Parameter"))
+        if misplaced:
+            raise ValueError(
+                f"{info.label}: {', '.join(sorted(misplaced))} is a parameter, "
+                "pass it in parameters, not in the record"
+            )
         kwargs: dict[str, str | None] = {}
         for argument in info.arguments:
             if argument.role == "Parameter":
