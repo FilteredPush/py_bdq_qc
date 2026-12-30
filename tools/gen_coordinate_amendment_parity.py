@@ -7,7 +7,7 @@ Usage: python tools/gen_coordinate_amendment_parity.py JAR ORACLE_CLASSES_DIR [D
 fetched datasets; the points are drawn from them (vertices of each country's geometry moved by
 small offsets, interior points, a world grid) and every branch of the two Amendments is reached:
 the transpositions and sign reversals are made from points inside the country. The helpers
-``COUNTRYFORPOINT``, ``HIGHSEAS`` and ``NEARCOUNTRY`` record the three ``GEOUtil`` queries the
+``COUNTRYFORPOINT`` and ``NEARCOUNTRY`` record the two ``GEOUtil`` queries the
 Amendments are built from.
 """
 
@@ -114,16 +114,21 @@ def cases():
             seen.append((lat, lon, code))
             yield "FROMCOORDINATES", [text(lat), text(lon), "", None]
             yield "COUNTRYFORPOINT", [text(lat), text(lon)]
-            yield "HIGHSEAS", [text(lat), text(lon)]
             yield "TRANSPOSED", [text(lat), text(lon), code, None]
             yield "NEARCOUNTRY", [iso3, text(lat), text(lon), "3"]
             # the same point reversed: swapped, and with each sign reversed
             for a, b in ((lon, lat), (-lat, lon), (lat, -lon), (-lat, -lon), (-lon, -lat)):
                 yield "TRANSPOSED", [text(a), text(b), code, None]
+    # The buffer is geodesic and wraps: points near the antimeridian and the poles
+    for iso3 in ("FJI", "RUS", "NZL", "USA", "ATA", "KIR", "NOR"):
+        for lat, lon in itertools.product(
+            (-80, -60, -17, 0, 17, 52, 65, 70, 85), (-180, -179, 178, 180)
+        ):
+            for km in ("3", "50", "500", "1500"):
+                yield "NEARCOUNTRY", [iso3, text(lat), text(lon), km]
     for lat in range(-90, 91, 10):
         for lon in range(-180, 181, 10):
             yield "FROMCOORDINATES", [str(lat), str(lon), "", None]
-            yield "HIGHSEAS", [str(lat), str(lon)]
     for _ in range(1500):
         lat, lon = rng.uniform(-90, 90), rng.uniform(-180, 180)
         yield "FROMCOORDINATES", [text(lat), text(lon), None, None]
@@ -138,7 +143,6 @@ def cases():
         yield "FROMCOORDINATES", [lat, lon, "", None]
         yield "TRANSPOSED", [lat, lon, "AU", None]
         yield "COUNTRYFORPOINT", [lat, lon]
-        yield "HIGHSEAS", [lat, lon]
     for code, authority in itertools.product(CODES + [None, "", " ", "a'b", "%"], AUTHORITIES):
         yield "FROMCOORDINATES", ["-25", "135", code, authority]
         yield "TRANSPOSED", ["-25", "135", code, authority]

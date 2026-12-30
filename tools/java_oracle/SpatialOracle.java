@@ -23,8 +23,8 @@ import org.json.simple.parser.JSONParser;
  * and, for Step 16b, FROMCOORDINATES (AMENDMENT_COUNTRYCODE_FROM_COORDINATES: latitude, longitude,
  * countryCode, sourceAuthority) and TRANSPOSED (AMENDMENT_COORDINATES_TRANSPOSED: latitude,
  * longitude, countryCode, sourceAuthority), which answer [state, {amended terms} or null], and the
- * helpers COUNTRYFORPOINT (latitude, longitude; GEOUtil.getCountryForPoint, a string or null),
- * HIGHSEAS (latitude, longitude; GEOUtil.isHighSeas) and NEARCOUNTRY (country code, latitude,
+ * helpers COUNTRYFORPOINT (latitude, longitude as text; GEOUtil.getCountryForPoint: the alpha-3 code,
+ * XZ for the high seas, or null, also for text that is not a coordinate) and NEARCOUNTRY (country code, latitude,
  * longitude, distance in km; GEOUtil.isPointNearCountryPlusEEZ), and the helpers NEARLAND (longitude, latitude, invert, bufferInMeters; the spatial part of
  * VALIDATION_COORDINATESTERRESTRIALMARINE_CONSISTENT, which needs the WoRMS service for the
  * rest) and KNOWNPRIMARY (name; GEOUtil.isPrimaryAloneKnown). Helpers answer ["BOOLEAN", "true"].
@@ -95,11 +95,7 @@ public class SpatialOracle {
                         break;
                     case "COUNTRYFORPOINT":
                         java.add("STRING");
-                        java.add(GEOUtil.getCountryForPoint(a[0], a[1]));
-                        break;
-                    case "HIGHSEAS":
-                        java.add("BOOLEAN");
-                        java.add(String.valueOf(GEOUtil.isHighSeas(a[0], a[1])));
+                        java.add(countryForPoint(a[0], a[1]));
                         break;
                     case "NEARCOUNTRY":
                         java.add("BOOLEAN");
@@ -130,5 +126,24 @@ public class SpatialOracle {
             out.println(res.toJSONString());
         }
         out.flush();
+    }
+
+    private static String countryForPoint(String latitude, String longitude) throws Exception {
+        if (latitude == null || longitude == null) {
+            return null;
+        }
+        double lat;
+        double lon;
+        try {
+            lat = Double.parseDouble(latitude.trim());
+            lon = Double.parseDouble(longitude.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        if (!(Math.abs(lat) <= 90d && Math.abs(lon) <= 180d)) {
+            return null;
+        }
+        GEOUtil.CountryForPoint found = GEOUtil.getCountryForPoint(lat, lon);
+        return found.isHighSeas() ? "XZ" : found.getCountryCode3();
     }
 }

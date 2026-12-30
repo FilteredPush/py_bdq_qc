@@ -74,7 +74,7 @@ which asks the live WoRMS service and so is not in the stored data). Run it with
 
 `SpatialOracle.java` also runs `FROMCOORDINATES` (`AMENDMENT_COUNTRYCODE_FROM_COORDINATES`:
 latitude, longitude, countryCode, sourceAuthority) and `TRANSPOSED`
-(`AMENDMENT_COORDINATES_TRANSPOSED`), and the helpers `COUNTRYFORPOINT`, `HIGHSEAS` and
+(`AMENDMENT_COORDINATES_TRANSPOSED`), and the helpers `COUNTRYFORPOINT` (the alpha-3 code, `XZ` for the high seas, or null) and
 `NEARCOUNTRY` (code, latitude, longitude, kilometres). `python tools/gen_coordinate_amendment_parity.py
 JAR OUT [DATA_DIR]` rewrites `tests/data/coordinate_amendment_java_parity.jsonl` (24,791 rows,
 about 22 minutes).
