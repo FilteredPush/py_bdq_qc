@@ -145,6 +145,8 @@ def cases():
             value = record.get(field) or record["name"]
             if field == "woe_label":
                 value = value.split(",")[0]
+            if field == "name_alt":
+                value = rng.choice(value.split("|"))
             yield "STATE", [text(lat), text(lon), value, None, rng.choice(BUFFERS)]
         lon, lat = points[0]
         yield "STATE", [text(lat), text(lon), rng.choice(named)[0]["name"], None, "3000"]
@@ -157,6 +159,16 @@ def cases():
         yield "STATE", [lat, lon, name, None, None]
     for name in ODD_TEXT:
         yield "STATE", ["-42", "147", name, None, None]
+    for name, lat, lon in itertools.product(
+        ["İstanbul", "İSTANBUL", "Constantinople", "Stamboul", " Istanbul ", "stanbul", "Calif"],
+        ["41.01", "38.42"],
+        ["28.97", "27.14"],
+    ):
+        yield "STATE", [lat, lon, name, None, None]
+    for name in ["İstanbul|Constantinople", "İstanbul|", "|Constantinople", "Ist%", "İstanb_l"]:
+        yield "STATE", ["41.01", "28.97", name, None, None]
+    for lat, lon in [("95", "28.97"), ("41.01", "200"), ("-91", "0"), ("0", "-181")]:
+        yield "STATE", [lat, lon, "Istanbul", None, None]
 
     for record, geom in zip(centroids.records, centroids.geometries, strict=True):
         if geom is None or not record["iso2"]:
