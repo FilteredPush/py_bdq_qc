@@ -36,7 +36,7 @@ dev = ["py-bdq-qc[test,rdf,geo]", "ruff>=0.17,<1", "mypy>=2,<3", "build>=1.2"]
 [project.urls]
 Homepage = "https://github.com/FilteredPush/py_bdq_qc"
 Issues = "https://github.com/FilteredPush/py_bdq_qc/issues"
-Standard = "https://github.com/tdwg/bdq"
+Standard = "https://bdq.tdwg.org/"
 
 [project.scripts]
 bdq-generate = "bdq_qc.generator:main"
